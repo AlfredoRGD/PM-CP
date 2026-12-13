@@ -1,0 +1,15 @@
+import type { Connection } from '../domain/connection';
+import type { Session } from '../domain/session';
+
+/** Sign-in with Microsoft Entra (SSO + MFA handled by the organisation, never by the console). */
+export interface SessionPort {
+  current(): Promise<Session | null>;
+  signIn(): Promise<Session>;
+  signOut(): Promise<void>;
+}
+
+/** Accesses hanging from the session: one per Azure DevOps organisation plus Jira (read-only). */
+export interface ConnectionsPort {
+  list(): Promise<readonly Connection[]>;
+  check(connectionId: string): Promise<Connection>;
+}
