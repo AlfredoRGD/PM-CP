@@ -1,0 +1,40 @@
+# Ubiquitous language
+
+Shared vocabulary for conversation (Spanish, as the user speaks), specs, tests and code (English identifiers). Domain identifiers in `**/domain/**` use the code column. Add a term in the same commit that introduces the concept.
+
+| Término (UI)           | Definition                                                                                 | Context     | Code identifier                    | PII         |
+| ---------------------- | ------------------------------------------------------------------------------------------ | ----------- | ---------------------------------- | ----------- |
+| Proyecto               | An ADO project (CS Level, Operations, I2, Airlines) with its org, aliases and capabilities | portfolio   | `Project`, `ProjectKey`            | no          |
+| Conexión               | A credentialed link to an ADO org or Jira site, with a status                              | access      | `Connection`, `ConnectionStatus`   | no          |
+| Sesión                 | The signed-in state of the single user                                                     | access      | `Session`                          | yes (name)  |
+| Ítem                   | A work item (PBI, Bug, Task, Delivery) in Azure DevOps                                     | shared      | `WorkItem`, `itemId`               | no          |
+| Incidencia Jira        | An issue in Rambla's Jira; read-only                                                       | jira-link   | `JiraIssue`, `jiraKey`             | no          |
+| Pareja                 | A confirmed Jira issue ↔ ADO item correspondence                                           | jira-link   | `Pair`, `confirmedPairs`           | no          |
+| Candidato              | A proposed, not yet confirmed, pairing                                                     | jira-link   | `MatchCandidate`                   | no          |
+| Diccionario de estados | Maps each state on each side to a shared meaning                                           | jira-link   | `StateDictionary`                  | no          |
+| Significado            | The shared meaning a state maps to (ordered)                                               | jira-link   | `StateMeaning`                     | no          |
+| Sin clasificar         | A state with no meaning yet; blocks comparison                                             | jira-link   | `unclassified`                     | no          |
+| Coherencia             | Whether both sides of a pair mean the same; else who is ahead                              | jira-link   | `coherenceReport`, `compareStates` | no          |
+| Homologación de campos | Decided mapping between Jira and ADO fields                                                | jira-link   | `FieldMap`, `FieldSituation`       | no          |
+| Capacidad              | Hours a person/team can work in a sprint, net of days off                                  | sprint      | `capacityOf`, `PersonCapacity`     | yes (names) |
+| Margen                 | Free hours minus selected hours                                                            | sprint      | `marginHours`                      | no          |
+| Conformar sprint       | Greedy cut of candidates by priority against free hours                                    | sprint      | `compose`, `Composition`           | no          |
+| Estimación             | Proposed hours from the median of similar closed tasks                                     | sprint      | `estimateFrom`, `MIN_REFERENCES`   | no          |
+| Delivery               | ADO work item type grouping what goes to production                                        | delivery    | `Delivery`                         | no          |
+| Desplegado             | ADO workflow state "Deployed"                                                              | delivery    | `Deployed`                         | no          |
+| Borrador de correo     | Draft email for a delivery, per audience (cliente/equipo)                                  | delivery    | `draftEmail`, `Audience`           | no          |
+| Plan                   | Proposed set of changes; sends nothing until applied                                       | change-plan | `ChangePlan`, `PlanRequest`        | no          |
+| Revisar                | User confirmation that the plan was read; required before canary                           | change-plan | `reviewed`                         | no          |
+| Canario                | First single-item apply, verified before the rest                                          | change-plan | `canStartCanary`                   | no          |
+| Caducidad              | Plan expiry, 60 minutes                                                                    | change-plan | `PLAN_TTL_MINUTES`, `isExpired`    | no          |
+| Registro               | Append-only audit log of applies                                                           | change-plan | `AuditEntry`, `outcomeOf`          | no          |
+| Deshacer               | Generate an inverse plan from an audit entry                                               | change-plan | `undo`                             | no          |
+| Modo demo              | Running with in-memory adapters, never real boards                                         | app         | `AppMode`, `demo`                  | no          |
+
+Forbidden synonyms:
+
+| Do not use                   | Use                                         |
+| ---------------------------- | ------------------------------------------- |
+| ticket, tarea (for any item) | ítem / `WorkItem` (Task is a specific type) |
+| match, link (for confirmed)  | pareja / `Pair`                             |
+| sync (for writes)            | plan + apply                                |

@@ -1,0 +1,31 @@
+{
+  "v": 3,
+  "createdOnFiles": {"v": 1, "at": "2026-12-13T14:40:00Z"},
+  "title": "Consola PM multi-proyecto",
+  "launch": {"view": "canvas"},
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {"x": 0, "y": 0, "w": 1440, "h": 900, "title": "1 · Inicio de sesión", "expand": "fill", "is_interactive": true},
+    "Conexiones.dc.html": {"x": 1520, "y": 0, "w": 1440, "h": 1020, "title": "2 · Conexiones y permisos", "expand": "fill", "is_interactive": true},
+    "Panel.dc.html": {"x": 3040, "y": 0, "w": 1440, "h": 1260, "title": "3 · Inicio", "expand": "fill", "is_interactive": true},
+    "Igualacion.dc.html": {"x": 0, "y": 1700, "w": 1440, "h": 1000, "title": "4 · Igualación de ítems", "expand": "fill", "is_interactive": true},
+    "Estados.dc.html": {"x": 1520, "y": 1700, "w": 1440, "h": 900, "title": "5 · Coherencia de estados", "expand": "fill", "is_interactive": true},
+    "Diccionario.dc.html": {"x": 3040, "y": 1700, "w": 1440, "h": 1000, "title": "6 · Diccionario de estados", "expand": "fill", "is_interactive": true},
+    "Campos.dc.html": {"x": 4560, "y": 1700, "w": 1440, "h": 1220, "title": "7 · Homologación de campos", "expand": "fill", "is_interactive": true},
+    "Sprints.dc.html": {"x": 0, "y": 3400, "w": 1440, "h": 920, "title": "8 · Generar sprint", "expand": "fill", "is_interactive": true},
+    "Capacidad.dc.html": {"x": 1520, "y": 3400, "w": 1440, "h": 760, "title": "9 · Capacidad", "expand": "fill", "is_interactive": true},
+    "Conformar.dc.html": {"x": 3040, "y": 3400, "w": 1440, "h": 760, "title": "10 · Conformar sprint", "expand": "fill", "is_interactive": true},
+    "NuevosItems.dc.html": {"x": 4560, "y": 3400, "w": 1440, "h": 760, "title": "11 · Nuevos ítems y tareas", "expand": "fill", "is_interactive": true},
+    "Plan.dc.html": {"x": 0, "y": 4640, "w": 1440, "h": 1080, "title": "12 · Plan de cambios y registro", "expand": "fill", "is_interactive": true},
+    "Delivery.dc.html": {"x": 1520, "y": 4640, "w": 1440, "h": 1040, "title": "13 · Delivery y aviso", "expand": "fill", "is_interactive": true}
+  },
+  "order": ["Main.dc.html", "Conexiones.dc.html", "Panel.dc.html", "Igualacion.dc.html", "Estados.dc.html", "Diccionario.dc.html", "Campos.dc.html", "Sprints.dc.html", "Capacidad.dc.html", "Conformar.dc.html", "NuevosItems.dc.html", "Plan.dc.html", "Delivery.dc.html"],
+  "notes": {
+    "titulo": {"x": 0, "y": -300, "text": "Consola PM · propuesta de interfaz", "kind": "title1", "maxW": 4480},
+    "fila-jira": {"x": 0, "y": 1400, "text": "Rambla y Jira · solo CS Level", "kind": "title1", "maxW": 6000},
+    "fila-sprint": {"x": 0, "y": 3100, "text": "Sprint · los cuatro proyectos", "kind": "title1", "maxW": 6000}
+  },
+  "designSystems": [
+    {"title": "Microsoft Teams Design System", "namespace": "teams", "artifact": "https://claude.ai/artifact/StUonh5syYND2LhQBeSJhx", "version": "1789643823-ac73", "copiedAt": "2026-12-13T14:40:00Z"}
+  ]
+}

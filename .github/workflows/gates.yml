@@ -1,0 +1,33 @@
+# Same gate strings as AGENTS.md §3. Branch protection should require every job.
+name: gates
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - name: G4 static
+        run: pnpm format:check && pnpm lint && pnpm types
+      - name: G4 no suppressions
+        run: BASE_REF=origin/main bash scripts/gate_no_suppress.sh
+        if: github.event_name == 'pull_request'
+      - name: G3 architecture
+        run: pnpm arch
+      - name: G2 tests + coverage
+        run: pnpm coverage
+      - name: G5 security
+        run: pnpm secrets && pnpm audit
+      - name: Spec lint
+        run: bash scripts/gate_spec_lint.sh
+      - name: Build
+        run: pnpm build

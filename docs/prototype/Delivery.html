@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Delivery y aviso</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/teams/tokens.css">
+<link rel="stylesheet" href="ds/teams/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#5b5fc7}a:hover{color:#444791}
+.n{display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:4px;color:var(--color-fg1);text-decoration:none;font-size:14px;line-height:20px}
+.n:hover{background:var(--color-bg-muted);color:var(--color-fg-default)}
+.n[aria-current]{background:var(--color-brand-bg1);color:var(--color-brand-bg4);font-weight:600}
+.g{padding:16px 12px 4px;font-size:12px;line-height:16px;font-weight:600;color:var(--color-fg2)}
+.b{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:40px;padding:0 16px;border:1px solid var(--color-border-default);border-radius:4px;background:var(--color-bg-canvas);color:var(--color-fg-default);font-family:inherit;font-size:14px;line-height:20px;font-weight:600;text-decoration:none;cursor:pointer}
+.b:hover{background:var(--color-bg-subtle);color:var(--color-fg-default)}
+.p{border-color:var(--color-brand);background:var(--color-brand);color:#fff}.p:hover{background:var(--color-brand-bg4);color:#fff}
+.c{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:9999px;font-size:12px;line-height:16px;white-space:nowrap}
+.c i{width:8px;height:8px;border-radius:9999px}
+.s{font-size:12px;line-height:16px;color:var(--color-fg2)}
+.t{width:100%;min-width:620px;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px;line-height:20px}
+.t th,.t td{padding:12px 16px;text-align:left;vertical-align:top;font-weight:400;border-bottom:1px solid var(--color-divider)}
+.t thead th{padding:10px 16px;font-size:12px;line-height:16px;font-weight:600;color:var(--color-fg2);background:var(--color-bg-subtle)}
+.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
+.f{box-sizing:border-box;width:100%;min-height:40px;padding:0 12px;border:1px solid var(--color-border-default);border-radius:4px;background:var(--color-bg-canvas);color:var(--color-fg-default);font-family:inherit;font-size:14px;line-height:20px}
+.l{font-size:14px;line-height:20px;font-weight:600}
+</style>
+</helmet>
+<div style="min-height: 1040px; display: flex; flex-wrap: wrap; align-items: stretch; background: var(--color-bg-canvas); font-family: var(--font-sans); color: var(--color-fg-default)">
+
+<nav aria-label="Secciones" style="flex: 1 1 200px; box-sizing: border-box; background: var(--color-bg-subtle); border-right: 1px solid var(--color-divider); padding: var(--space-8); display: flex; flex-direction: column; gap: var(--space-1)">
+<div style="display: flex; align-items: center; gap: var(--space-4); padding: var(--space-4) var(--space-4) var(--space-6)">
+<div style="width: 32px; height: 32px; border-radius: var(--radius-md); background: var(--color-brand); display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 17.5h7M17.5 14v7"></path></svg>
+</div>
+<span class="text-body-strong">Consola PM</span>
+</div>
+<a class="n" href="Panel.dc.html">Inicio</a>
+<span class="g">Rambla y Jira</span>
+<a class="n" href="Igualacion.dc.html">Igualación de ítems</a>
+<a class="n" href="Estados.dc.html">Coherencia de estados</a>
+<a class="n" href="Diccionario.dc.html">Diccionario de estados</a>
+<a class="n" href="Campos.dc.html">Homologación de campos</a>
+<span class="g">Sprint</span>
+<a class="n" href="Sprints.dc.html">Generar sprint</a>
+<a class="n" href="Capacidad.dc.html">Capacidad</a>
+<a class="n" href="Conformar.dc.html">Conformar sprint</a>
+<a class="n" href="NuevosItems.dc.html">Nuevos ítems y tareas</a>
+<span class="g">Entrega</span>
+<a class="n" href="Delivery.dc.html" aria-current="page">Delivery y aviso</a>
+<span class="g">Sistema</span>
+<a class="n" href="Plan.dc.html">Planes y registro</a>
+<a class="n" href="Conexiones.dc.html">Conexiones</a>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: var(--space-16) var(--space-16) var(--space-20); display: flex; flex-direction: column; gap: var(--space-12)">
+
+<header style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--space-8)">
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2)">
+<h1 class="text-title2" style="margin: 0">Delivery y aviso</h1>
+<p class="text-body" style="margin: 0; color: var(--color-fg2); max-width: 780px">Qué cuelga de una delivery, qué le falta, y el borrador del correo para avisar de lo que entra. El correo no sale de la consola: lo copias o lo abres en tu programa de correo.</p>
+</div>
+<span class="c" style="background: var(--color-warning-bg)"><i aria-hidden="true" style="background: var(--color-warning)"></i>Datos de ejemplo</span>
+</header>
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-6)">
+<div style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2)">
+<label class="l" for="proyecto">Proyecto</label>
+<select id="proyecto" class="f">
+<option>CS Level · airpricing</option>
+<option>Operations · airpricing</option>
+<option>I2 · Iberia Express</option>
+<option>Airlines · Iberia Express</option>
+</select>
+</div>
+<div style="flex: 2 1 280px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2)">
+<label class="l" for="delivery">Delivery</label>
+<select id="delivery" class="f">
+<option>[NOMBRE DE LA DELIVERY] · despliegue el [FECHA]</option>
+</select>
+</div>
+<button type="button" class="b">Volver a leer</button>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-10); align-items: flex-start">
+
+<section style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-6)">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-6)">
+<h2 class="text-subhead" style="margin: 0">Qué va en la delivery</h2>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-4)">
+<span class="c" style="background: var(--color-success-bg)"><i aria-hidden="true" style="background: var(--color-success)"></i>3 listos</span>
+<span class="c" style="background: var(--color-warning-bg)"><i aria-hidden="true" style="background: var(--color-warning)"></i>2 por revisar</span>
+</div>
+</div>
+
+<div style="overflow-x: auto; border: 1px solid var(--color-border-default); border-radius: var(--radius-lg)">
+<table class="t">
+<thead>
+<tr>
+<th scope="col" style="width: 42%">Ítem</th>
+<th scope="col" style="width: 10%">Tipo</th>
+<th scope="col" style="width: 15%">Estado</th>
+<th scope="col" style="width: 33%">En la delivery</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><div style="display: flex; flex-direction: column; gap: var(--space-1)"><span class="text-body-strong">Vista de detalle de PNR para el agente</span><span class="s">5132 · J-214</span></div></th>
+<td>PBI</td>
+<td><span class="c" style="background: var(--color-bg-muted)">Done</span></td>
+<td><span class="c" style="background: var(--color-success-bg)"><i aria-hidden="true" style="background: var(--color-success)"></i>Cuelga de ella</span></td>
+</tr>
+<tr>
+<th scope="row"><div style="display: flex; flex-direction: column; gap: var(--space-1)"><span class="text-body-strong">KPI de llamadas atendidas por franja</span><span class="s">5140 · J-221</span></div></th>
+<td>PBI</td>
+<td><span class="c" style="background: var(--color-bg-muted)">Done</span></td>
+<td><span class="c" style="background: var(--color-success-bg)"><i aria-hidden="true" style="background: var(--color-success)"></i>Cuelga de ella</span></td>
+</tr>
+<tr>
+<th scope="row"><div style="display: flex; flex-direction: column; gap: var(--space-1)"><span class="text-body-strong">Panel: se pierde el filtro al recargar</span><span class="s">5151 · J-230</span></div></th>
+<td>Bug</td>
+<td><span class="c" style="background: var(--color-bg-muted)">Done</span></td>
+<td><span class="c" style="background: var(--color-success-bg)"><i aria-hidden="true" style="background: var(--color-success)"></i>Relacionado</span></td>
+</tr>
+<tr>
+<th scope="row"><div style="display: flex; flex-direction: column; gap: var(--space-1)"><span class="text-body-strong">Corte de llamadas al transferir</span><span class="s">5174 · J-240</span></div></th>
+<td>Bug</td>
+<td><span class="c" style="background: var(--color-bg-muted)">Committed</span></td>
+<td><div style="display: flex; flex-direction: column; gap: var(--space-2); align-items: flex-start"><span class="c" style="background: var(--color-warning-bg)"><i aria-hidden="true" style="background: var(--color-warning)"></i>Sigue en curso</span><span class="s">Cuelga de la delivery pero no está terminado. Fuera del correo hasta que lo decidas.</span></div></td>
+</tr>
+<tr>
+<th scope="row"><div style="display: flex; flex-direction: column; gap: var(--space-1)"><span class="text-body-strong">Subir la versión del SDK de telefonía</span><span class="s">5166 · interno, sin Jira</span></div></th>
+<td>PBI</td>
+<td><span class="c" style="background: var(--color-bg-muted)">Done</span></td>
+<td><div style="display: flex; flex-direction: column; gap: var(--space-2); align-items: flex-start"><span class="c" style="background: var(--color-warning-bg)"><i aria-hidden="true" style="background: var(--color-warning)"></i>Falta la relación</span><span class="s">Fusionado en SBX y sin enlace a la delivery.</span><button type="button" class="b">Añadir relación</button></div></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-8)">
+<span class="s" style="flex: 1 1 300px; min-width: 0">Tras el despliegue, los ítems de la delivery pasan a Deployed con un plan. En CS Level se te da además la lista de ítems de Jira que toca cerrar a mano.</span>
+<a class="b p" href="Plan.dc.html">Marcar como Deployed</a>
+</div>
+</section>
+
+<section style="flex: 1 1 400px; min-width: 0; box-sizing: border-box; padding: var(--space-10); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); display: flex; flex-direction: column; gap: var(--space-6)">
+<h2 class="text-subhead" style="margin: 0">Borrador del correo</h2>
+
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-6)">
+<div style="flex: 1 1 160px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2)">
+<label class="l" for="para">Para quién</label>
+<select id="para" class="f">
+<option>Cliente: claves de Jira</option>
+<option>Equipo: números de Azure DevOps</option>
+</select>
+</div>
+<div style="flex: 1 1 120px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2)">
+<label class="l" for="idioma">Idioma</label>
+<select id="idioma" class="f">
+<option>Español</option>
+<option>Inglés</option>
+</select>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: var(--space-1)">
+<span class="s">Asunto</span>
+<span class="text-body-strong">Delivery [NOMBRE DE LA DELIVERY]: qué entra el [FECHA]</span>
+</div>
+
+<div class="text-body" style="padding: var(--space-8); border-radius: var(--radius-md); background: var(--color-bg-subtle); display: flex; flex-direction: column; gap: var(--space-6)">
+<p style="margin: 0">Hola:</p>
+<p style="margin: 0">El [FECHA] desplegamos en producción la delivery [NOMBRE DE LA DELIVERY]. Esto es lo que entra.</p>
+<div style="display: flex; flex-direction: column; gap: var(--space-1)">
+<strong style="font-weight: 600">Funcionalidad nueva</strong>
+<span>J-214 · Vista de detalle de PNR para el agente</span>
+<span>J-221 · KPI de llamadas atendidas por franja</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: var(--space-1)">
+<strong style="font-weight: 600">Correcciones</strong>
+<span>J-230 · El filtro por cola no guarda la selección</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: var(--space-1)">
+<strong style="font-weight: 600">No entra en esta entrega</strong>
+<span>J-240 · Corte de llamadas al transferir, todavía en curso</span>
+</div>
+<p style="margin: 0">Un saludo,<br>Alfred</p>
+</div>
+
+<span class="s">Para el cliente se usan el título y la clave de Jira, y lo interno no aparece. El texto se rehace al cambiar la tabla; lo que retoques a mano se conserva hasta que lo vuelvas a generar.</span>
+
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-4)">
+<button type="button" class="b p">Copiar texto</button>
+<button type="button" class="b">Abrir en el correo</button>
+<button type="button" class="b">Volver a generar</button>
+</div>
+</section>
+
+</div>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1040}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

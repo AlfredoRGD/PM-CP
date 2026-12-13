@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Conformar sprint</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/teams/tokens.css">
+<link rel="stylesheet" href="ds/teams/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#5b5fc7}a:hover{color:#444791}
+.n{display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:4px;color:var(--color-fg1);text-decoration:none;font-size:14px;line-height:20px}
+.n:hover{background:var(--color-bg-muted);color:var(--color-fg-default)}
+.n[aria-current]{background:var(--color-brand-bg1);color:var(--color-brand-bg4);font-weight:600}
+.g{padding:16px 12px 4px;font-size:12px;line-height:16px;font-weight:600;color:var(--color-fg2)}
+.b{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:40px;padding:0 16px;border:1px solid var(--color-border-default);border-radius:4px;background:var(--color-bg-canvas);color:var(--color-fg-default);font-family:inherit;font-size:14px;line-height:20px;font-weight:600;text-decoration:none;cursor:pointer}
+.b:hover{background:var(--color-bg-subtle);color:var(--color-fg-default)}
+.p{border-color:var(--color-brand);background:var(--color-brand);color:#fff}.p:hover{background:var(--color-brand-bg4);color:#fff}
+.c{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:9999px;font-size:12px;line-height:16px;white-space:nowrap}
+.c i{width:8px;height:8px;border-radius:9999px}
+.s{font-size:12px;line-height:16px;color:var(--color-fg2)}
+.t{width:100%;min-width:700px;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px;line-height:20px}
+.t th,.t td{padding:12px 16px;text-align:left;vertical-align:top;font-weight:400;border-bottom:1px solid var(--color-divider)}
+.t thead th{padding:10px 16px;font-size:12px;line-height:16px;font-weight:600;color:var(--color-fg2);background:var(--color-bg-subtle)}
+.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
+.k{display:flex;align-items:center;gap:8px;font-size:14px;line-height:20px}
+.k input{width:18px;height:18px;margin:0}
+</style>
+</helmet>
+<div style="min-height: 760px; display: flex; flex-wrap: wrap; align-items: stretch; background: var(--color-bg-canvas); font-family: var(--font-sans); color: var(--color-fg-default)">
+
+<nav aria-label="Secciones" style="flex: 1 1 200px; box-sizing: border-box; background: var(--color-bg-subtle); border-right: 1px solid var(--color-divider); padding: var(--space-8); display: flex; flex-direction: column; gap: var(--space-1)">
+<div style="display: flex; align-items: center; gap: var(--space-4); padding: var(--space-4) var(--space-4) var(--space-6)">
+<div style="width: 32px; height: 32px; border-radius: var(--radius-md); background: var(--color-brand); display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 17.5h7M17.5 14v7"></path></svg>
+</div>
+<span class="text-body-strong">Consola PM</span>
+</div>
+<a class="n" href="Panel.dc.html">Inicio</a>
+<span class="g">Rambla y Jira</span>
+<a class="n" href="Igualacion.dc.html">Igualación de ítems</a>
+<a class="n" href="Estados.dc.html">Coherencia de estados</a>
+<a class="n" href="Diccionario.dc.html">Diccionario de estados</a>
+<a class="n" href="Campos.dc.html">Homologación de campos</a>
+<span class="g">Sprint</span>
+<a class="n" href="Sprints.dc.html">Generar sprint</a>
+<a class="n" href="Capacidad.dc.html">Capacidad</a>
+<a class="n" href="Conformar.dc.html" aria-current="page">Conformar sprint</a>
+<a class="n" href="NuevosItems.dc.html">Nuevos ítems y tareas</a>
+<span class="g">Entrega</span>
+<a class="n" href="Delivery.dc.html">Delivery y aviso</a>
+<span class="g">Sistema</span>
+<a class="n" href="Plan.dc.html">Planes y registro</a>
+<a class="n" href="Conexiones.dc.html">Conexiones</a>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: var(--space-16) var(--space-16) var(--space-20); display: flex; flex-direction: column; gap: var(--space-12)">
+
+<header style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--space-8)">
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2)">
+<h1 class="text-title2" style="margin: 0">Conformar el sprint</h1>
+<p class="text-body" style="margin: 0; color: var(--color-fg2); max-width: 780px">El trabajo candidato de CS Level para [SPRINT SIGUIENTE], en orden, y hasta dónde llega la capacidad. Puedes meter o sacar un ítem a mano; el acumulado se recalcula.</p>
+</div>
+<span class="c" style="background: var(--color-warning-bg)"><i aria-hidden="true" style="background: var(--color-warning)"></i>Datos de ejemplo</span>
+</header>
+
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-10); align-items: flex-start">
+
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-6)">
+<div style="overflow-x: auto; border: 1px solid var(--color-border-default); border-radius: var(--radius-lg)">
+<table class="t">
+<thead>
+<tr>
+<th scope="col" style="width: 8%">Orden</th>
+<th scope="col" style="width: 38%">Ítem</th>
+<th scope="col" style="width: 16%">Prioridad en Jira</th>
+<th scope="col" style="width: 12%">Estimación</th>
+<th scope="col" style="width: 12%">Acumulado</th>
+<th scope="col" style="width: 14%">En el sprint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<th scope="row"><div style="display: flex; flex-direction: column; gap: var(--space-1)"><span class="text-body-strong">Corte de llamadas al transferir</span><span class="s">Bug · J-240 ↔ 5174</span></div></th>
+<td>Highest</td>
+<td>24 h</td>
+<td>24 h</td>
+<td><label class="k"><input type="checkbox" checked="checked"> Entra</label></td>
+</tr>
+<tr>
+<td>2</td>
+<th scope="row"><div style="display: flex; flex-direction: column; gap: var(--space-1)"><span class="text-body-strong">Vista de detalle de PNR para el agente</span><span class="s">PBI · J-214 ↔ 5132</span></div></th>
+<td>High</td>
+<td>40 h</td>
+<td>64 h</td>
+<td><label class="k"><input type="checkbox" checked="checked"> Entra</label></td>
+</tr>
+<tr>
+<td>3</td>
+<th scope="row"><div style="display: flex; flex-direction: column; gap: var(--space-1)"><span class="text-body-strong">El filtro por cola no guarda la selección</span><span class="s">Bug · J-230 ↔ 5151</span></div></th>
+<td>High</td>
+<td>12 h</td>
+<td>76 h</td>
+<td><label class="k"><input type="checkbox" checked="checked"> Entra</label></td>
+</tr>
+<tr>
+<td>4</td>
+<th scope="row"><div style="display: flex; flex-direction: column; gap: var(--space-1)"><span class="text-body-strong">KPI de llamadas atendidas por franja</span><span class="s">PBI · J-221 ↔ 5140</span></div></th>
+<td>Medium</td>
+<td>32 h</td>
+<td>108 h</td>
+<td><label class="k"><input type="checkbox" checked="checked"> Entra</label></td>
+</tr>
+<tr>
+<td>5</td>
+<th scope="row"><div style="display: flex; flex-direction: column; gap: var(--space-1)"><span class="text-body-strong">Exportar llamadas a CSV</span><span class="s">PBI · J-233 · aún sin ítem en Azure DevOps</span></div></th>
+<td>Medium</td>
+<td>28 h</td>
+<td>136 h</td>
+<td><label class="k"><input type="checkbox" checked="checked"> Entra</label></td>
+</tr>
+<tr>
+<td style="background: var(--color-bg-subtle)">6</td>
+<th scope="row" style="background: var(--color-bg-subtle)"><div style="display: flex; flex-direction: column; gap: var(--space-1)"><span class="text-body-strong">Ajustes de idioma por agente</span><span class="s">PBI · J-236 · aún sin ítem en Azure DevOps</span></div></th>
+<td style="background: var(--color-bg-subtle)">Low</td>
+<td style="background: var(--color-bg-subtle)">16 h</td>
+<td style="background: var(--color-bg-subtle); color: var(--color-error); font-weight: 600">152 h</td>
+<td style="background: var(--color-bg-subtle)"><label class="k"><input type="checkbox"> No cabe</label></td>
+</tr>
+<tr>
+<td style="background: var(--color-bg-subtle)">7</td>
+<th scope="row" style="background: var(--color-bg-subtle)"><div style="display: flex; flex-direction: column; gap: var(--space-1)"><span class="text-body-strong">Subir la versión del SDK de telefonía</span><span class="s">PBI · 5166 · interno, sin Jira</span></div></th>
+<td style="background: var(--color-bg-subtle)"><span class="s">No tiene</span></td>
+<td style="background: var(--color-bg-subtle)">20 h</td>
+<td style="background: var(--color-bg-subtle); color: var(--color-error); font-weight: 600">172 h</td>
+<td style="background: var(--color-bg-subtle)"><label class="k"><input type="checkbox"> Decide tú</label></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="s" style="margin: 0">Orden en CS Level: la prioridad de Jira y, a igual prioridad, su orden en el backlog de Jira. Lo interno va al final hasta que lo coloques. En Operations, I2 y Airlines se usa el orden del backlog de Azure DevOps.</p>
+</div>
+
+<aside style="flex: 1 1 300px; min-width: 0; box-sizing: border-box; padding: var(--space-10); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); display: flex; flex-direction: column; gap: var(--space-6)">
+<h2 class="text-subhead" style="margin: 0">Capacidad del sprint</h2>
+<div role="img" aria-label="62 horas ya comprometidas y 136 seleccionadas, de 202" style="display: flex; height: 12px; border-radius: var(--radius-full); background: var(--color-bg-muted); overflow: hidden">
+<div style="width: 31%; background: var(--color-neutral-90)"></div>
+<div style="width: 67%; background: var(--color-brand-border1)"></div>
+</div>
+<dl style="margin: 0; display: grid; grid-template-columns: 1fr auto; gap: var(--space-4) var(--space-8)">
+<dt class="text-body" style="color: var(--color-fg1)">Capacidad del equipo</dt><dd class="text-body" style="margin: 0; text-align: right">202 h</dd>
+<dt class="text-body" style="color: var(--color-fg1)">Ya comprometido, arrastrado</dt><dd class="text-body" style="margin: 0; text-align: right">62 h</dd>
+<dt class="text-body" style="color: var(--color-fg1)">Libre para trabajo nuevo</dt><dd class="text-body" style="margin: 0; text-align: right">140 h</dd>
+<dt class="text-body" style="color: var(--color-fg1)">Seleccionado</dt><dd class="text-body" style="margin: 0; text-align: right">136 h</dd>
+<dt class="text-body-strong">Margen</dt><dd class="text-body-strong" style="margin: 0; text-align: right">4 h</dd>
+</dl>
+<p class="s" style="margin: 0; padding-top: var(--space-6); border-top: 1px solid var(--color-divider)">El margen es del equipo entero. Que quepa en total no quiere decir que quepa por persona: míralo en <a href="Capacidad.dc.html">capacidad</a>.</p>
+<a class="b p" href="Plan.dc.html">Calcular plan</a>
+</aside>
+
+</div>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":760}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

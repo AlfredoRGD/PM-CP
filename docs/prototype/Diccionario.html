@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Diccionario de estados</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/teams/tokens.css">
+<link rel="stylesheet" href="ds/teams/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#5b5fc7}a:hover{color:#444791}
+.n{display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:4px;color:var(--color-fg1);text-decoration:none;font-size:14px;line-height:20px}
+.n:hover{background:var(--color-bg-muted);color:var(--color-fg-default)}
+.n[aria-current]{background:var(--color-brand-bg1);color:var(--color-brand-bg4);font-weight:600}
+.g{padding:16px 12px 4px;font-size:12px;line-height:16px;font-weight:600;color:var(--color-fg2)}
+.b{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:40px;padding:0 16px;border:1px solid var(--color-border-default);border-radius:4px;background:var(--color-bg-canvas);color:var(--color-fg-default);font-family:inherit;font-size:14px;line-height:20px;font-weight:600;text-decoration:none;cursor:pointer}
+.b:hover{background:var(--color-bg-subtle);color:var(--color-fg-default)}
+.p{border-color:var(--color-brand);background:var(--color-brand);color:#fff}.p:hover{background:var(--color-brand-bg4);color:#fff}
+.c{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:9999px;font-size:12px;line-height:16px;white-space:nowrap}
+.c i{width:8px;height:8px;border-radius:9999px}
+.s{font-size:12px;line-height:16px;color:var(--color-fg2)}
+.t{width:100%;min-width:860px;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px;line-height:20px}
+.t th,.t td{padding:12px 16px;text-align:left;vertical-align:top;font-weight:400;border-bottom:1px solid var(--color-divider)}
+.t thead th{padding:10px 16px;font-size:12px;line-height:16px;font-weight:600;color:var(--color-fg2);background:var(--color-bg-subtle)}
+.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
+.f{box-sizing:border-box;min-height:40px;padding:0 12px;border:1px solid var(--color-border-default);border-radius:4px;background:var(--color-bg-canvas);color:var(--color-fg-default);font-family:inherit;font-size:14px;line-height:20px}
+</style>
+</helmet>
+<div style="min-height: 1000px; display: flex; flex-wrap: wrap; align-items: stretch; background: var(--color-bg-canvas); font-family: var(--font-sans); color: var(--color-fg-default)">
+
+<nav aria-label="Secciones" style="flex: 1 1 200px; box-sizing: border-box; background: var(--color-bg-subtle); border-right: 1px solid var(--color-divider); padding: var(--space-8); display: flex; flex-direction: column; gap: var(--space-1)">
+<div style="display: flex; align-items: center; gap: var(--space-4); padding: var(--space-4) var(--space-4) var(--space-6)">
+<div style="width: 32px; height: 32px; border-radius: var(--radius-md); background: var(--color-brand); display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 17.5h7M17.5 14v7"></path></svg>
+</div>
+<span class="text-body-strong">Consola PM</span>
+</div>
+<a class="n" href="Panel.dc.html">Inicio</a>
+<span class="g">Rambla y Jira</span>
+<a class="n" href="Igualacion.dc.html">Igualación de ítems</a>
+<a class="n" href="Estados.dc.html">Coherencia de estados</a>
+<a class="n" href="Diccionario.dc.html" aria-current="page">Diccionario de estados</a>
+<a class="n" href="Campos.dc.html">Homologación de campos</a>
+<span class="g">Sprint</span>
+<a class="n" href="Sprints.dc.html">Generar sprint</a>
+<a class="n" href="Capacidad.dc.html">Capacidad</a>
+<a class="n" href="Conformar.dc.html">Conformar sprint</a>
+<a class="n" href="NuevosItems.dc.html">Nuevos ítems y tareas</a>
+<span class="g">Entrega</span>
+<a class="n" href="Delivery.dc.html">Delivery y aviso</a>
+<span class="g">Sistema</span>
+<a class="n" href="Plan.dc.html">Planes y registro</a>
+<a class="n" href="Conexiones.dc.html">Conexiones</a>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: var(--space-16) var(--space-16) var(--space-20); display: flex; flex-direction: column; gap: var(--space-12)">
+
+<header style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--space-8)">
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2)">
+<h1 class="text-title2" style="margin: 0">Diccionario de estados</h1>
+<p class="text-body" style="margin: 0; color: var(--color-fg2); max-width: 780px">Los estados de CS Level y los de Rambla no se llaman igual ni significan lo mismo. Aquí decides a qué equivale cada uno. La coherencia de estados se calcula con esta tabla y con nada más.</p>
+</div>
+<span class="c" style="background: var(--color-warning-bg)"><i aria-hidden="true" style="background: var(--color-warning)"></i>Datos de ejemplo</span>
+</header>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-6)">
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-4)">
+<a class="b p" href="#tabla">PBI ↔ Historia</a>
+<a class="b" href="#tabla">Bug ↔ Bug</a>
+<a class="b" href="#tabla">Tarea ↔ Subtarea</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-4)">
+<button type="button" class="b">Leer estados de los dos sistemas</button>
+<button type="button" class="b">Añadir significado</button>
+<button type="button" class="b p">Guardar diccionario</button>
+</div>
+</div>
+
+<div id="tabla" style="overflow-x: auto; border: 1px solid var(--color-border-default); border-radius: var(--radius-lg)">
+<table class="t">
+<thead>
+<tr>
+<th scope="col" style="width: 15%">Significado común</th>
+<th scope="col" style="width: 17%">Azure DevOps · CS Level</th>
+<th scope="col" style="width: 15%">Jira · Rambla</th>
+<th scope="col" style="width: 29%">Qué quiere decir</th>
+<th scope="col" style="width: 15%">¿Cuenta como hecho?</th>
+<th scope="col" style="width: 9%">Acción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><span class="text-body-strong">Pendiente</span></th>
+<td><div style="display: flex; flex-wrap: wrap; gap: var(--space-2)"><span class="c" style="background: var(--color-bg-muted)">New</span><span class="c" style="background: var(--color-bg-muted)">Approved</span></div></td>
+<td><div style="display: flex; flex-wrap: wrap; gap: var(--space-2)"><span class="c" style="background: var(--color-bg-muted)">To Do</span></div></td>
+<td style="color: var(--color-fg1)">Registrado y sin empezar. Azure DevOps lo parte en dos pasos; Jira lo deja en uno.</td>
+<td><span class="c" style="background: var(--color-bg-muted)"><i aria-hidden="true" style="background: var(--color-neutral-90)"></i>No</span></td>
+<td><button type="button" class="b">Editar</button></td>
+</tr>
+<tr>
+<th scope="row"><span class="text-body-strong">En curso</span></th>
+<td><div style="display: flex; flex-wrap: wrap; gap: var(--space-2)"><span class="c" style="background: var(--color-bg-muted)">Committed</span></div></td>
+<td><div style="display: flex; flex-wrap: wrap; gap: var(--space-2)"><span class="c" style="background: var(--color-bg-muted)">In Progress</span></div></td>
+<td style="color: var(--color-fg1)">Comprometido en el sprint y con alguien trabajando en ello.</td>
+<td><span class="c" style="background: var(--color-bg-muted)"><i aria-hidden="true" style="background: var(--color-neutral-90)"></i>No</span></td>
+<td><button type="button" class="b">Editar</button></td>
+</tr>
+<tr>
+<th scope="row"><span class="text-body-strong">En validación</span></th>
+<td><div style="display: flex; flex-wrap: wrap; gap: var(--space-2)"><span class="c" style="background: var(--color-bg-muted)">Done</span></div></td>
+<td><div style="display: flex; flex-wrap: wrap; gap: var(--space-2)"><span class="c" style="background: var(--color-bg-muted)">In Review</span></div></td>
+<td style="color: var(--color-fg1)">Desarrollo terminado y probado en SBX. El cliente todavía no lo da por bueno.</td>
+<td><span class="c" style="background: var(--color-warning-bg)"><i aria-hidden="true" style="background: var(--color-warning)"></i>Solo para el equipo</span></td>
+<td><button type="button" class="b">Editar</button></td>
+</tr>
+<tr>
+<th scope="row"><span class="text-body-strong">Entregado</span></th>
+<td><div style="display: flex; flex-wrap: wrap; gap: var(--space-2)"><span class="c" style="background: var(--color-bg-muted)">Deployed</span></div></td>
+<td><div style="display: flex; flex-wrap: wrap; gap: var(--space-2)"><span class="c" style="background: var(--color-bg-muted)">Done</span></div></td>
+<td style="color: var(--color-fg1)">En producción y aceptado. Es el único punto en que los dos lados dicen «hecho».</td>
+<td><span class="c" style="background: var(--color-success-bg)"><i aria-hidden="true" style="background: var(--color-success)"></i>Para los dos</span></td>
+<td><button type="button" class="b">Editar</button></td>
+</tr>
+<tr>
+<th scope="row"><span class="text-body-strong">Descartado</span></th>
+<td><div style="display: flex; flex-wrap: wrap; gap: var(--space-2)"><span class="c" style="background: var(--color-bg-muted)">Removed</span></div></td>
+<td><span class="s">Sin estado equivalente</span></td>
+<td style="color: var(--color-fg1)">Se retira del trabajo. En el flujo de Jira no hay un estado propio para esto.</td>
+<td><span class="c" style="background: var(--color-bg-muted)"><i aria-hidden="true" style="background: var(--color-neutral-90)"></i>No aplica</span></td>
+<td><button type="button" class="b">Editar</button></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-10); align-items: stretch">
+
+<section style="flex: 1 1 380px; min-width: 0; box-sizing: border-box; padding: var(--space-10); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); display: flex; flex-direction: column; gap: var(--space-8)">
+<h2 class="text-subhead" style="margin: 0">Qué significa «hecho» en cada lado</h2>
+<div style="display: flex; flex-direction: column; gap: var(--space-1)">
+<span class="text-body-strong">Done en Azure DevOps</span>
+<span class="text-body" style="color: var(--color-fg1)">Terminado por el equipo: integrado y probado en SBX.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: var(--space-1)">
+<span class="text-body-strong">Deployed en Azure DevOps</span>
+<span class="text-body" style="color: var(--color-fg1)">Desplegado en producción.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: var(--space-1)">
+<span class="text-body-strong">Done en Jira</span>
+<span class="text-body" style="color: var(--color-fg1)">Aceptado por el cliente.</span>
+</div>
+<p class="text-body" style="margin: 0; padding-top: var(--space-6); border-top: 1px solid var(--color-divider)">Por eso el Done de Azure DevOps equivale al In Review de Jira, y no a su Done.</p>
+</section>
+
+<section style="flex: 1 1 380px; min-width: 0; box-sizing: border-box; padding: var(--space-10); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); background: var(--color-warning-bg); display: flex; flex-direction: column; gap: var(--space-8)">
+<h2 class="text-subhead" style="margin: 0">Estados sin clasificar</h2>
+<p class="text-body" style="margin: 0">Existen en un sistema y no están en el diccionario. Mientras haya alguno, la coherencia no se calcula para los ítems que lo usan: la consola no adivina.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-6); padding: var(--space-6) var(--space-8); border-radius: var(--radius-md); background: var(--color-bg-canvas)">
+<div style="flex: 1 1 180px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-1)">
+<span class="text-body-strong">Blocked</span>
+<span class="s">Jira · lo usa 1 ítem enlazado</span>
+</div>
+<label class="s" for="clasificar-blocked" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">Significado para Blocked</label>
+<select id="clasificar-blocked" class="f" style="flex: 1 1 200px">
+<option>Elegir significado…</option>
+<option>Pendiente</option>
+<option>En curso</option>
+<option>En validación</option>
+<option>Entregado</option>
+<option>Descartado</option>
+<option>Significado nuevo…</option>
+</select>
+</div>
+</section>
+
+</div>
+
+<p class="s" style="margin: 0">Los nombres de los estados se leen de cada sistema; aquí solo decides a qué equivalen. Hay un diccionario por cada pareja de tipos, y cada cambio queda fechado en el registro.</p>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

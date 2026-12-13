@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Inicio</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/teams/tokens.css">
+<link rel="stylesheet" href="ds/teams/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#5b5fc7}a:hover{color:#444791}
+.n{display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:4px;color:var(--color-fg1);text-decoration:none;font-size:14px;line-height:20px}
+.n:hover{background:var(--color-bg-muted);color:var(--color-fg-default)}
+.g{padding:16px 12px 4px;font-size:12px;line-height:16px;font-weight:600;color:var(--color-fg2)}
+.t{width:100%;min-width:760px;border-collapse:separate;border-spacing:0;overflow:clip}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+</style>
+</helmet>
+<div style="min-height: 1260px; display: flex; flex-wrap: wrap; align-items: stretch; background: var(--color-bg-canvas); font-family: var(--font-sans); color: var(--color-fg-default)">
+
+<nav aria-label="Secciones" style="flex: 1 1 200px; box-sizing: border-box; background: var(--color-bg-subtle); border-right: 1px solid var(--color-divider); padding: var(--space-8); display: flex; flex-direction: column; gap: var(--space-2)">
+<div style="display: flex; align-items: center; gap: var(--space-4); padding: var(--space-4) var(--space-4) var(--space-8)">
+<div style="width: 32px; height: 32px; border-radius: var(--radius-md); background: var(--color-brand); display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 17.5h7M17.5 14v7"></path></svg>
+</div>
+<span class="text-body-strong">Consola PM</span>
+</div>
+<a href="Panel.dc.html" aria-current="page" class="text-body-strong" style="display: flex; align-items: center; min-height: 40px; padding: 0 var(--space-6); border-radius: var(--radius-md); background: var(--color-brand-bg1); color: var(--color-brand-bg4); text-decoration: none">Inicio</a>
+<span class="g">Rambla y Jira</span>
+<a class="n" href="Igualacion.dc.html">Igualación de ítems</a>
+<a class="n" href="Estados.dc.html">Coherencia de estados</a>
+<a class="n" href="Diccionario.dc.html">Diccionario de estados</a>
+<a class="n" href="Campos.dc.html">Homologación de campos</a>
+<span class="g">Sprint</span>
+<a class="n" href="Sprints.dc.html">Generar sprint</a>
+<a class="n" href="Capacidad.dc.html">Capacidad</a>
+<a class="n" href="Conformar.dc.html">Conformar sprint</a>
+<a class="n" href="NuevosItems.dc.html">Nuevos ítems y tareas</a>
+<span class="g">Entrega</span>
+<a class="n" href="Delivery.dc.html">Delivery y aviso</a>
+<span class="g">Sistema</span>
+<a class="n" href="Plan.dc.html">Planes y registro</a>
+<a href="Conexiones.dc.html" class="text-body" style="display: flex; align-items: center; min-height: 40px; padding: 0 var(--space-6); border-radius: var(--radius-md); color: var(--color-fg1); text-decoration: none">Conexiones</a>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: var(--space-16) var(--space-16) var(--space-20); display: flex; flex-direction: column; gap: var(--space-12)">
+
+<header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-8)">
+<div style="display: flex; flex-direction: column; gap: var(--space-2)">
+<h1 class="text-title2" style="margin: 0">Tus cuatro proyectos</h1>
+<p class="text-body" style="margin: 0; color: var(--color-fg2)">Datos en vivo de cada sistema. No hay copia local.</p>
+</div>
+<a href="Conexiones.dc.html" class="text-caption" style="display: flex; align-items: center; gap: var(--space-3); min-height: 32px; padding: 0 var(--space-6); border-radius: var(--radius-full); background: var(--color-success-bg); color: var(--color-fg-default); text-decoration: none"><span style="width: 8px; height: 8px; border-radius: var(--radius-full); background: var(--color-success)"></span>Conexiones comprobadas</a>
+</header>
+
+<div style="overflow-x: auto; border: 1px solid var(--color-border-default); border-radius: var(--radius-lg)">
+<table class="t">
+<thead>
+<tr>
+<th scope="col" class="text-caption" style="width: 24%; padding: var(--space-5) var(--space-8); text-align: left; font-weight: 600; color: var(--color-fg2); background: var(--color-bg-subtle); border-bottom: 1px solid var(--color-divider)">Proyecto</th>
+<th scope="col" class="text-caption" style="width: 18%; padding: var(--space-5) var(--space-8); text-align: left; font-weight: 600; color: var(--color-fg2); background: var(--color-bg-subtle); border-bottom: 1px solid var(--color-divider)">Azure DevOps</th>
+<th scope="col" class="text-caption" style="width: 18%; padding: var(--space-5) var(--space-8); text-align: left; font-weight: 600; color: var(--color-fg2); background: var(--color-bg-subtle); border-bottom: 1px solid var(--color-divider)">Sprint en curso</th>
+<th scope="col" class="text-caption" style="width: 20%; padding: var(--space-5) var(--space-8); text-align: left; font-weight: 600; color: var(--color-fg2); background: var(--color-bg-subtle); border-bottom: 1px solid var(--color-divider)">Capacidad frente a lo estimado</th>
+<th scope="col" class="text-caption" style="width: 20%; padding: var(--space-5) var(--space-8); text-align: left; font-weight: 600; color: var(--color-fg2); background: var(--color-bg-subtle); border-bottom: 1px solid var(--color-divider)">Jira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="padding: var(--space-6) var(--space-8); text-align: left; vertical-align: top; border-bottom: 1px solid var(--color-divider)"><div style="display: flex; flex-direction: column"><span class="text-body-strong">CS Level</span><span class="text-caption" style="font-weight: 400; color: var(--color-fg2)">Rambla · cliente LEVEL</span></div></th>
+<td class="text-body" style="padding: var(--space-6) var(--space-8); vertical-align: top; border-bottom: 1px solid var(--color-divider)">airpricing</td>
+<td class="text-body" style="padding: var(--space-6) var(--space-8); vertical-align: top; border-bottom: 1px solid var(--color-divider)">[SPRINT]</td>
+<td class="text-body" style="padding: var(--space-6) var(--space-8); vertical-align: top; border-bottom: 1px solid var(--color-divider)">[H LIBRES] / [H ESTIMADAS]</td>
+<td style="padding: var(--space-6) var(--space-8); vertical-align: top; border-bottom: 1px solid var(--color-divider)"><div style="display: flex; flex-direction: column"><span class="text-body">Rambla</span><span class="text-caption" style="color: var(--color-fg2)">[N] ítems sin pareja</span></div></td>
+</tr>
+<tr>
+<th scope="row" style="padding: var(--space-6) var(--space-8); text-align: left; vertical-align: top; border-bottom: 1px solid var(--color-divider)"><div style="display: flex; flex-direction: column"><span class="text-body-strong">Operations</span><span class="text-caption" style="font-weight: 400; color: var(--color-fg2)">Equipo de operaciones</span></div></th>
+<td class="text-body" style="padding: var(--space-6) var(--space-8); vertical-align: top; border-bottom: 1px solid var(--color-divider)">airpricing</td>
+<td class="text-body" style="padding: var(--space-6) var(--space-8); vertical-align: top; border-bottom: 1px solid var(--color-divider)">[SPRINT]</td>
+<td class="text-body" style="padding: var(--space-6) var(--space-8); vertical-align: top; border-bottom: 1px solid var(--color-divider)">[H LIBRES] / [H ESTIMADAS]</td>
+<td class="text-body" style="padding: var(--space-6) var(--space-8); vertical-align: top; border-bottom: 1px solid var(--color-divider); color: var(--color-fg2)">No tiene</td>
+</tr>
+<tr>
+<th scope="row" style="padding: var(--space-6) var(--space-8); text-align: left; vertical-align: top; border-bottom: 1px solid var(--color-divider)"><div style="display: flex; flex-direction: column"><span class="text-body-strong">I2</span><span class="text-caption" style="font-weight: 400; color: var(--color-fg2)">Iberia Express</span></div></th>
+<td class="text-body" style="padding: var(--space-6) var(--space-8); vertical-align: top; border-bottom: 1px solid var(--color-divider)">Iberia Express</td>
+<td class="text-body" style="padding: var(--space-6) var(--space-8); vertical-align: top; border-bottom: 1px solid var(--color-divider)">[SPRINT]</td>
+<td class="text-body" style="padding: var(--space-6) var(--space-8); vertical-align: top; border-bottom: 1px solid var(--color-divider)">[H LIBRES] / [H ESTIMADAS]</td>
+<td class="text-body" style="padding: var(--space-6) var(--space-8); vertical-align: top; border-bottom: 1px solid var(--color-divider); color: var(--color-fg2)">No tiene</td>
+</tr>
+<tr>
+<th scope="row" style="padding: var(--space-6) var(--space-8); text-align: left; vertical-align: top; border-bottom: 1px solid var(--color-divider)"><div style="display: flex; flex-direction: column"><span class="text-body-strong">Airlines</span><span class="text-caption" style="font-weight: 400; color: var(--color-fg2)">Iberia Express</span></div></th>
+<td class="text-body" style="padding: var(--space-6) var(--space-8); vertical-align: top; border-bottom: 1px solid var(--color-divider)">Iberia Express</td>
+<td class="text-body" style="padding: var(--space-6) var(--space-8); vertical-align: top; border-bottom: 1px solid var(--color-divider)">[SPRINT]</td>
+<td class="text-body" style="padding: var(--space-6) var(--space-8); vertical-align: top; border-bottom: 1px solid var(--color-divider)">[H LIBRES] / [H ESTIMADAS]</td>
+<td class="text-body" style="padding: var(--space-6) var(--space-8); vertical-align: top; border-bottom: 1px solid var(--color-divider); color: var(--color-fg2)">No tiene</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<section style="display: flex; flex-direction: column; gap: var(--space-6)">
+<h2 class="text-subhead" style="margin: 0">Operaciones</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-8)">
+
+<article style="box-sizing: border-box; padding: var(--space-8); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); display: flex; flex-direction: column; gap: var(--space-4)">
+<span class="text-caption" style="color: var(--color-brand-bg4); font-weight: 600">Solo CS Level</span>
+<h3 class="text-body-strong" style="margin: 0; font-size: 16px">Igualar ítems con Jira</h3>
+<p class="text-body" style="margin: 0; flex-grow: 1; color: var(--color-fg1)">Propone parejas entre Rambla y CS Level por título y contexto. Tú confirmas cada una y el enlace queda guardado.</p>
+<a class="text-body-strong" style="align-self: flex-start; display: inline-flex; align-items: center; box-sizing: border-box; text-decoration: none; min-height: 40px; padding: 0 var(--btn-px-lg); border: 1px solid var(--color-border-default); border-radius: var(--btn-radius); background: var(--color-bg-canvas); color: var(--color-fg-default); font-family: inherit; cursor: pointer" href="Igualacion.dc.html">Revisar parejas</a>
+</article>
+
+<article style="box-sizing: border-box; padding: var(--space-8); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); display: flex; flex-direction: column; gap: var(--space-4)">
+<span class="text-caption" style="color: var(--color-brand-bg4); font-weight: 600">Solo CS Level</span>
+<h3 class="text-body-strong" style="margin: 0; font-size: 16px">Coherencia de estados</h3>
+<p class="text-body" style="margin: 0; flex-grow: 1; color: var(--color-fg1)">Compara el estado de cada pareja enlazada. Corrige el lado de Azure DevOps y lista lo que toca cambiar a mano en Jira.</p>
+<a class="text-body-strong" style="align-self: flex-start; display: inline-flex; align-items: center; box-sizing: border-box; text-decoration: none; min-height: 40px; padding: 0 var(--btn-px-lg); border: 1px solid var(--color-border-default); border-radius: var(--btn-radius); background: var(--color-bg-canvas); color: var(--color-fg-default); font-family: inherit; cursor: pointer" href="Estados.dc.html">Ver diferencias</a>
+</article>
+
+<article style="box-sizing: border-box; padding: var(--space-8); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); display: flex; flex-direction: column; gap: var(--space-4)">
+<span class="text-caption" style="color: var(--color-fg2); font-weight: 600">Los cuatro proyectos</span>
+<h3 class="text-body-strong" style="margin: 0; font-size: 16px">Generar sprint</h3>
+<p class="text-body" style="margin: 0; flex-grow: 1; color: var(--color-fg1)">Crea el sprint siguiente y arrastra lo que no se cerró, o clona un sprint entero. Conserva a quién está asignado cada ítem.</p>
+<a class="text-body-strong" style="align-self: flex-start; display: inline-flex; align-items: center; box-sizing: border-box; text-decoration: none; min-height: 40px; padding: 0 var(--btn-px-lg); border: 1px solid var(--color-border-default); border-radius: var(--btn-radius); background: var(--color-bg-canvas); color: var(--color-fg-default); font-family: inherit; cursor: pointer" href="Sprints.dc.html">Preparar sprint</a>
+</article>
+
+<article style="box-sizing: border-box; padding: var(--space-8); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); display: flex; flex-direction: column; gap: var(--space-4)">
+<span class="text-caption" style="color: var(--color-fg2); font-weight: 600">Los cuatro proyectos</span>
+<h3 class="text-body-strong" style="margin: 0; font-size: 16px">Capacidad del equipo</h3>
+<p class="text-body" style="margin: 0; flex-grow: 1; color: var(--color-fg1)">Días libres y horas por persona en el sprint, frente a las horas estimadas que ya tiene asignadas.</p>
+<a class="text-body-strong" style="align-self: flex-start; display: inline-flex; align-items: center; box-sizing: border-box; text-decoration: none; min-height: 40px; padding: 0 var(--btn-px-lg); border: 1px solid var(--color-border-default); border-radius: var(--btn-radius); background: var(--color-bg-canvas); color: var(--color-fg-default); font-family: inherit; cursor: pointer" href="Capacidad.dc.html">Ver capacidad</a>
+</article>
+
+<article style="box-sizing: border-box; padding: var(--space-8); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); display: flex; flex-direction: column; gap: var(--space-4)">
+<span class="text-caption" style="color: var(--color-fg2); font-weight: 600">Los cuatro proyectos</span>
+<h3 class="text-body-strong" style="margin: 0; font-size: 16px">Conformar el sprint</h3>
+<p class="text-body" style="margin: 0; flex-grow: 1; color: var(--color-fg1)">Ordena el trabajo candidato y lo encaja contra la capacidad. En CS Level manda la prioridad que marca Jira.</p>
+<a class="text-body-strong" style="align-self: flex-start; display: inline-flex; align-items: center; box-sizing: border-box; text-decoration: none; min-height: 40px; padding: 0 var(--btn-px-lg); border: 1px solid var(--color-border-default); border-radius: var(--btn-radius); background: var(--color-bg-canvas); color: var(--color-fg-default); font-family: inherit; cursor: pointer" href="Conformar.dc.html">Montar sprint</a>
+</article>
+
+<article style="box-sizing: border-box; padding: var(--space-8); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); display: flex; flex-direction: column; gap: var(--space-4)">
+<span class="text-caption" style="color: var(--color-fg2); font-weight: 600">Los cuatro proyectos</span>
+<h3 class="text-body-strong" style="margin: 0; font-size: 16px">Crear ítems y tareas</h3>
+<p class="text-body" style="margin: 0; flex-grow: 1; color: var(--color-fg1)">Genera tareas hijas desde el texto del PBI o del bug, con una estimación apoyada en ítems parecidos ya cerrados.</p>
+<a class="text-body-strong" style="align-self: flex-start; display: inline-flex; align-items: center; box-sizing: border-box; text-decoration: none; min-height: 40px; padding: 0 var(--btn-px-lg); border: 1px solid var(--color-border-default); border-radius: var(--btn-radius); background: var(--color-bg-canvas); color: var(--color-fg-default); font-family: inherit; cursor: pointer" href="NuevosItems.dc.html">Proponer tareas</a>
+</article>
+
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: var(--space-6)">
+<h2 class="text-subhead" style="margin: 0">Reglas de equivalencia con Jira</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-8)">
+<a href="Diccionario.dc.html" style="box-sizing: border-box; padding: var(--space-8); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); display: flex; flex-direction: column; gap: var(--space-2); text-decoration: none; color: var(--color-fg-default)">
+<span class="text-body-strong" style="font-size: 16px">Diccionario de estados</span>
+<span class="text-body" style="color: var(--color-fg1)">A qué equivale cada estado de un lado en el otro, y qué significa «hecho» en cada uno.</span>
+</a>
+<a href="Campos.dc.html" style="box-sizing: border-box; padding: var(--space-8); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); display: flex; flex-direction: column; gap: var(--space-2); text-decoration: none; color: var(--color-fg-default)">
+<span class="text-body-strong" style="font-size: 16px">Homologación de campos</span>
+<span class="text-body" style="color: var(--color-fg1)">Qué campo de una plantilla corresponde a cuál de la otra, y cómo se convierte el valor.</span>
+</a>
+</div>
+</section>
+
+<section style="box-sizing: border-box; padding: var(--space-10); border-radius: var(--radius-lg); background: var(--color-bg-subtle); display: flex; flex-direction: column; gap: var(--space-8)">
+<h2 class="text-subhead" style="margin: 0">Así se aplica cualquier cambio</h2>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-8)">
+<li style="display: flex; flex-direction: column; gap: var(--space-2)"><span class="text-body-strong">1 · Plan</span><span class="text-body" style="color: var(--color-fg1)">La operación calcula qué cambiaría. No envía nada.</span></li>
+<li style="display: flex; flex-direction: column; gap: var(--space-2)"><span class="text-body-strong">2 · Revisión</span><span class="text-body" style="color: var(--color-fg1)">Ves ítem por ítem el valor de antes y el de después.</span></li>
+<li style="display: flex; flex-direction: column; gap: var(--space-2)"><span class="text-body-strong">3 · Aplicar</span><span class="text-body" style="color: var(--color-fg1)">Se pide el permiso de escritura, se prueba con un ítem y luego va el resto.</span></li>
+<li style="display: flex; flex-direction: column; gap: var(--space-2)"><span class="text-body-strong">4 · Registro</span><span class="text-body" style="color: var(--color-fg1)">Queda anotado cada valor anterior para poder deshacer.</span></li>
+</ol>
+</section>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1260}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

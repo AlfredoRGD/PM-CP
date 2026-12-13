@@ -1,0 +1,111 @@
+{
+  "$comment": "Committed Claude Code project settings. Read-only for agents.",
+  "permissions": {
+    "deny": [
+      "Edit(HARNESS.md)",
+      "Write(HARNESS.md)",
+      "Edit(docs/constitution.md)",
+      "Write(docs/constitution.md)",
+      "Edit(docs/domain/context-map.md)",
+      "Write(docs/domain/context-map.md)",
+      "Edit(arch/**)",
+      "Write(arch/**)",
+      "Edit(.claude/**)",
+      "Write(.claude/**)",
+      "Edit(.github/workflows/**)",
+      "Write(.github/workflows/**)",
+      "Edit(.pre-commit-config.yaml)",
+      "Write(.pre-commit-config.yaml)",
+      "Read(.env*)",
+      "Read(secrets/**)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(git reset --hard*)",
+      "Bash(git rebase -i*)",
+      "Bash(git commit --amend*)",
+      "Bash(git branch -D*)",
+      "Bash(rm -rf*)",
+      "Bash(chmod 777*)",
+      "Bash(curl*)",
+      "Bash(wget*)",
+      "Edit(scripts/hooks/**)",
+      "Write(scripts/hooks/**)",
+      "Edit(scripts/gates.sh)",
+      "Write(scripts/gates.sh)",
+      "Edit(eslint.config.js)",
+      "Write(eslint.config.js)",
+      "Read(**/*.pem)",
+      "Read(**/*keychain*)",
+      "Bash(security find-generic-password*)",
+      "Bash(az *)",
+      "Bash(gh auth token*)"
+    ],
+    "allow": [
+      "Bash(pnpm test*)",
+      "Bash(pnpm lint*)",
+      "Bash(pnpm types*)",
+      "Bash(pnpm arch*)",
+      "Bash(pnpm check*)",
+      "Bash(pnpm secrets*)",
+      "Bash(pnpm format*)",
+      "Bash(scripts/gates.sh*)",
+      "Bash(scripts/blocked.sh*)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git add*)",
+      "Bash(git commit*)",
+      "Bash(git checkout -b task/*)",
+      "Bash(git log*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "scripts/hooks/protect-paths.sh"
+          },
+          {
+            "type": "command",
+            "command": "scripts/hooks/secret-scan-write.sh"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "scripts/hooks/deny-destructive.sh"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "scripts/hooks/test-integrity.sh"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "scripts/gates.sh --on-stop",
+            "timeout": 600
+          }
+        ]
+      }
+    ]
+  }
+}

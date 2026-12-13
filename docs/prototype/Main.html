@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Inicio de sesión</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/teams/tokens.css">
+<link rel="stylesheet" href="ds/teams/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#5b5fc7}a:hover{color:#444791}
+</style>
+</helmet>
+<div style="min-height: 900px; box-sizing: border-box; background: var(--color-bg-subtle); font-family: var(--font-sans); color: var(--color-fg-default); padding: var(--space-24) var(--space-12); display: flex; justify-content: center; align-items: center">
+<div style="width: 100%; max-width: 1120px; display: flex; flex-wrap: wrap; gap: var(--space-16); align-items: stretch">
+
+<main style="flex: 1 1 440px; min-width: 0; box-sizing: border-box; background: var(--color-bg-canvas); border-radius: var(--radius-lg); box-shadow: var(--shadow-8); padding: var(--space-20); display: flex; flex-direction: column; gap: var(--space-12)">
+<div style="display: flex; align-items: center; gap: var(--space-6)">
+<div style="width: 40px; height: 40px; border-radius: var(--radius-md); background: var(--color-brand); display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 17.5h7M17.5 14v7"></path></svg>
+</div>
+<div style="display: flex; flex-direction: column">
+<span class="text-body-strong">Consola PM</span>
+<span class="text-caption" style="color: var(--color-fg2)">Aplicación local · un solo usuario</span>
+</div>
+</div>
+
+<h1 class="text-title2" style="margin: 0">Inicia sesión con tu cuenta de Airplane Solutions</h1>
+<p class="text-body" style="margin: 0; color: var(--color-fg1)">Se abre el navegador del sistema en la página de Microsoft. La contraseña y la verificación en dos pasos se resuelven allí: esta aplicación no las ve ni las guarda.</p>
+
+<a href="Conexiones.dc.html" class="text-body-strong" style="display: flex; align-items: center; justify-content: center; gap: var(--space-4); min-height: 48px; padding: 0 var(--btn-px-lg); border-radius: var(--btn-radius); background: var(--color-brand); color: var(--color-fg-on-brand); text-decoration: none; box-shadow: var(--shadow-2)">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"></path></svg>
+Continuar con Microsoft</a>
+
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-6)">
+<li style="display: flex; gap: var(--space-6); align-items: flex-start">
+<span class="text-caption" style="flex: none; width: 24px; height: 24px; border-radius: var(--radius-full); background: var(--color-brand-bg1); color: var(--color-brand-bg4); font-weight: 600; display: flex; align-items: center; justify-content: center">1</span>
+<span class="text-body"><strong style="font-weight: 600">Cuenta de trabajo.</strong> Eliges la cuenta de Airplane Solutions en el navegador.</span>
+</li>
+<li style="display: flex; gap: var(--space-6); align-items: flex-start">
+<span class="text-caption" style="flex: none; width: 24px; height: 24px; border-radius: var(--radius-full); background: var(--color-brand-bg1); color: var(--color-brand-bg4); font-weight: 600; display: flex; align-items: center; justify-content: center">2</span>
+<span class="text-body"><strong style="font-weight: 600">Verificación en dos pasos.</strong> La pide tu organización según su política, con tu método habitual.</span>
+</li>
+<li style="display: flex; gap: var(--space-6); align-items: flex-start">
+<span class="text-caption" style="flex: none; width: 24px; height: 24px; border-radius: var(--radius-full); background: var(--color-brand-bg1); color: var(--color-brand-bg4); font-weight: 600; display: flex; align-items: center; justify-content: center">3</span>
+<span class="text-body"><strong style="font-weight: 600">Vuelta a la consola.</strong> Se comprueban las conexiones y entras.</span>
+</li>
+</ol>
+
+<p class="text-caption" style="margin: 0; padding-top: var(--space-8); border-top: 1px solid var(--color-divider); color: var(--color-fg2)">La sesión se renueva sola mientras la política de tu organización lo permita. Si vuelve a pedir verificación, se abre el navegador otra vez.</p>
+</main>
+
+<aside style="flex: 1 1 440px; min-width: 0; box-sizing: border-box; padding: var(--space-20) var(--space-8); display: flex; flex-direction: column; gap: var(--space-10)">
+<h2 class="text-headline" style="margin: 0">Una sesión, tres accesos</h2>
+
+<div style="display: flex; flex-direction: column; gap: var(--space-6)">
+<div style="background: var(--color-bg-canvas); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); padding: var(--space-8); display: flex; flex-direction: column; gap: var(--space-3)">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-4)">
+<span class="text-body-strong">Azure DevOps · airpricing</span>
+<span class="text-caption" style="display: flex; align-items: center; gap: var(--space-3); padding: var(--space-1) var(--space-4); border-radius: var(--radius-full); background: var(--color-success-bg)"><span style="width: 8px; height: 8px; border-radius: var(--radius-full); background: var(--color-success)"></span>Automático</span>
+</div>
+<span class="text-caption" style="color: var(--color-fg2)">CS Level (Rambla) y Operations</span>
+<span class="text-body" style="color: var(--color-fg1)">El token de Microsoft Entra sale de esta misma sesión. No hay nada que pegar ni que renovar a mano.</span>
+</div>
+
+<div style="background: var(--color-bg-canvas); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); padding: var(--space-8); display: flex; flex-direction: column; gap: var(--space-3)">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-4)">
+<span class="text-body-strong">Azure DevOps · Iberia Express</span>
+<span class="text-caption" style="display: flex; align-items: center; gap: var(--space-3); padding: var(--space-1) var(--space-4); border-radius: var(--radius-full); background: var(--color-warning-bg)"><span style="width: 8px; height: 8px; border-radius: var(--radius-full); background: var(--color-warning)"></span>Automático, por verificar</span>
+</div>
+<span class="text-caption" style="color: var(--color-fg2)">I2 y Airlines</span>
+<span class="text-body" style="color: var(--color-fg1)">Misma cuenta, como invitado. Se pide un token aparte a su directorio; depende de que su política lo admita.</span>
+</div>
+
+<div style="background: var(--color-bg-canvas); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); padding: var(--space-8); display: flex; flex-direction: column; gap: var(--space-3)">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-4)">
+<span class="text-body-strong">Jira · Rambla</span>
+<span class="text-caption" style="display: flex; align-items: center; gap: var(--space-3); padding: var(--space-1) var(--space-4); border-radius: var(--radius-full); background: var(--color-bg-muted)"><span style="width: 8px; height: 8px; border-radius: var(--radius-full); background: var(--color-neutral-90)"></span>Token propio · solo lectura</span>
+</div>
+<span class="text-caption" style="color: var(--color-fg2)">El tablero del cliente, LEVEL</span>
+<span class="text-body" style="color: var(--color-fg1)">Jira no entra con esta sesión. Su token de API se guarda una vez en el llavero de macOS y la consola lo lee tras iniciar sesión.</span>
+</div>
+</div>
+
+<p class="text-caption" style="margin: 0; color: var(--color-fg2)">Lectura por defecto. La escritura en Azure DevOps solo se pide al aplicar un plan que ya has revisado. Ninguna credencial sale de este equipo.</p>
+</aside>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Conexiones y permisos</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/teams/tokens.css">
+<link rel="stylesheet" href="ds/teams/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#5b5fc7}a:hover{color:#444791}
+.n{display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:4px;color:var(--color-fg1);text-decoration:none;font-size:14px;line-height:20px}
+.n:hover{background:var(--color-bg-muted);color:var(--color-fg-default)}
+.g{padding:16px 12px 4px;font-size:12px;line-height:16px;font-weight:600;color:var(--color-fg2)}
+.t{width:100%;min-width:860px;border-collapse:separate;border-spacing:0;overflow:clip}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+</style>
+</helmet>
+<div style="min-height: 1020px; display: flex; flex-wrap: wrap; align-items: stretch; background: var(--color-bg-canvas); font-family: var(--font-sans); color: var(--color-fg-default)">
+
+<nav aria-label="Secciones" style="flex: 1 1 200px; box-sizing: border-box; background: var(--color-bg-subtle); border-right: 1px solid var(--color-divider); padding: var(--space-8); display: flex; flex-direction: column; gap: var(--space-2)">
+<div style="display: flex; align-items: center; gap: var(--space-4); padding: var(--space-4) var(--space-4) var(--space-8)">
+<div style="width: 32px; height: 32px; border-radius: var(--radius-md); background: var(--color-brand); display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 17.5h7M17.5 14v7"></path></svg>
+</div>
+<span class="text-body-strong">Consola PM</span>
+</div>
+<a href="Panel.dc.html" class="text-body" style="display: flex; align-items: center; min-height: 40px; padding: 0 var(--space-6); border-radius: var(--radius-md); color: var(--color-fg1); text-decoration: none">Inicio</a>
+<span class="g">Rambla y Jira</span>
+<a class="n" href="Igualacion.dc.html">Igualación de ítems</a>
+<a class="n" href="Estados.dc.html">Coherencia de estados</a>
+<a class="n" href="Diccionario.dc.html">Diccionario de estados</a>
+<a class="n" href="Campos.dc.html">Homologación de campos</a>
+<span class="g">Sprint</span>
+<a class="n" href="Sprints.dc.html">Generar sprint</a>
+<a class="n" href="Capacidad.dc.html">Capacidad</a>
+<a class="n" href="Conformar.dc.html">Conformar sprint</a>
+<a class="n" href="NuevosItems.dc.html">Nuevos ítems y tareas</a>
+<span class="g">Entrega</span>
+<a class="n" href="Delivery.dc.html">Delivery y aviso</a>
+<span class="g">Sistema</span>
+<a class="n" href="Plan.dc.html">Planes y registro</a>
+<a href="Conexiones.dc.html" aria-current="page" class="text-body-strong" style="display: flex; align-items: center; min-height: 40px; padding: 0 var(--space-6); border-radius: var(--radius-md); background: var(--color-brand-bg1); color: var(--color-brand-bg4); text-decoration: none">Conexiones</a>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: var(--space-16) var(--space-16) var(--space-20); display: flex; flex-direction: column; gap: var(--space-12)">
+
+<header style="display: flex; flex-direction: column; gap: var(--space-2)">
+<h1 class="text-title2" style="margin: 0">Conexiones y permisos</h1>
+<p class="text-body" style="margin: 0; color: var(--color-fg2); max-width: 760px">Tu sesión de Airplane Solutions es la llave. De ella cuelgan los accesos a cada Azure DevOps y a Jira, cada uno con su permiso.</p>
+</header>
+
+<section aria-label="Sesión" style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); padding: var(--space-8) var(--space-10); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); background: var(--color-bg-canvas)">
+<div class="text-body-strong" style="flex: none; width: 40px; height: 40px; border-radius: var(--radius-full); background: var(--color-brand-bg1); color: var(--color-brand-bg4); display: flex; align-items: center; justify-content: center">AR</div>
+<div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column">
+<span class="text-body-strong">Alfredo Ruiz</span>
+<span class="text-caption" style="color: var(--color-fg2)">Cuenta de Airplane Solutions · verificación en dos pasos hecha en este inicio de sesión</span>
+</div>
+<span class="text-caption" style="display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-5); border-radius: var(--radius-full); background: var(--color-success-bg)"><span style="width: 8px; height: 8px; border-radius: var(--radius-full); background: var(--color-success)"></span>Sesión activa</span>
+<button type="button" class="text-body-strong" style="min-height: 40px; padding: 0 var(--btn-px-lg); border: 1px solid var(--color-border-default); border-radius: var(--btn-radius); background: var(--color-bg-canvas); color: var(--color-fg-default); font-family: inherit; cursor: pointer">Cerrar sesión</button>
+</section>
+
+<section aria-label="Conexiones" style="display: flex; flex-direction: column; gap: var(--space-6)">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-6)">
+<h2 class="text-subhead" style="margin: 0">Accesos asociados a esta sesión</h2>
+<button type="button" class="text-body-strong" style="min-height: 40px; padding: 0 var(--btn-px-lg); border: 0; border-radius: var(--btn-radius); background: var(--color-brand); color: var(--color-fg-on-brand); font-family: inherit; cursor: pointer">Comprobar todas ahora</button>
+</div>
+
+<div style="overflow-x: auto; border: 1px solid var(--color-border-default); border-radius: var(--radius-lg)">
+<table class="t">
+<thead>
+<tr>
+<th scope="col" class="text-caption" style="width: 21%; padding: var(--space-5) var(--space-8); text-align: left; font-weight: 600; color: var(--color-fg2); background: var(--color-bg-subtle); border-bottom: 1px solid var(--color-divider)">Sistema</th>
+<th scope="col" class="text-caption" style="width: 17%; padding: var(--space-5) var(--space-8); text-align: left; font-weight: 600; color: var(--color-fg2); background: var(--color-bg-subtle); border-bottom: 1px solid var(--color-divider)">Proyectos</th>
+<th scope="col" class="text-caption" style="width: 22%; padding: var(--space-5) var(--space-8); text-align: left; font-weight: 600; color: var(--color-fg2); background: var(--color-bg-subtle); border-bottom: 1px solid var(--color-divider)">Cómo se accede</th>
+<th scope="col" class="text-caption" style="width: 16%; padding: var(--space-5) var(--space-8); text-align: left; font-weight: 600; color: var(--color-fg2); background: var(--color-bg-subtle); border-bottom: 1px solid var(--color-divider)">Permiso</th>
+<th scope="col" class="text-caption" style="width: 14%; padding: var(--space-5) var(--space-8); text-align: left; font-weight: 600; color: var(--color-fg2); background: var(--color-bg-subtle); border-bottom: 1px solid var(--color-divider)">Estado</th>
+<th scope="col" class="text-caption" style="width: 10%; padding: var(--space-5) var(--space-8); text-align: left; font-weight: 600; color: var(--color-fg2); background: var(--color-bg-subtle); border-bottom: 1px solid var(--color-divider)">Acción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="padding: var(--space-6) var(--space-8); text-align: left; vertical-align: top; border-bottom: 1px solid var(--color-divider)"><div style="display: flex; flex-direction: column"><span class="text-body-strong">Azure DevOps</span><span class="text-caption" style="font-weight: 400; color: var(--color-fg2)">Organización airpricing</span></div></th>
+<td class="text-body" style="padding: var(--space-6) var(--space-8); vertical-align: top; border-bottom: 1px solid var(--color-divider)">CS Level (Rambla), Operations</td>
+<td style="padding: var(--space-6) var(--space-8); vertical-align: top; border-bottom: 1px solid var(--color-divider)"><div style="display: flex; flex-direction: column"><span class="text-body">Token de Microsoft Entra</span><span class="text-caption" style="color: var(--color-fg2)">Sale de tu sesión, dura una hora y se renueva solo</span></div></td>
+<td style="padding: var(--space-6) var(--space-8); vertical-align: top; border-bottom: 1px solid var(--color-divider)"><div style="display: flex; flex-direction: column"><span class="text-body">Lectura</span><span class="text-caption" style="color: var(--color-fg2)">Escritura solo al aplicar un plan</span></div></td>
+<td style="padding: var(--space-6) var(--space-8); vertical-align: top; border-bottom: 1px solid var(--color-divider)"><span class="text-caption" style="display: inline-flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-5); border-radius: var(--radius-full); background: var(--color-success-bg)"><span style="width: 8px; height: 8px; border-radius: var(--radius-full); background: var(--color-success)"></span>Conectado</span></td>
+<td style="padding: var(--space-5) var(--space-8); vertical-align: top; border-bottom: 1px solid var(--color-divider)"><button type="button" class="text-body" style="min-height: 40px; padding: 0 var(--btn-px-md); border: 1px solid var(--color-border-default); border-radius: var(--btn-radius); background: var(--color-bg-canvas); color: var(--color-fg-default); font-family: inherit; cursor: pointer">Probar</button></td>
+</tr>
+<tr>
+<th scope="row" style="padding: var(--space-6) var(--space-8); text-align: left; vertical-align: top; border-bottom: 1px solid var(--color-divider)"><div style="display: flex; flex-direction: column"><span class="text-body-strong">Azure DevOps</span><span class="text-caption" style="font-weight: 400; color: var(--color-fg2)">Organización Iberia Express</span></div></th>
+<td class="text-body" style="padding: var(--space-6) var(--space-8); vertical-align: top; border-bottom: 1px solid var(--color-divider)">I2, Airlines</td>
+<td style="padding: var(--space-6) var(--space-8); vertical-align: top; border-bottom: 1px solid var(--color-divider)"><div style="display: flex; flex-direction: column"><span class="text-body">Token de Microsoft Entra, como invitado</span><span class="text-caption" style="color: var(--color-fg2)">Se pide aparte al directorio de Iberia Express</span></div></td>
+<td style="padding: var(--space-6) var(--space-8); vertical-align: top; border-bottom: 1px solid var(--color-divider)"><div style="display: flex; flex-direction: column"><span class="text-body">Lectura</span><span class="text-caption" style="color: var(--color-fg2)">Escritura solo al aplicar un plan</span></div></td>
+<td style="padding: var(--space-6) var(--space-8); vertical-align: top; border-bottom: 1px solid var(--color-divider)"><span class="text-caption" style="display: inline-flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-5); border-radius: var(--radius-full); background: var(--color-warning-bg)"><span style="width: 8px; height: 8px; border-radius: var(--radius-full); background: var(--color-warning)"></span>Por verificar</span></td>
+<td style="padding: var(--space-5) var(--space-8); vertical-align: top; border-bottom: 1px solid var(--color-divider)"><button type="button" class="text-body" style="min-height: 40px; padding: 0 var(--btn-px-md); border: 1px solid var(--color-border-default); border-radius: var(--btn-radius); background: var(--color-bg-canvas); color: var(--color-fg-default); font-family: inherit; cursor: pointer">Probar</button></td>
+</tr>
+<tr>
+<th scope="row" style="padding: var(--space-6) var(--space-8); text-align: left; vertical-align: top; border-bottom: 1px solid var(--color-divider)"><div style="display: flex; flex-direction: column"><span class="text-body-strong">Jira</span><span class="text-caption" style="font-weight: 400; color: var(--color-fg2)">Sitio del cliente, LEVEL</span></div></th>
+<td class="text-body" style="padding: var(--space-6) var(--space-8); vertical-align: top; border-bottom: 1px solid var(--color-divider)">Rambla</td>
+<td style="padding: var(--space-6) var(--space-8); vertical-align: top; border-bottom: 1px solid var(--color-divider)"><div style="display: flex; flex-direction: column"><span class="text-body">Token de API de Atlassian</span><span class="text-caption" style="color: var(--color-fg2)">Guardado en el llavero de macOS · caduca el [FECHA]</span></div></td>
+<td style="padding: var(--space-6) var(--space-8); vertical-align: top; border-bottom: 1px solid var(--color-divider)"><div style="display: flex; flex-direction: column"><span class="text-body">Solo lectura</span><span class="text-caption" style="color: var(--color-fg2)">La consola nunca escribe en Jira</span></div></td>
+<td style="padding: var(--space-6) var(--space-8); vertical-align: top; border-bottom: 1px solid var(--color-divider)"><span class="text-caption" style="display: inline-flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-5); border-radius: var(--radius-full); background: var(--color-success-bg)"><span style="width: 8px; height: 8px; border-radius: var(--radius-full); background: var(--color-success)"></span>Conectado</span></td>
+<td style="padding: var(--space-5) var(--space-8); vertical-align: top; border-bottom: 1px solid var(--color-divider)"><button type="button" class="text-body" style="min-height: 40px; padding: 0 var(--btn-px-md); border: 1px solid var(--color-border-default); border-radius: var(--btn-radius); background: var(--color-bg-canvas); color: var(--color-fg-default); font-family: inherit; cursor: pointer">Renovar</button></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="text-caption" style="margin: 0; color: var(--color-fg2)">Antes de cada operación la consola vuelve a comprobar las conexiones que esa operación necesita. Si una falla, la operación no arranca.</p>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-10); align-items: stretch">
+
+<section style="flex: 1 1 380px; min-width: 0; box-sizing: border-box; padding: var(--space-10); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); display: flex; flex-direction: column; gap: var(--space-8)">
+<h2 class="text-subhead" style="margin: 0">Qué permiso se pide y cuándo</h2>
+<div style="display: flex; flex-direction: column; gap: var(--space-2)">
+<span class="text-body-strong">Lectura en Azure DevOps</span>
+<span class="text-body" style="color: var(--color-fg1)">Ámbito <code style="font-family: var(--font-mono); font-size: 13px">vso.work</code>. Se pide al iniciar sesión y basta para consultar ítems, sprints, estados y capacidad.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: var(--space-2)">
+<span class="text-body-strong">Escritura en Azure DevOps</span>
+<span class="text-body" style="color: var(--color-fg1)">Ámbito <code style="font-family: var(--font-mono); font-size: 13px">vso.work_write</code>. Se pide solo dentro de «Aplicar plan». Ese token no se guarda y caduca en una hora.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: var(--space-2)">
+<span class="text-body-strong">Jira</span>
+<span class="text-body" style="color: var(--color-fg1)">Token limitado a lectura, <code style="font-family: var(--font-mono); font-size: 13px">read:jira-work</code>. Lo que haya que cambiar en Jira se lista para hacerlo a mano.</span>
+</div>
+</section>
+
+<section style="flex: 1 1 380px; min-width: 0; box-sizing: border-box; padding: var(--space-10); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); background: var(--color-bg-subtle); display: flex; flex-direction: column; gap: var(--space-8)">
+<h2 class="text-subhead" style="margin: 0">Por comprobar antes de construir</h2>
+<ol class="text-body" style="margin: 0; padding-left: var(--space-10); display: flex; flex-direction: column; gap: var(--space-5); color: var(--color-fg1)">
+<li>Que la organización airpricing esté enlazada al directorio de Airplane Solutions.</li>
+<li>Que Iberia Express deje a un invitado autorizar la aplicación. Si no, la tiene que aprobar su administrador.</li>
+<li>Que su acceso condicional acepte la verificación hecha en Airplane Solutions. Si no, pedirá una segunda al entrar en I2 y Airlines.</li>
+<li>Quién registra la aplicación en Microsoft Entra de Airplane Solutions, y con qué permisos delegados.</li>
+</ol>
+<p class="text-body" style="margin: 0; padding-top: var(--space-6); border-top: 1px solid var(--color-divider); color: var(--color-fg1)"><strong style="font-weight: 600">Si algo de esto no sale:</strong> esa conexión pasa a un token de acceso personal guardado en el llavero, con su caducidad visible en esta tabla.</p>
+</section>
+
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1020}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

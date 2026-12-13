@@ -1,0 +1,129 @@
+/* ── colors_and_type.css ── */
+/**
+ * Microsoft Teams Design System — CSS Custom Properties
+ * Based on Teams UI Kit v5.0 (Community Figma file)
+ * Covers: color tokens, typography, spacing, radii, shadows
+ */
+
+/* ─────────────────────────────────────────────
+   BRAND COLORS
+───────────────────────────────────────────── */
+:root {                   /* Warm-grey hairline */
+
+  /* ─────────────────────────────────────────────
+     DARK THEME OVERRIDES (apply .theme-dark to root)
+  ───────────────────────────────────────────── */
+
+  /* ─────────────────────────────────────────────
+     TYPOGRAPHY
+  ───────────────────────────────────────────── */
+
+  /* Font families */
+  --font-sans:    "Segoe UI", "Segoe UI Web (West European)", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif;
+
+  /* Type scale — size / line-height */
+  --text-display-size:     56px;
+  --text-display-lh:       80px;
+  --text-display-weight:   var(--fw-bold);
+  --text-display-ls:       -0.02em;
+
+  --text-title1-size:      32px;
+  --text-title1-lh:        40px;
+  --text-title1-weight:    var(--fw-bold);
+
+  --text-title2-size:      28px;
+  --text-title2-lh:        36px;
+  --text-title2-weight:    var(--fw-semibold);
+
+  --text-headline-size:    20px;
+  --text-headline-lh:      28px;
+  --text-headline-weight:  var(--fw-semibold);
+
+  --text-subhead-size:     18px;
+  --text-subhead-lh:       24px;
+  --text-subhead-weight:   var(--fw-semibold);
+
+  --text-body-size:        14px;
+  --text-body-lh:          20px;
+  --text-body-weight:      var(--fw-regular);
+
+  --text-body-strong-size: 14px;
+  --text-body-strong-lh:   20px;
+  --text-body-strong-weight: var(--fw-semibold);
+
+  --text-caption-size:     12px;
+  --text-caption-lh:       16px;
+  --text-caption-weight:   var(--fw-regular);
+
+  --text-tiny-size:        10px;
+  --text-tiny-lh:          14px;
+  --text-tiny-weight:      var(--fw-regular);
+}
+
+/* ─────────────────────────────────────────────
+   DARK THEME OVERRIDES
+───────────────────────────────────────────── */
+.theme-dark {
+}
+
+/* ─────────────────────────────────────────────
+   SEMANTIC TYPE CLASSES
+───────────────────────────────────────────── */
+.t-display {
+  font-family: var(--font-sans);
+  font-size: var(--text-display-size);
+  line-height: var(--text-display-lh);
+  font-weight: var(--text-display-weight);
+  letter-spacing: var(--text-display-ls);
+  color: var(--color-fg-default);
+}
+.t-title1 {
+  font-family: var(--font-sans);
+  font-size: var(--text-title1-size);
+  line-height: var(--text-title1-lh);
+  font-weight: var(--text-title1-weight);
+  color: var(--color-fg-default);
+}
+.t-title2 {
+  font-family: var(--font-sans);
+  font-size: var(--text-title2-size);
+  line-height: var(--text-title2-lh);
+  font-weight: var(--text-title2-weight);
+  color: var(--color-fg-default);
+}
+.t-headline {
+  font-family: var(--font-sans);
+  font-size: var(--text-headline-size);
+  line-height: var(--text-headline-lh);
+  font-weight: var(--text-headline-weight);
+  color: var(--color-fg-default);
+}
+.t-subhead {
+  font-family: var(--font-sans);
+  font-size: var(--text-subhead-size);
+  line-height: var(--text-subhead-lh);
+  font-weight: var(--text-subhead-weight);
+  color: var(--color-fg-default);
+}
+.t-body {
+  font-family: var(--font-sans);
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-lh);
+  font-weight: var(--text-body-weight);
+  color: var(--color-fg-default);
+}
+.t-body-strong {
+  font-family: var(--font-sans);
+  font-size: var(--text-body-strong-size);
+  line-height: var(--text-body-strong-lh);
+  font-weight: var(--text-body-strong-weight);
+  color: var(--color-fg-default);
+}
+.t-caption {
+  font-family: var(--font-sans);
+  font-size: var(--text-caption-size);
+  line-height: var(--text-caption-lh);
+  font-weight: var(--text-caption-weight);
+  color: var(--color-fg2);
+}
+
