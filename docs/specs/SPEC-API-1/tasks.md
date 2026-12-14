@@ -44,7 +44,7 @@ notes: Alfred allowed writes under /dictionaries (console settings only) in the 
 
 ### T-API-004 — HTTP adapters selectable by configuration
 
-status: todo
+status: blocked
 type: feature
 refs: REQ-API-005
 depends_on: T-API-003

@@ -37,3 +37,12 @@ Interpretations considered: 1) Add /dictionaries as a fourth prefix where non-GE
 Evidence: JiraLinkPort.saveDictionary (apps/web/src/jira-link/application/ports.ts) is a write with no allowed prefix in plan.md; spec REQ-API-003 only forbids Jira writes and Azure DevOps writes outside plans
 Smallest human decision that unblocks: May the safety check also allow writes under /dictionaries (console settings only)? (proposed default: yes)
 State left: branch=feat/F3-contrato-puertos last_commit=c68f956 worktree_clean=no
+
+## BLOCKED — T-API-004 — 2026-12-14T10:37:25Z
+
+Condition: scope
+Attempting: HTTP adapters selectable by VITE_API_URL, with every screen showing the error and Reintentar when the API does not answer (REQ-API-005)
+Interpretations considered: 1) Widen files: to apps/web/src/access/ui/ so RequireSession and the login screen show the error with Reintentar when the session cannot be read 2) Keep the scope: with the API down the session read fails, RequireSession sends the user to the login screen and no error with Reintentar appears, so REQ-API-005's acceptance cannot pass
+Evidence: apps/web/src/access/ui/RequireSession.tsx:11-12 treats a failed session read as signed out (Navigate to login); LoginPage.tsx has no error state for the session read
+Smallest human decision that unblocks: May T-API-004 also change apps/web/src/access/ui/ (session read error shows Reintentar)? (proposed default: yes)
+State left: branch=feat/F3-contrato-puertos last_commit=cde2d73 worktree_clean=no
