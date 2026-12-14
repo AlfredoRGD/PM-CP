@@ -89,13 +89,26 @@ function GenerateForm({ project, onProject, sprints }: FormProps) {
             <Input defaultValue={sprints.next.name} />
           </Field>
         </div>
-        <Field label="Se arrastran los ítems en estado" hint="Estados leídos del proyecto elegido">
+        {/* A group, not a Field: Field gives its one control id to every checkbox inside it. */}
+        <div
+          role="group"
+          aria-labelledby="carry-states"
+          aria-describedby="carry-states-hint"
+          className="stack"
+          style={{ gap: 4 }}
+        >
+          <span id="carry-states" className="strong">
+            Se arrastran los ítems en estado
+          </span>
           <div className="row">
             {sprints.states.map((s) => (
               <Checkbox key={s} label={s} checked={carry.includes(s)} onChange={() => toggle(s)} />
             ))}
           </div>
-        </Field>
+          <span id="carry-states-hint" className="caption">
+            Estados leídos del proyecto elegido
+          </span>
+        </div>
         <Checkbox
           label="Conservar a quién está asignado cada ítem"
           checked={keepAssignee}

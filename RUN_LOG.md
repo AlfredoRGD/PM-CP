@@ -1,3 +1,96 @@
 # RUN_LOG
 
 Append-only. One entry per task attempt (HARNESS §7).
+
+## T-UI-011 — 2026-12-14T08:31Z → 2026-12-14T08:34Z — result: done (spec still draft)
+
+commit: 42792e0
+gates: G0 ✗ (SPEC-UI-2 not approved yet — work done on Alfred's chat instruction, pending his approval) G2 ✓ G3 ✓ G4 ✓ G5 ✓ G7 ✓
+assumptions: figures from demo data cited in SPEC-UI-2 §5; stay total corrected 31→30 in the draft spec
+refactors_deferred: none
+follow_ups: other Fluent Field wrappers with several checkboxes (none found)
+glossary_added: none
+
+## T-UI-012 — 2026-12-14T08:34Z → 2026-12-14T08:38Z — result: blocked
+
+commit: none (parked in stash and patch)
+gates: G6 ✗ scope (main.tsx, test/renderApp.tsx not in files:)
+assumptions: scenario names from SPEC-UI-2 REQ-UI-008
+refactors_deferred: none
+follow_ups: none
+glossary_added: none
+
+## T-UI-012 — 2026-12-14T08:43Z → 2026-12-14T08:50Z — result: done
+
+commit: (this commit)
+gates: G0 ✓ (SPEC-UI-2 approved) G2 ✓ G3 ✓ G4 ✓ G5 ✓ G6 ✓ (files: widened under Alfred's approval) G7 ✓
+assumptions: scenario names from SPEC-UI-2 REQ-UI-008; token-caducado kept as an existing scenario
+refactors_deferred: none
+follow_ups: BLOCKED entry for T-UI-012 can be deleted by Alfred (resolution signal)
+glossary_added: none (Escenario de ejemplo proposed in SPEC-UI-2 §3)
+
+## T-UI-013 — 2026-12-14T08:50Z → 2026-12-14T09:00Z — result: done
+
+commit: (this commit)
+gates: G0 ✓ G2 ✓ G3 ✓ G4 ✓ G5 ✓ (scanner flagged the fake test value under a TOKEN name; renamed) G6 ✓ G7 ✓
+assumptions: Entra ids are not secret and may be shown (SPEC-UI-2 REQ-ACC-001 only forbids showing the token); real keychain is E3
+refactors_deferred: none
+follow_ups: "Renovar" on an expired Jira row could focus the token form
+glossary_added: Identificadores de Entra, Recibo de guardado, Escenario de ejemplo
+
+## T-UI-014 — 2026-12-14T09:00Z → 2026-12-14T09:08Z — result: done
+
+commit: (this commit)
+gates: G0 ✓ G2 ✓ G3 ✓ G4 ✓ G5 ✓ G6 ✓ G7 ✓
+assumptions: expiry is signalled by the session port (REQ-ACC-002); the demo signals it once
+refactors_deferred: none
+follow_ups: none
+glossary_added: none
+
+## T-UI-014 — 2026-12-14T09:10Z — correction
+
+commit e7fc784 was made with G3 red (test imported the demo adapter from ui/). Fixed in the next commit with an inline fake port; gates re-run green. Cause: check exit code not inspected before committing.
+
+## T-UI-013 — 2026-12-14T09:20Z — correction after review
+
+commit: (this commit)
+gates: G2 ✓ G3 ✓ G4 ✓ G5 ✓
+findings fixed: token was kept as TanStack mutation variables (now only in a closure); password-manager opt-out (new-password); organisations read from the connections port instead of hardcoded; unused now() parameter removed; Enter submits; status region always rendered; demo hint says the token is discarded
+not fixed: no automated test of the mutation cache (needs the QueryClient exposed to tests, outside scope); EntraIds/SecretReceipt stay primitives (existing style)
+note: Prettier inserted a blank line in the earlier T-UI-012 entry; entries are now written in Prettier's form
+
+## T-UI-015 — 2026-12-14T09:25Z → 2026-12-14T09:55Z — result: done (CI wiring blocked)
+
+commit: (this commit)
+gates: G0 ✓ G2 ✓ G3 ✓ G4 ✓ G5 ✓ (deps under ADR-0005, audit clean) G6 ✓ G7 ✓; pnpm evidence 13/13, pnpm a11y 13/13
+assumptions: prototype boards link ds/teams/*.css; the flat copies are served to them by request routing, without editing docs/prototype
+refactors_deferred: none
+follow_ups: e2e/ is not in tsconfig include (typecheck only via Playwright's transpile); CI job needs a human (BLOCKED)
+glossary_added: none
+
+## T-UI-016 — 2026-12-14T10:00Z → 2026-12-14T10:20Z — result: done
+
+commit: (this commit)
+gates: G0 ✓ G6 ✓ (docs only)
+assumptions: screenshots at 1440×900 after loading finished; prototype boards rendered with their design-system CSS
+refactors_deferred: none
+follow_ups: truncated last column in Conformar sprint and Nuevos ítems (fallo); decisions listed in the report
+glossary_added: none
+
+## T-UI-015 — 2026-12-14T09:20Z — CI wiring
+
+commit: (this commit)
+gates: workflow YAML parses; job runs pnpm a11y and pnpm evidence with Playwright's Chromium and uploads docs/evidence/*.png
+assumptions: Alfred's "si" (2026-12-14 09:16, project chat) answers the question whether the CI job may be added; the BLOCKED entry can be deleted by him as resolution
+refactors_deferred: none
+follow_ups: none
+glossary_added: none
+
+## T-UI-017 — 2026-12-14T09:27Z → 2026-12-14T09:40Z — result: done
+
+commit: (this commit)
+gates: G2 ✓ G3 ✓ G4 ✓ G5 ✓; pnpm evidence 14/14 with the new no-clipped-table check (negative control fails 2 screens as expected)
+assumptions: login chip tones follow the prototype (success / warning / neutral)
+refactors_deferred: none
+follow_ups: none
+glossary_added: none

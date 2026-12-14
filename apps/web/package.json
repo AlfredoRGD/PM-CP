@@ -9,7 +9,9 @@
     "types": "tsc -p . --noEmit",
     "test": "vitest run --reporter=dot",
     "test:req": "vitest run -t",
-    "coverage": "vitest run --coverage"
+    "coverage": "vitest run --coverage",
+    "evidence": "playwright test e2e/evidence.e2e.ts",
+    "a11y": "playwright test e2e/a11y.e2e.ts"
   },
   "dependencies": {
     "@fluentui/react-components": "9.75.3",
@@ -20,6 +22,8 @@
     "react-router": "8.5.4"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.0",
     "@testing-library/jest-dom": "8.0.0",
     "@testing-library/react": "16.3.3",
     "@testing-library/user-event": "14.6.15",

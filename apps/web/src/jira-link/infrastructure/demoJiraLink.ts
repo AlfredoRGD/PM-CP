@@ -339,10 +339,23 @@ const FIELD_MAP: FieldMap = {
   ],
 };
 
-export function createDemoJiraLink(): JiraLinkPort {
+const DOUBTFUL_CANDIDATES = 2;
+
+/** Scenario parejas-dudosas: no proposal is a clear match and each has rivals. */
+const DOUBTFUL: MatchingOverview = {
+  ...MATCHING,
+  proposals: MATCHING.proposals.map((p) => ({
+    ...p,
+    confidence: 'medium',
+    otherCandidates: DOUBTFUL_CANDIDATES,
+  })),
+};
+
+export function createDemoJiraLink({ doubtfulPairs = false } = {}): JiraLinkPort {
   const dictionaries = clone(DICTIONARIES);
+  const matching = doubtfulPairs ? DOUBTFUL : MATCHING;
   return {
-    matching: () => delay(clone(MATCHING)),
+    matching: () => delay(clone(matching)),
     linkedPairs: (scope: CoherenceScope) =>
       delay(clone(LINKED.filter((p) => scope === 'all-open' || p.inCurrentSprint))),
     dictionary: (kind) => delay(clone(dictionaries[kind])),

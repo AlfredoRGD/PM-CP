@@ -4,6 +4,7 @@ import { PageHeader } from '../../shared/ui/PageHeader';
 import { StatusChip } from '../../shared/ui/StatusChip';
 import { AsyncView } from '../../shared/ui/AsyncView';
 import { connectionStatusView, type Connection } from '../domain/connection';
+import { ConnectionSetup } from './ConnectionSetup';
 import { useConnectionsPort } from './ports';
 import { useSession, useSignOut } from './useSession';
 
@@ -55,6 +56,7 @@ export function ConnectionsPage() {
           necesita. Si una falla, la operación no arranca.
         </p>
       </section>
+      <ConnectionSetup />
       <PermissionsExplainer />
     </>
   );

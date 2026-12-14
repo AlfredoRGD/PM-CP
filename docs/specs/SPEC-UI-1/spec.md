@@ -1,9 +1,9 @@
 ---
 id: SPEC-UI-1
 title: Consola en modo demostración a partir del prototipo
-status: draft # pendiente de aprobación humana en V-01; los agentes no pueden aprobar
-approved_by:
-approved_at:
+status: approved
+approved_by: Alfred (decision card in the project thread, cmsg_01HU1tDAaYatWy1GX5HZC9LbUdbEzaNH9zioajuMG1TFLv, option "Aprobar ambas y seguir")
+approved_at: 2026-12-14T08:42:37Z
 bounded_context: access, portfolio, jira-link, sprint, delivery, change-plan
 risk: low
 controls: []
@@ -154,11 +154,11 @@ Real sign-in, real reads and writes, simulator, API, Python core, packaging (lat
 
 ## 8. Clarifications
 
-| Date       | Question            | Answer                                                     | By     |
-| ---------- | ------------------- | ---------------------------------------------------------- | ------ |
-| 2026-12-13 | ¿Por dónde empezar? | Por el frontal, a partir del prototipo; después el backend | Alfred |
+| Date       | Question                                            | Answer                                                              | By     |
+| ---------- | --------------------------------------------------- | ------------------------------------------------------------------- | ------ |
+| 2026-12-13 | ¿Por dónde empezar?                                 | Por el frontal, a partir del prototipo; después el backend          | Alfred |
+| 2026-12-14 | ¿Apruebas SPEC-UI-1 y SPEC-UI-2 para seguir con F2? | Aprobar ambas y seguir (incluye capturas y accesibilidad, ADR-0005) | Alfred |
 
 ## 9. Open questions
 
-- [NEEDS CLARIFICATION] Aprobación de esta spec por Alfred tras recorrer la demo (V-01).
 - [PROPOSED] Three UI requirements (020–022) with acceptance tests for the generate-sprint and capacity screens (screens exist; only domain rules are tested).

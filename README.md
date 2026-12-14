@@ -27,6 +27,8 @@ Abre http://127.0.0.1:5173/?sesion=1. Escenarios por URL:
 pnpm check      # formato, lint, tipos, arquitectura, pruebas, sin supresiones
 pnpm coverage   # cobertura de domain/application ≥ 90 %
 pnpm secrets    # búsqueda de secretos
+pnpm evidence   # capturas de cada pantalla junto al prototipo (docs/evidence)
+pnpm a11y       # accesibilidad de cada pantalla
 ```
 
 ## Para agentes

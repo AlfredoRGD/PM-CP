@@ -18,18 +18,21 @@ const ACCESSES = [
   {
     name: 'Azure DevOps · airpricing',
     mode: 'Automático',
+    tone: 'success',
     projects: 'CS Level (Rambla) y Operations',
     text: 'El token de Microsoft Entra sale de esta misma sesión. No hay nada que pegar ni que renovar a mano.',
   },
   {
     name: 'Azure DevOps · Iberia Express',
     mode: 'Automático, por verificar',
+    tone: 'warning',
     projects: 'I2 y Airlines',
     text: 'Misma cuenta, como invitado. Se pide un token aparte a su directorio; depende de que su política lo admita.',
   },
   {
     name: 'Jira · Rambla',
     mode: 'Token propio · solo lectura',
+    tone: 'neutral',
     projects: 'El tablero del cliente, LEVEL',
     text: 'Jira no entra con esta sesión. Su token de API se guarda una vez en el llavero de macOS y la consola lo lee tras iniciar sesión.',
   },
@@ -88,7 +91,7 @@ export function LoginPage() {
           <article key={access.name} className="card">
             <div className="row" style={{ justifyContent: 'space-between' }}>
               <h3>{access.name}</h3>
-              <StatusChip tone="brand" label={access.mode} />
+              <StatusChip tone={access.tone} label={access.mode} />
             </div>
             <span className="caption">{access.projects}</span>
             <span>{access.text}</span>

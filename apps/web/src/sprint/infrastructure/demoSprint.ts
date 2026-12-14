@@ -164,18 +164,44 @@ const TASKS: Record<number, readonly TaskProposal[]> = {
   ],
 };
 
+const OVERLOAD_HOURS = 20;
+
+/** Item counts per type in the current sprint; mid-sprint leaves most work open. */
+const SPRINT_ITEMS = {
+  usual: [
+    { type: 'PBI', open: 6, closed: 9 },
+    { type: 'Bug', open: 2, closed: 1 },
+    { type: 'Tarea', open: 11, closed: 20 },
+  ],
+  midSprint: [
+    { type: 'PBI', open: 12, closed: 3 },
+    { type: 'Bug', open: 3, closed: 0 },
+    { type: 'Tarea', open: 24, closed: 7 },
+  ],
+} as const;
+
+interface DemoSprintOptions {
+  /** Every person carries more estimated work than capacity (scenario capacidad-excedida). */
+  readonly overloaded?: boolean;
+  /** The sprint is half done (scenario sprint-a-medias). */
+  readonly midSprint?: boolean;
+}
+
 /** Demo data is the same for the four projects; the selected project only changes labels. */
-export function createDemoSprint(): SprintPort {
+export function createDemoSprint({
+  overloaded = false,
+  midSprint = false,
+}: DemoSprintOptions = {}): SprintPort {
+  const people = overloaded
+    ? PEOPLE.map((p) => ({ ...p, assignedHours: p.assignedHours + OVERLOAD_HOURS }))
+    : PEOPLE;
+  const sprintItems = midSprint ? SPRINT_ITEMS.midSprint : SPRINT_ITEMS.usual;
   return {
     sprints: () => delay(clone(SPRINTS)),
     rolloverPreview: ({ carryStates, exceptions }) => {
       const factor = carryStates.length / SPRINTS.openStates.length;
       const move = (n: number) => Math.round(n * factor);
-      const rows = [
-        { type: 'PBI', open: 6, closed: 9 },
-        { type: 'Bug', open: 2, closed: 1 },
-        { type: 'Tarea', open: 11, closed: 20 },
-      ].map((r, i) => {
+      const rows = sprintItems.map((r, i) => {
         const moved = Math.max(0, move(r.open) - (i === 0 ? exceptions.length : 0));
         return { type: r.type, move: moved, stay: r.open + r.closed - moved };
       });
@@ -184,7 +210,7 @@ export function createDemoSprint(): SprintPort {
     capacity: (_project: ProjectKey, sprintId) =>
       delay({
         sprint: sprintId === SPRINTS.next.id ? SPRINTS.next : SPRINTS.current,
-        people: clone(PEOPLE),
+        people: clone(people),
         unestimatedItems: 4,
       }),
     composeInput: () =>

@@ -10,9 +10,24 @@ const DEMO_SESSION: Session = {
   secondFactorDone: true,
 };
 
-export function createDemoSession(startSignedIn: boolean): SessionPort {
+/**
+ * Demo session. With expireAfterMs, the session expires once that long after it is created
+ * (scenario sesion-caduca), so the inline sign-in can be tried.
+ */
+export function createDemoSession(
+  startSignedIn: boolean,
+  { expireAfterMs }: { expireAfterMs?: number } = {},
+): SessionPort {
   let session: Session | null = startSignedIn ? DEMO_SESSION : null;
+  const listeners = new Set<() => void>();
+  if (expireAfterMs !== undefined) {
+    setTimeout(() => listeners.forEach((notify) => notify()), expireAfterMs);
+  }
   return {
+    onExpired: (listener) => {
+      listeners.add(listener);
+      return () => listeners.delete(listener);
+    },
     current: () => delay(session, 50),
     signIn: async () => {
       session = DEMO_SESSION;
@@ -84,5 +99,8 @@ export function createDemoConnections(options: { jiraExpired: boolean }): Connec
       connections[index] = updated;
       return delay(clone(updated), 300);
     },
+    // Demo: the token is dropped on purpose; only the moment of saving is kept.
+    saveJiraToken: () => delay({ savedAt: new Date().toISOString() }),
+    saveEntraIds: () => delay({ savedAt: new Date().toISOString() }),
   };
 }
