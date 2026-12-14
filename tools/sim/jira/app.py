@@ -41,6 +41,8 @@ from tools.sim.common import (
 
 SEED_FILE = Path(__file__).parent.parent / "seed" / "jira.json"
 HTTP_BAD_REQUEST = 400
+HTTP_FORBIDDEN = 403
+WRITE_METHODS = ("POST", "PUT", "PATCH", "DELETE")
 DEFAULT_PAGE_SIZE = 50
 TOKEN_PREFIX = "page-"  # opaque to clients; carries the offset of the next issue
 METADATA_ROUTES = {
@@ -137,6 +139,7 @@ class JiraHandlers:
 
     def __init__(self, seed: dict[str, Any]) -> None:
         self.seed = seed
+        self.writes = 0
 
     def myself(self, _request: Request, _match: re.Match[str]) -> Response:
         return Response(HTTP_OK, self.seed["user"])
@@ -174,6 +177,15 @@ class JiraHandlers:
         rendered = render_issue(raw, self.seed)
         return Response(HTTP_OK, select_fields(rendered, first(query_of(match), "fields")))
 
+    def reject_write(self, _request: Request, _match: re.Match[str]) -> Response:
+        """Jira is read-only (Art. VII, REQ-SIM-013): refuse, count, touch nothing."""
+        self.writes += 1
+        return error(HTTP_FORBIDDEN, "This simulator is read-only; the write was rejected.")
+
+    def write_count(self, _request: Request, _match: re.Match[str]) -> Response:
+        """Test-only route: how many writes were rejected."""
+        return Response(HTTP_OK, {"writes": self.writes})
+
     def board_sprints(self, _request: Request, _match: re.Match[str]) -> Response:
         values = self.seed["sprints"]
         page = {"maxResults": len(values), "startAt": 0, "isLast": True, "values": values}
@@ -197,4 +209,7 @@ def create_jira_server() -> JiraServer:
         server.route("GET", rf"/rest/api/3/{path}{QUERY}", handlers.listing(key))
     server.route("GET", rf"/rest/agile/1.0/board/\d+/sprint{QUERY}", handlers.board_sprints)
     server.route("GET", rf"/rest/agile/1.0/sprint/(?P<id>\d+){QUERY}", handlers.sprint)
+    server.route("GET", r"/__sim/write-count", handlers.write_count)
+    for method in WRITE_METHODS:
+        server.route(method, r".*", handlers.reject_write)
     return server
