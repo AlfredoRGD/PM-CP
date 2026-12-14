@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Generar sprint</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/teams/tokens.css">
+<link rel="stylesheet" href="ds/teams/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#5b5fc7}a:hover{color:#444791}
+.n{display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:4px;color:var(--color-fg1);text-decoration:none;font-size:14px;line-height:20px}
+.n:hover{background:var(--color-bg-muted);color:var(--color-fg-default)}
+.n[aria-current]{background:var(--color-brand-bg1);color:var(--color-brand-bg4);font-weight:600}
+.g{padding:16px 12px 4px;font-size:12px;line-height:16px;font-weight:600;color:var(--color-fg2)}
+.b{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:40px;padding:0 16px;border:1px solid var(--color-border-default);border-radius:4px;background:var(--color-bg-canvas);color:var(--color-fg-default);font-family:inherit;font-size:14px;line-height:20px;font-weight:600;text-decoration:none;cursor:pointer}
+.b:hover{background:var(--color-bg-subtle);color:var(--color-fg-default)}
+.p{border-color:var(--color-brand);background:var(--color-brand);color:#fff}.p:hover{background:var(--color-brand-bg4);color:#fff}
+.c{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:9999px;font-size:12px;line-height:16px;white-space:nowrap}
+.c i{width:8px;height:8px;border-radius:9999px}
+.s{font-size:12px;line-height:16px;color:var(--color-fg2)}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px;line-height:20px}
+.t th,.t td{padding:12px 16px;text-align:left;vertical-align:top;font-weight:400;border-bottom:1px solid var(--color-divider)}
+.t thead th{padding:10px 16px;font-size:12px;line-height:16px;font-weight:600;color:var(--color-fg2);background:var(--color-bg-subtle)}
+.t tfoot th,.t tfoot td{border-bottom:0;font-weight:600}
+.f{box-sizing:border-box;width:100%;min-height:40px;padding:0 12px;border:1px solid var(--color-border-default);border-radius:4px;background:var(--color-bg-canvas);color:var(--color-fg-default);font-family:inherit;font-size:14px;line-height:20px}
+.k{display:flex;align-items:center;gap:8px;min-height:32px;font-size:14px;line-height:20px}
+.k input{width:18px;height:18px;margin:0}
+.l{font-size:14px;line-height:20px;font-weight:600}
+</style>
+</helmet>
+<div style="min-height: 920px; display: flex; flex-wrap: wrap; align-items: stretch; background: var(--color-bg-canvas); font-family: var(--font-sans); color: var(--color-fg-default)">
+
+<nav aria-label="Secciones" style="flex: 1 1 200px; box-sizing: border-box; background: var(--color-bg-subtle); border-right: 1px solid var(--color-divider); padding: var(--space-8); display: flex; flex-direction: column; gap: var(--space-1)">
+<div style="display: flex; align-items: center; gap: var(--space-4); padding: var(--space-4) var(--space-4) var(--space-6)">
+<div style="width: 32px; height: 32px; border-radius: var(--radius-md); background: var(--color-brand); display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 17.5h7M17.5 14v7"></path></svg>
+</div>
+<span class="text-body-strong">Consola PM</span>
+</div>
+<a class="n" href="Panel.dc.html">Inicio</a>
+<span class="g">Rambla y Jira</span>
+<a class="n" href="Igualacion.dc.html">Igualación de ítems</a>
+<a class="n" href="Estados.dc.html">Coherencia de estados</a>
+<a class="n" href="Diccionario.dc.html">Diccionario de estados</a>
+<a class="n" href="Campos.dc.html">Homologación de campos</a>
+<span class="g">Sprint</span>
+<a class="n" href="Sprints.dc.html" aria-current="page">Generar sprint</a>
+<a class="n" href="Capacidad.dc.html">Capacidad</a>
+<a class="n" href="Conformar.dc.html">Conformar sprint</a>
+<a class="n" href="NuevosItems.dc.html">Nuevos ítems y tareas</a>
+<span class="g">Entrega</span>
+<a class="n" href="Delivery.dc.html">Delivery y aviso</a>
+<span class="g">Sistema</span>
+<a class="n" href="Plan.dc.html">Planes y registro</a>
+<a class="n" href="Conexiones.dc.html">Conexiones</a>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: var(--space-16) var(--space-16) var(--space-20); display: flex; flex-direction: column; gap: var(--space-12)">
+
+<header style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--space-8)">
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2)">
+<h1 class="text-title2" style="margin: 0">Generar sprint</h1>
+<p class="text-body" style="margin: 0; color: var(--color-fg2); max-width: 780px">Crea el sprint siguiente y arrastra lo que no se cerró, o clona un sprint entero. A la derecha ves lo que pasaría antes de calcular el plan.</p>
+</div>
+<span class="c" style="background: var(--color-warning-bg)"><i aria-hidden="true" style="background: var(--color-warning)"></i>Datos de ejemplo</span>
+</header>
+
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-10); align-items: flex-start">
+
+<form style="flex: 1 1 420px; min-width: 0; box-sizing: border-box; padding: var(--space-10); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); display: flex; flex-direction: column; gap: var(--space-8)">
+
+<div style="display: flex; flex-direction: column; gap: var(--space-2)">
+<label class="l" for="proyecto">Proyecto</label>
+<select id="proyecto" class="f">
+<option>CS Level · airpricing</option>
+<option>Operations · airpricing</option>
+<option>I2 · Iberia Express</option>
+<option>Airlines · Iberia Express</option>
+</select>
+</div>
+
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: var(--space-1)">
+<legend class="l" style="padding: 0; margin-bottom: var(--space-2)">Qué hacer</legend>
+<label class="k"><input type="radio" name="modo" checked="checked"> Crear el siguiente y arrastrar lo no cerrado</label>
+<label class="k"><input type="radio" name="modo"> Clonar un sprint entero en otro</label>
+</fieldset>
+
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-6)">
+<div style="flex: 1 1 180px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2)">
+<label class="l" for="origen">Sprint de origen</label>
+<select id="origen" class="f">
+<option>[SPRINT EN CURSO]</option>
+</select>
+</div>
+<div style="flex: 1 1 180px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2)">
+<label class="l" for="nuevo">Nombre del nuevo</label>
+<input id="nuevo" type="text" class="f" placeholder="[SPRINT SIGUIENTE]">
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-6)">
+<div style="flex: 1 1 180px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2)">
+<label class="l" for="inicio">Empieza</label>
+<input id="inicio" type="date" class="f">
+</div>
+<div style="flex: 1 1 180px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2)">
+<label class="l" for="fin">Termina</label>
+<input id="fin" type="date" class="f">
+</div>
+</div>
+
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: var(--space-1)">
+<legend class="l" style="padding: 0; margin-bottom: var(--space-1)">Se arrastran los ítems en estado</legend>
+<span class="s" style="margin-bottom: var(--space-2)">Estados leídos del proyecto elegido</span>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-10)">
+<label class="k"><input type="checkbox" checked="checked"> New</label>
+<label class="k"><input type="checkbox" checked="checked"> Approved</label>
+<label class="k"><input type="checkbox" checked="checked"> Committed</label>
+<label class="k"><input type="checkbox"> Done</label>
+<label class="k"><input type="checkbox"> Deployed</label>
+</div>
+</fieldset>
+
+<div style="display: flex; flex-direction: column; gap: var(--space-1)">
+<label class="k"><input type="checkbox" checked="checked"> Conservar a quién está asignado cada ítem</label>
+<label class="k"><input type="checkbox" checked="checked"> Arrastrar también las tareas hijas abiertas</label>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: var(--space-2)">
+<label class="l" for="excepciones">Excepciones</label>
+<input id="excepciones" type="text" class="f" placeholder="Números de ítem que se quedan, separados por comas">
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-4)">
+<a class="b p" href="Plan.dc.html">Calcular plan</a>
+<button type="reset" class="b">Limpiar</button>
+</div>
+</form>
+
+<section style="flex: 1 1 420px; min-width: 0; box-sizing: border-box; padding: var(--space-10); border-radius: var(--radius-lg); background: var(--color-bg-subtle); display: flex; flex-direction: column; gap: var(--space-8)">
+<h2 class="text-subhead" style="margin: 0">Lo que pasaría</h2>
+<ol class="text-body" style="margin: 0; padding-left: var(--space-10); display: flex; flex-direction: column; gap: var(--space-4); color: var(--color-fg1)">
+<li>Se crea la iteración [SPRINT SIGUIENTE] en CS Level, con sus fechas.</li>
+<li>Los ítems abiertos de [SPRINT EN CURSO] cambian de iteración. Lo demás no se toca.</li>
+<li>Los cerrados se quedan donde están.</li>
+</ol>
+<div style="overflow-x: auto; border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); background: var(--color-bg-canvas)">
+<table class="t">
+<thead>
+<tr>
+<th scope="col" style="width: 40%">Tipo</th>
+<th scope="col" style="width: 30%">Se mueven</th>
+<th scope="col" style="width: 30%">Se quedan</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">PBI</th><td>6</td><td>9</td></tr>
+<tr><th scope="row">Bug</th><td>2</td><td>1</td></tr>
+<tr><th scope="row">Tarea</th><td>11</td><td>20</td></tr>
+</tbody>
+<tfoot>
+<tr><th scope="row">Total</th><td>19</td><td>30</td></tr>
+</tfoot>
+</table>
+</div>
+<p class="text-body" style="margin: 0; padding-top: var(--space-6); border-top: 1px solid var(--color-divider); color: var(--color-fg1)"><strong style="font-weight: 600">En CS Level:</strong> el sprint de Jira no se toca. Al terminar se te da la lista de ítems enlazados que han cambiado de sprint, para moverlos allí a mano.</p>
+</section>
+
+</div>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":920}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# .git/hooks/commit-msg (install via pre-commit or scripts/install-hooks.sh): Conventional Commit + mandatory footers.
+msg=$(cat "$1")
+echo "$msg" | head -1 | grep -Eq '^(feat|fix|refactor|test|docs|chore|perf|build|ci)(\([a-z0-9-]+\))?!?: .{1,72}$' || { echo "commit-msg: subject must be a Conventional Commit ≤72 chars"; exit 1; }
+for f in 'Task: T-[A-Z]+-[0-9]+' 'Refs: REQ-[A-Z]+-[0-9]+' 'Agent: .+' 'Run: .+'; do echo "$msg" | grep -Eq "^$f" || { echo "commit-msg: missing footer '$f' (HARNESS §6)"; exit 1; }; done

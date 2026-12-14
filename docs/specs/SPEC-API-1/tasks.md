@@ -1,0 +1,64 @@
+---
+spec: SPEC-API-1
+plan_approved: false
+generated_at: 2026-12-14
+---
+
+# Tasks — Contrato de puertos (F3)
+
+### T-API-001 — Contract suites for every port
+
+status: todo
+type: test
+refs: REQ-API-001
+depends_on:
+risk: low
+files: apps/web/src/access/, apps/web/src/portfolio/, apps/web/src/jira-link/, apps/web/src/sprint/, apps/web/src/delivery/, apps/web/src/change-plan/
+may_create:
+verify: pnpm test:req REQ-API-001
+notes:
+
+### T-API-002 — Golden cases for the rules
+
+status: todo
+type: test
+refs: REQ-API-004
+depends_on:
+risk: low
+files: docs/golden/, apps/web/src/sprint/domain/, apps/web/src/jira-link/domain/, apps/web/src/delivery/domain/
+may_create:
+verify: pnpm test:req REQ-API-004
+notes:
+
+### T-API-003 — Contract document with drift and safety checks
+
+status: todo
+type: feature
+refs: REQ-API-002, REQ-API-003
+depends_on: T-API-001
+risk: medium
+files: docs/api/, apps/web/src/app/
+may_create:
+verify: pnpm test:req REQ-API-00
+notes:
+
+### T-API-004 — HTTP adapters selectable by configuration
+
+status: todo
+type: feature
+refs: REQ-API-005
+depends_on: T-API-003
+risk: medium
+files: apps/web/src/access/infrastructure/, apps/web/src/portfolio/infrastructure/, apps/web/src/jira-link/infrastructure/, apps/web/src/sprint/infrastructure/, apps/web/src/delivery/infrastructure/, apps/web/src/change-plan/infrastructure/, apps/web/src/app/, apps/web/src/main.tsx, apps/web/src/shared/infrastructure/
+may_create:
+verify: pnpm test:req REQ-API-005
+notes:
+
+## Analyze report
+
+| REQ                      | Tasks     |
+| ------------------------ | --------- |
+| REQ-API-001              | T-API-001 |
+| REQ-API-002, REQ-API-003 | T-API-003 |
+| REQ-API-004              | T-API-002 |
+| REQ-API-005              | T-API-004 |

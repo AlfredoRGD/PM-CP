@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Plan de cambios y registro</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/teams/tokens.css">
+<link rel="stylesheet" href="ds/teams/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#5b5fc7}a:hover{color:#444791}
+.n{display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:4px;color:var(--color-fg1);text-decoration:none;font-size:14px;line-height:20px}
+.n:hover{background:var(--color-bg-muted);color:var(--color-fg-default)}
+.n[aria-current]{background:var(--color-brand-bg1);color:var(--color-brand-bg4);font-weight:600}
+.g{padding:16px 12px 4px;font-size:12px;line-height:16px;font-weight:600;color:var(--color-fg2)}
+.b{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:40px;padding:0 16px;border:1px solid var(--color-border-default);border-radius:4px;background:var(--color-bg-canvas);color:var(--color-fg-default);font-family:inherit;font-size:14px;line-height:20px;font-weight:600;text-decoration:none;cursor:pointer}
+.b:hover{background:var(--color-bg-subtle);color:var(--color-fg-default)}
+.p{border-color:var(--color-brand);background:var(--color-brand);color:#fff}.p:hover{background:var(--color-brand-bg4);color:#fff}
+.c{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:9999px;font-size:12px;line-height:16px;white-space:nowrap}
+.c i{width:8px;height:8px;border-radius:9999px}
+.s{font-size:12px;line-height:16px;color:var(--color-fg2)}
+.t{width:100%;min-width:820px;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px;line-height:20px}
+.t th,.t td{padding:12px 16px;text-align:left;vertical-align:top;font-weight:400;border-bottom:1px solid var(--color-divider)}
+.t thead th{padding:10px 16px;font-size:12px;line-height:16px;font-weight:600;color:var(--color-fg2);background:var(--color-bg-subtle)}
+.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
+.k{display:flex;align-items:center;gap:8px;min-height:40px;font-size:14px;line-height:20px}
+.k input{width:18px;height:18px;margin:0}
+.o{flex:none;width:24px;height:24px;border-radius:9999px;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:16px;font-weight:600}
+</style>
+</helmet>
+<div style="min-height: 1080px; display: flex; flex-wrap: wrap; align-items: stretch; background: var(--color-bg-canvas); font-family: var(--font-sans); color: var(--color-fg-default)">
+
+<nav aria-label="Secciones" style="flex: 1 1 200px; box-sizing: border-box; background: var(--color-bg-subtle); border-right: 1px solid var(--color-divider); padding: var(--space-8); display: flex; flex-direction: column; gap: var(--space-1)">
+<div style="display: flex; align-items: center; gap: var(--space-4); padding: var(--space-4) var(--space-4) var(--space-6)">
+<div style="width: 32px; height: 32px; border-radius: var(--radius-md); background: var(--color-brand); display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 17.5h7M17.5 14v7"></path></svg>
+</div>
+<span class="text-body-strong">Consola PM</span>
+</div>
+<a class="n" href="Panel.dc.html">Inicio</a>
+<span class="g">Rambla y Jira</span>
+<a class="n" href="Igualacion.dc.html">Igualación de ítems</a>
+<a class="n" href="Estados.dc.html">Coherencia de estados</a>
+<a class="n" href="Diccionario.dc.html">Diccionario de estados</a>
+<a class="n" href="Campos.dc.html">Homologación de campos</a>
+<span class="g">Sprint</span>
+<a class="n" href="Sprints.dc.html">Generar sprint</a>
+<a class="n" href="Capacidad.dc.html">Capacidad</a>
+<a class="n" href="Conformar.dc.html">Conformar sprint</a>
+<a class="n" href="NuevosItems.dc.html">Nuevos ítems y tareas</a>
+<span class="g">Entrega</span>
+<a class="n" href="Delivery.dc.html">Delivery y aviso</a>
+<span class="g">Sistema</span>
+<a class="n" href="Plan.dc.html" aria-current="page">Planes y registro</a>
+<a class="n" href="Conexiones.dc.html">Conexiones</a>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: var(--space-16) var(--space-16) var(--space-20); display: flex; flex-direction: column; gap: var(--space-12)">
+
+<header style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--space-8)">
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2)">
+<h1 class="text-title2" style="margin: 0">Plan de cambios</h1>
+<p class="text-body" style="margin: 0; color: var(--color-fg2); max-width: 780px">Generar sprint · CS Level · 19 cambios en Azure DevOps, ninguno en Jira. Todavía no se ha enviado nada.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-4)">
+<span class="c" style="background: var(--color-bg-muted)"><i aria-hidden="true" style="background: var(--color-neutral-90)"></i>Caduca en 52 min</span>
+<span class="c" style="background: var(--color-warning-bg)"><i aria-hidden="true" style="background: var(--color-warning)"></i>Datos de ejemplo</span>
+</div>
+</header>
+
+<ol style="list-style: none; margin: 0; padding: var(--space-8) var(--space-10); border-radius: var(--radius-lg); background: var(--color-bg-subtle); display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--space-8)">
+<li style="display: flex; align-items: center; gap: var(--space-4)"><span class="o" style="background: var(--color-success-bg); color: var(--color-success)">1</span><span class="text-body" style="color: var(--color-fg1)">Plan calculado</span></li>
+<li aria-current="step" style="display: flex; align-items: center; gap: var(--space-4)"><span class="o" style="background: var(--color-brand); color: #fff">2</span><span class="text-body-strong">Revisión</span></li>
+<li style="display: flex; align-items: center; gap: var(--space-4)"><span class="o" style="background: var(--color-bg-muted); color: var(--color-fg1)">3</span><span class="text-body" style="color: var(--color-fg1)">Prueba con un ítem</span></li>
+<li style="display: flex; align-items: center; gap: var(--space-4)"><span class="o" style="background: var(--color-bg-muted); color: var(--color-fg1)">4</span><span class="text-body" style="color: var(--color-fg1)">Resto de cambios</span></li>
+<li style="display: flex; align-items: center; gap: var(--space-4)"><span class="o" style="background: var(--color-bg-muted); color: var(--color-fg1)">5</span><span class="text-body" style="color: var(--color-fg1)">Verificado</span></li>
+</ol>
+
+<section style="display: flex; flex-direction: column; gap: var(--space-6)">
+<div style="overflow-x: auto; border: 1px solid var(--color-border-default); border-radius: var(--radius-lg)">
+<table class="t">
+<thead>
+<tr>
+<th scope="col" style="width: 36%">Ítem</th>
+<th scope="col" style="width: 12%">Campo</th>
+<th scope="col" style="width: 20%">Antes</th>
+<th scope="col" style="width: 20%">Después</th>
+<th scope="col" style="width: 12%">Revisión leída</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><div style="display: flex; flex-direction: column; gap: var(--space-1)"><span class="text-body-strong">Vista de detalle de PNR para el agente</span><span class="s">PBI · 5132</span></div></th>
+<td>Iteración</td>
+<td style="color: var(--color-fg2)">[SPRINT EN CURSO]</td>
+<td><strong style="font-weight: 600">[SPRINT SIGUIENTE]</strong></td>
+<td>14</td>
+</tr>
+<tr>
+<th scope="row"><div style="display: flex; flex-direction: column; gap: var(--space-1)"><span class="text-body-strong">Panel: se pierde el filtro al recargar</span><span class="s">Bug · 5151</span></div></th>
+<td>Iteración</td>
+<td style="color: var(--color-fg2)">[SPRINT EN CURSO]</td>
+<td><strong style="font-weight: 600">[SPRINT SIGUIENTE]</strong></td>
+<td>6</td>
+</tr>
+<tr>
+<th scope="row"><div style="display: flex; flex-direction: column; gap: var(--space-1)"><span class="text-body-strong">Subir la versión del SDK de telefonía</span><span class="s">PBI · 5166</span></div></th>
+<td>Iteración</td>
+<td style="color: var(--color-fg2)">[SPRINT EN CURSO]</td>
+<td><strong style="font-weight: 600">[SPRINT SIGUIENTE]</strong></td>
+<td>9</td>
+</tr>
+<tr>
+<th scope="row"><div style="display: flex; flex-direction: column; gap: var(--space-1)"><span class="text-body-strong">Error al cerrar sesión con llamada activa</span><span class="s">Bug · 5170</span></div></th>
+<td>Iteración</td>
+<td style="color: var(--color-fg2)">[SPRINT EN CURSO]</td>
+<td><strong style="font-weight: 600">[SPRINT SIGUIENTE]</strong></td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-6)">
+<span class="s" style="flex: 1 1 360px; min-width: 0">Se ven 4 de 19 cambios. Si alguien toca un ítem después de calcular el plan, su revisión deja de coincidir y Azure DevOps rechaza ese cambio.</span>
+<button type="button" class="b">Ver los 19</button>
+</div>
+</section>
+
+<section style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); padding: var(--space-8) var(--space-10); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg)">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-1)">
+<label class="k"><input type="checkbox"> He revisado los cambios</label>
+<span class="s">La prueba aplica un solo ítem, lo vuelve a leer y comprueba que quedó como se esperaba. Solo entonces se ofrece aplicar el resto. El permiso de escritura se pide en ese momento.</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-4)">
+<button type="button" class="b p">Probar con un ítem</button>
+<button type="button" class="b">Descartar plan</button>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: var(--space-6)">
+<h2 class="text-subhead" style="margin: 0">Registro</h2>
+<div style="overflow-x: auto; border: 1px solid var(--color-border-default); border-radius: var(--radius-lg)">
+<table class="t">
+<thead>
+<tr>
+<th scope="col" style="width: 14%">Cuándo</th>
+<th scope="col" style="width: 20%">Operación</th>
+<th scope="col" style="width: 14%">Proyecto</th>
+<th scope="col" style="width: 10%">Cambios</th>
+<th scope="col" style="width: 28%">Resultado</th>
+<th scope="col" style="width: 14%">Acción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hoy, 10:12</td>
+<th scope="row">Capacidad</th>
+<td>Operations</td>
+<td>2</td>
+<td><span class="c" style="background: var(--color-success-bg)"><i aria-hidden="true" style="background: var(--color-success)"></i>Verificado 2 de 2</span></td>
+<td><button type="button" class="b">Deshacer</button></td>
+</tr>
+<tr>
+<td>Ayer, 17:40</td>
+<th scope="row">Generar sprint</th>
+<td>I2</td>
+<td>18</td>
+<td><span class="c" style="background: var(--color-success-bg)"><i aria-hidden="true" style="background: var(--color-success)"></i>Verificado 18 de 18</span></td>
+<td><button type="button" class="b">Deshacer</button></td>
+</tr>
+<tr>
+<td>Ayer, 09:05</td>
+<th scope="row">Coherencia de estados</th>
+<td>CS Level</td>
+<td>5</td>
+<td><div style="display: flex; flex-direction: column; gap: var(--space-2); align-items: flex-start"><span class="c" style="background: var(--color-warning-bg)"><i aria-hidden="true" style="background: var(--color-warning)"></i>4 aplicados, 1 rechazado</span><span class="s">El ítem había cambiado desde el plan</span></div></td>
+<td><button type="button" class="b">Ver detalle</button></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="s" style="margin: 0">El registro solo crece: no se edita ni se borra. Deshacer es otro plan, con los valores de antes, y pasa por la misma revisión.</p>
+</section>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

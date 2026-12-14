@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Igualación de ítems</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/teams/tokens.css">
+<link rel="stylesheet" href="ds/teams/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#5b5fc7}a:hover{color:#444791}
+.n{display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:4px;color:var(--color-fg1);text-decoration:none;font-size:14px;line-height:20px}
+.n:hover{background:var(--color-bg-muted);color:var(--color-fg-default)}
+.n[aria-current]{background:var(--color-brand-bg1);color:var(--color-brand-bg4);font-weight:600}
+.g{padding:16px 12px 4px;font-size:12px;line-height:16px;font-weight:600;color:var(--color-fg2)}
+.b{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:40px;padding:0 16px;border:1px solid var(--color-border-default);border-radius:4px;background:var(--color-bg-canvas);color:var(--color-fg-default);font-family:inherit;font-size:14px;line-height:20px;font-weight:600;text-decoration:none;cursor:pointer}
+.b:hover{background:var(--color-bg-subtle);color:var(--color-fg-default)}
+.p{border-color:var(--color-brand);background:var(--color-brand);color:#fff}.p:hover{background:var(--color-brand-bg4);color:#fff}
+.c{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:9999px;font-size:12px;line-height:16px;white-space:nowrap}
+.c i{width:8px;height:8px;border-radius:9999px}
+.s{font-size:12px;line-height:16px;color:var(--color-fg2)}
+</style>
+</helmet>
+<div style="min-height: 1000px; display: flex; flex-wrap: wrap; align-items: stretch; background: var(--color-bg-canvas); font-family: var(--font-sans); color: var(--color-fg-default)">
+
+<nav aria-label="Secciones" style="flex: 1 1 200px; box-sizing: border-box; background: var(--color-bg-subtle); border-right: 1px solid var(--color-divider); padding: var(--space-8); display: flex; flex-direction: column; gap: var(--space-1)">
+<div style="display: flex; align-items: center; gap: var(--space-4); padding: var(--space-4) var(--space-4) var(--space-6)">
+<div style="width: 32px; height: 32px; border-radius: var(--radius-md); background: var(--color-brand); display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 17.5h7M17.5 14v7"></path></svg>
+</div>
+<span class="text-body-strong">Consola PM</span>
+</div>
+<a class="n" href="Panel.dc.html">Inicio</a>
+<span class="g">Rambla y Jira</span>
+<a class="n" href="Igualacion.dc.html" aria-current="page">Igualación de ítems</a>
+<a class="n" href="Estados.dc.html">Coherencia de estados</a>
+<a class="n" href="Diccionario.dc.html">Diccionario de estados</a>
+<a class="n" href="Campos.dc.html">Homologación de campos</a>
+<span class="g">Sprint</span>
+<a class="n" href="Sprints.dc.html">Generar sprint</a>
+<a class="n" href="Capacidad.dc.html">Capacidad</a>
+<a class="n" href="Conformar.dc.html">Conformar sprint</a>
+<a class="n" href="NuevosItems.dc.html">Nuevos ítems y tareas</a>
+<span class="g">Entrega</span>
+<a class="n" href="Delivery.dc.html">Delivery y aviso</a>
+<span class="g">Sistema</span>
+<a class="n" href="Plan.dc.html">Planes y registro</a>
+<a class="n" href="Conexiones.dc.html">Conexiones</a>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: var(--space-16) var(--space-16) var(--space-20); display: flex; flex-direction: column; gap: var(--space-12)">
+
+<header style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--space-8)">
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2)">
+<h1 class="text-title2" style="margin: 0">Igualación de ítems</h1>
+<p class="text-body" style="margin: 0; color: var(--color-fg2); max-width: 780px">Hoy no hay enlace entre Rambla y CS Level. La consola propone parejas, tú confirmas cada una y el enlace queda guardado: en la consola y como hipervínculo en el ítem de Azure DevOps.</p>
+</div>
+<span class="c" style="background: var(--color-warning-bg)"><i aria-hidden="true" style="background: var(--color-warning)"></i>Datos de ejemplo</span>
+</header>
+
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-4)">
+<a class="b p" href="#propuestas">Propuestas</a>
+<a class="b" href="#solo-jira">Solo en Jira</a>
+<a class="b" href="#solo-ado">Solo en Azure DevOps</a>
+</div>
+
+<section id="propuestas" style="display: flex; flex-direction: column; gap: var(--space-6)">
+<h2 class="text-subhead" style="margin: 0">Parejas propuestas</h2>
+
+<article style="border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); padding: var(--space-8); display: flex; flex-wrap: wrap; gap: var(--space-8); align-items: center">
+<div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2)">
+<span class="s">Jira · J-214 · Historia · In Progress · High</span>
+<span class="text-body-strong">Vista de detalle de PNR para el agente</span>
+</div>
+<div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2)">
+<span class="s">Azure DevOps · 5132 · PBI · Committed · prioridad 3</span>
+<span class="text-body-strong">Detalle PNR: nueva vista de agente</span>
+</div>
+<div style="flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2)">
+<span class="c" style="align-self: flex-start; background: var(--color-success-bg)"><i aria-hidden="true" style="background: var(--color-success)"></i>Coincidencia alta</span>
+<span class="s">Título muy parecido y mismo sprint. Al confirmar, la prioridad pasa de 3 a 2: manda Jira.</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-4)">
+<button type="button" class="b p">Confirmar</button>
+<button type="button" class="b">No es pareja</button>
+</div>
+</article>
+
+<article style="border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); padding: var(--space-8); display: flex; flex-wrap: wrap; gap: var(--space-8); align-items: center">
+<div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2)">
+<span class="s">Jira · J-221 · Historia · In Progress · Medium</span>
+<span class="text-body-strong">KPI de llamadas atendidas por franja</span>
+</div>
+<div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2)">
+<span class="s">Azure DevOps · 5140 · PBI · Done · prioridad 3</span>
+<span class="text-body-strong">KPI llamadas atendidas por franja horaria</span>
+</div>
+<div style="flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2)">
+<span class="c" style="align-self: flex-start; background: var(--color-success-bg)"><i aria-hidden="true" style="background: var(--color-success)"></i>Coincidencia alta</span>
+<span class="s">Título casi igual. Los estados no cuadran según el diccionario: se verá en coherencia de estados.</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-4)">
+<button type="button" class="b p">Confirmar</button>
+<button type="button" class="b">No es pareja</button>
+</div>
+</article>
+
+<article style="border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); padding: var(--space-8); display: flex; flex-wrap: wrap; gap: var(--space-8); align-items: center">
+<div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2)">
+<span class="s">Jira · J-230 · Bug · To Do · High</span>
+<span class="text-body-strong">El filtro por cola no guarda la selección</span>
+</div>
+<div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2)">
+<span class="s">Azure DevOps · 5151 · Bug · New · prioridad 2</span>
+<span class="text-body-strong">Panel: se pierde el filtro al recargar</span>
+</div>
+<div style="flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2)">
+<span class="c" style="align-self: flex-start; background: var(--color-warning-bg)"><i aria-hidden="true" style="background: var(--color-warning)"></i>Coincidencia media</span>
+<span class="s">Títulos distintos; coinciden el tipo, la descripción y las fechas. Hay otros dos candidatos.</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-4)">
+<button type="button" class="b p">Confirmar</button>
+<button type="button" class="b">Elegir otro</button>
+</div>
+</article>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-10); align-items: stretch">
+
+<section id="solo-jira" style="flex: 1 1 380px; min-width: 0; box-sizing: border-box; padding: var(--space-10); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); display: flex; flex-direction: column; gap: var(--space-6)">
+<h2 class="text-subhead" style="margin: 0">Solo en Jira</h2>
+<p class="text-body" style="margin: 0; color: var(--color-fg1)">El cliente lo ha pedido y en CS Level no existe todavía.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-6); padding-top: var(--space-6); border-top: 1px solid var(--color-divider)">
+<div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-1)"><span class="s">J-233 · Historia · To Do · Medium</span><span class="text-body-strong">Exportar llamadas a CSV</span></div>
+<a class="b" href="NuevosItems.dc.html">Crear en Azure DevOps</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-6); padding-top: var(--space-6); border-top: 1px solid var(--color-divider)">
+<div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-1)"><span class="s">J-236 · Historia · To Do · Low</span><span class="text-body-strong">Ajustes de idioma por agente</span></div>
+<a class="b" href="NuevosItems.dc.html">Crear en Azure DevOps</a>
+</div>
+</section>
+
+<section id="solo-ado" style="flex: 1 1 380px; min-width: 0; box-sizing: border-box; padding: var(--space-10); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); display: flex; flex-direction: column; gap: var(--space-6)">
+<h2 class="text-subhead" style="margin: 0">Solo en Azure DevOps</h2>
+<p class="text-body" style="margin: 0; color: var(--color-fg1)">Trabajo del equipo sin contraparte en Jira. Si es interno, márcalo y deja de salir aquí.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-6); padding-top: var(--space-6); border-top: 1px solid var(--color-divider)">
+<div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-1)"><span class="s">5166 · PBI · Committed</span><span class="text-body-strong">Subir la versión del SDK de telefonía</span></div>
+<button type="button" class="b">Marcar como interno</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-6); padding-top: var(--space-6); border-top: 1px solid var(--color-divider)">
+<div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-1)"><span class="s">5170 · Bug · New</span><span class="text-body-strong">Error al cerrar sesión con llamada activa</span></div>
+<button type="button" class="b">Marcar como interno</button>
+</div>
+</section>
+
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-8); padding: var(--space-8) var(--space-10); border-radius: var(--radius-lg); background: var(--color-bg-subtle)">
+<span class="text-body" style="flex: 1 1 360px; min-width: 0">Guardar las parejas confirmadas escribe un hipervínculo en cada ítem de Azure DevOps. Pasa por un plan, como cualquier otro cambio. En Jira no se escribe nada.</span>
+<a class="b p" href="Plan.dc.html">Calcular plan</a>
+</div>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

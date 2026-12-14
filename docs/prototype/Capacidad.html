@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Capacidad del equipo</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/teams/tokens.css">
+<link rel="stylesheet" href="ds/teams/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#5b5fc7}a:hover{color:#444791}
+.n{display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:4px;color:var(--color-fg1);text-decoration:none;font-size:14px;line-height:20px}
+.n:hover{background:var(--color-bg-muted);color:var(--color-fg-default)}
+.n[aria-current]{background:var(--color-brand-bg1);color:var(--color-brand-bg4);font-weight:600}
+.g{padding:16px 12px 4px;font-size:12px;line-height:16px;font-weight:600;color:var(--color-fg2)}
+.b{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:40px;padding:0 16px;border:1px solid var(--color-border-default);border-radius:4px;background:var(--color-bg-canvas);color:var(--color-fg-default);font-family:inherit;font-size:14px;line-height:20px;font-weight:600;text-decoration:none;cursor:pointer}
+.b:hover{background:var(--color-bg-subtle);color:var(--color-fg-default)}
+.p{border-color:var(--color-brand);background:var(--color-brand);color:#fff}.p:hover{background:var(--color-brand-bg4);color:#fff}
+.c{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:9999px;font-size:12px;line-height:16px;white-space:nowrap}
+.c i{width:8px;height:8px;border-radius:9999px}
+.s{font-size:12px;line-height:16px;color:var(--color-fg2)}
+.t{width:100%;min-width:820px;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px;line-height:20px}
+.t th,.t td{padding:12px 16px;text-align:left;vertical-align:top;font-weight:400;border-bottom:1px solid var(--color-divider)}
+.t thead th{padding:10px 16px;font-size:12px;line-height:16px;font-weight:600;color:var(--color-fg2);background:var(--color-bg-subtle)}
+.t tfoot th,.t tfoot td{border-bottom:0;font-weight:600}
+.f{box-sizing:border-box;min-height:40px;padding:0 12px;border:1px solid var(--color-border-default);border-radius:4px;background:var(--color-bg-canvas);color:var(--color-fg-default);font-family:inherit;font-size:14px;line-height:20px}
+.m{height:8px;border-radius:9999px;background:var(--color-bg-muted);overflow:hidden}
+</style>
+</helmet>
+<div style="min-height: 760px; display: flex; flex-wrap: wrap; align-items: stretch; background: var(--color-bg-canvas); font-family: var(--font-sans); color: var(--color-fg-default)">
+
+<nav aria-label="Secciones" style="flex: 1 1 200px; box-sizing: border-box; background: var(--color-bg-subtle); border-right: 1px solid var(--color-divider); padding: var(--space-8); display: flex; flex-direction: column; gap: var(--space-1)">
+<div style="display: flex; align-items: center; gap: var(--space-4); padding: var(--space-4) var(--space-4) var(--space-6)">
+<div style="width: 32px; height: 32px; border-radius: var(--radius-md); background: var(--color-brand); display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 17.5h7M17.5 14v7"></path></svg>
+</div>
+<span class="text-body-strong">Consola PM</span>
+</div>
+<a class="n" href="Panel.dc.html">Inicio</a>
+<span class="g">Rambla y Jira</span>
+<a class="n" href="Igualacion.dc.html">Igualación de ítems</a>
+<a class="n" href="Estados.dc.html">Coherencia de estados</a>
+<a class="n" href="Diccionario.dc.html">Diccionario de estados</a>
+<a class="n" href="Campos.dc.html">Homologación de campos</a>
+<span class="g">Sprint</span>
+<a class="n" href="Sprints.dc.html">Generar sprint</a>
+<a class="n" href="Capacidad.dc.html" aria-current="page">Capacidad</a>
+<a class="n" href="Conformar.dc.html">Conformar sprint</a>
+<a class="n" href="NuevosItems.dc.html">Nuevos ítems y tareas</a>
+<span class="g">Entrega</span>
+<a class="n" href="Delivery.dc.html">Delivery y aviso</a>
+<span class="g">Sistema</span>
+<a class="n" href="Plan.dc.html">Planes y registro</a>
+<a class="n" href="Conexiones.dc.html">Conexiones</a>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: var(--space-16) var(--space-16) var(--space-20); display: flex; flex-direction: column; gap: var(--space-12)">
+
+<header style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--space-8)">
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2)">
+<h1 class="text-title2" style="margin: 0">Capacidad del equipo</h1>
+<p class="text-body" style="margin: 0; color: var(--color-fg2); max-width: 780px">Horas que tiene cada persona en el sprint frente a las horas estimadas que ya tiene asignadas.</p>
+</div>
+<span class="c" style="background: var(--color-warning-bg)"><i aria-hidden="true" style="background: var(--color-warning)"></i>Datos de ejemplo</span>
+</header>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-6)">
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-4)">
+<a class="b p" href="#tabla">CS Level</a>
+<a class="b" href="#tabla">Operations</a>
+<a class="b" href="#tabla">I2</a>
+<a class="b" href="#tabla">Airlines</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4)">
+<label class="s" for="sprint">Sprint</label>
+<select id="sprint" class="f">
+<option>[SPRINT EN CURSO] · 10 días laborables</option>
+<option>[SPRINT SIGUIENTE]</option>
+</select>
+<button type="button" class="b">Editar días libres</button>
+</div>
+</div>
+
+<div id="tabla" style="overflow-x: auto; border: 1px solid var(--color-border-default); border-radius: var(--radius-lg)">
+<table class="t">
+<thead>
+<tr>
+<th scope="col" style="width: 22%">Persona</th>
+<th scope="col" style="width: 12%">Días libres</th>
+<th scope="col" style="width: 12%">Horas al día</th>
+<th scope="col" style="width: 14%">Capacidad</th>
+<th scope="col" style="width: 15%">Estimado asignado</th>
+<th scope="col" style="width: 25%">Balance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><span class="text-body-strong">[PERSONA A]</span></th>
+<td>0</td>
+<td>6</td>
+<td>60 h</td>
+<td>52 h</td>
+<td><div style="display: flex; flex-direction: column; gap: var(--space-2)"><div class="m" role="img" aria-label="52 de 60 horas asignadas"><div style="width: 87%; height: 100%; background: var(--color-brand)"></div></div><span class="s">Sobran 8 h</span></div></td>
+</tr>
+<tr>
+<th scope="row"><span class="text-body-strong">[PERSONA B]</span></th>
+<td>2</td>
+<td>6</td>
+<td>48 h</td>
+<td>55 h</td>
+<td><div style="display: flex; flex-direction: column; gap: var(--space-2)"><div class="m" role="img" aria-label="55 de 48 horas asignadas"><div style="width: 100%; height: 100%; background: var(--color-error)"></div></div><span class="s" style="color: var(--color-error); font-weight: 600">Faltan 7 h</span></div></td>
+</tr>
+<tr>
+<th scope="row"><span class="text-body-strong">[PERSONA C]</span></th>
+<td>1</td>
+<td>6</td>
+<td>54 h</td>
+<td>30 h</td>
+<td><div style="display: flex; flex-direction: column; gap: var(--space-2)"><div class="m" role="img" aria-label="30 de 54 horas asignadas"><div style="width: 56%; height: 100%; background: var(--color-brand)"></div></div><span class="s">Sobran 24 h</span></div></td>
+</tr>
+<tr>
+<th scope="row"><span class="text-body-strong">[PERSONA D]</span></th>
+<td>0</td>
+<td>4</td>
+<td>40 h</td>
+<td>40 h</td>
+<td><div style="display: flex; flex-direction: column; gap: var(--space-2)"><div class="m" role="img" aria-label="40 de 40 horas asignadas"><div style="width: 100%; height: 100%; background: var(--color-brand)"></div></div><span class="s">Justo</span></div></td>
+</tr>
+</tbody>
+<tfoot>
+<tr>
+<th scope="row">Equipo</th>
+<td>3</td>
+<td><br></td>
+<td>202 h</td>
+<td>177 h</td>
+<td>Sobran 25 h</td>
+</tr>
+</tfoot>
+</table>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-10); align-items: stretch">
+
+<section style="flex: 1 1 380px; min-width: 0; box-sizing: border-box; padding: var(--space-10); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); background: var(--color-warning-bg); display: flex; flex-direction: column; gap: var(--space-6)">
+<h2 class="text-subhead" style="margin: 0">Trabajo sin estimar</h2>
+<p class="text-body" style="margin: 0; flex-grow: 1">4 ítems del sprint no tienen horas. No entran en este cálculo, así que el balance real es peor de lo que se ve.</p>
+<a class="b" href="NuevosItems.dc.html" style="align-self: flex-start">Estimar ahora</a>
+</section>
+
+<section style="flex: 1 1 380px; min-width: 0; box-sizing: border-box; padding: var(--space-10); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); display: flex; flex-direction: column; gap: var(--space-6)">
+<h2 class="text-subhead" style="margin: 0">De dónde sale cada número</h2>
+<p class="text-body" style="margin: 0; color: var(--color-fg1)">Los días libres y las horas al día se leen de la capacidad del equipo en Azure DevOps. Lo asignado es la suma del trabajo restante de las tareas de cada persona.</p>
+<p class="text-body" style="margin: 0; color: var(--color-fg1)">Cambiar días libres escribe en Azure DevOps y pasa por un plan.</p>
+</section>
+
+</div>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":760}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

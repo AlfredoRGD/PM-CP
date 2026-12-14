@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Homologación de campos</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/teams/tokens.css">
+<link rel="stylesheet" href="ds/teams/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#5b5fc7}a:hover{color:#444791}
+.n{display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:4px;color:var(--color-fg1);text-decoration:none;font-size:14px;line-height:20px}
+.n:hover{background:var(--color-bg-muted);color:var(--color-fg-default)}
+.n[aria-current]{background:var(--color-brand-bg1);color:var(--color-brand-bg4);font-weight:600}
+.g{padding:16px 12px 4px;font-size:12px;line-height:16px;font-weight:600;color:var(--color-fg2)}
+.b{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:40px;padding:0 16px;border:1px solid var(--color-border-default);border-radius:4px;background:var(--color-bg-canvas);color:var(--color-fg-default);font-family:inherit;font-size:14px;line-height:20px;font-weight:600;text-decoration:none;cursor:pointer}
+.b:hover{background:var(--color-bg-subtle);color:var(--color-fg-default)}
+.p{border-color:var(--color-brand);background:var(--color-brand);color:#fff}.p:hover{background:var(--color-brand-bg4);color:#fff}
+.c{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:9999px;font-size:12px;line-height:16px;white-space:nowrap}
+.c i{width:8px;height:8px;border-radius:9999px}
+.s{font-size:12px;line-height:16px;color:var(--color-fg2)}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px;line-height:20px}
+.t th,.t td{padding:12px 16px;text-align:left;vertical-align:top;font-weight:400;border-bottom:1px solid var(--color-divider)}
+.t thead th{padding:10px 16px;font-size:12px;line-height:16px;font-weight:600;color:var(--color-fg2);background:var(--color-bg-subtle)}
+.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
+.t code{font-family:var(--font-mono);font-size:12px;color:var(--color-fg1)}
+</style>
+</helmet>
+<div style="min-height: 1220px; display: flex; flex-wrap: wrap; align-items: stretch; background: var(--color-bg-canvas); font-family: var(--font-sans); color: var(--color-fg-default)">
+
+<nav aria-label="Secciones" style="flex: 1 1 200px; box-sizing: border-box; background: var(--color-bg-subtle); border-right: 1px solid var(--color-divider); padding: var(--space-8); display: flex; flex-direction: column; gap: var(--space-1)">
+<div style="display: flex; align-items: center; gap: var(--space-4); padding: var(--space-4) var(--space-4) var(--space-6)">
+<div style="width: 32px; height: 32px; border-radius: var(--radius-md); background: var(--color-brand); display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 17.5h7M17.5 14v7"></path></svg>
+</div>
+<span class="text-body-strong">Consola PM</span>
+</div>
+<a class="n" href="Panel.dc.html">Inicio</a>
+<span class="g">Rambla y Jira</span>
+<a class="n" href="Igualacion.dc.html">Igualación de ítems</a>
+<a class="n" href="Estados.dc.html">Coherencia de estados</a>
+<a class="n" href="Diccionario.dc.html">Diccionario de estados</a>
+<a class="n" href="Campos.dc.html" aria-current="page">Homologación de campos</a>
+<span class="g">Sprint</span>
+<a class="n" href="Sprints.dc.html">Generar sprint</a>
+<a class="n" href="Capacidad.dc.html">Capacidad</a>
+<a class="n" href="Conformar.dc.html">Conformar sprint</a>
+<a class="n" href="NuevosItems.dc.html">Nuevos ítems y tareas</a>
+<span class="g">Entrega</span>
+<a class="n" href="Delivery.dc.html">Delivery y aviso</a>
+<span class="g">Sistema</span>
+<a class="n" href="Plan.dc.html">Planes y registro</a>
+<a class="n" href="Conexiones.dc.html">Conexiones</a>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: var(--space-16) var(--space-16) var(--space-20); display: flex; flex-direction: column; gap: var(--space-12)">
+
+<header style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--space-8)">
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2)">
+<h1 class="text-title2" style="margin: 0">Homologación de campos</h1>
+<p class="text-body" style="margin: 0; color: var(--color-fg2); max-width: 780px">La plantilla de CS Level y la de Rambla no tienen los mismos campos. Esta tabla dice qué campo corresponde a cuál, cómo se convierte el valor y dónde no hay equivalencia.</p>
+</div>
+<span class="c" style="background: var(--color-warning-bg)"><i aria-hidden="true" style="background: var(--color-warning)"></i>Datos de ejemplo</span>
+</header>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-6)">
+<span class="s" style="flex: 1 1 360px; min-width: 0">Ejemplo con los campos de la plantilla Scrum estándar y los de Jira por defecto. Los reales se leen de cada proyecto.</span>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-4)">
+<button type="button" class="b">Leer campos de los dos sistemas</button>
+<button type="button" class="b">Añadir correspondencia</button>
+<button type="button" class="b p">Guardar</button>
+</div>
+</div>
+
+<div style="overflow-x: auto; border: 1px solid var(--color-border-default); border-radius: var(--radius-lg)">
+<table class="t" style="min-width: 900px">
+<thead>
+<tr>
+<th scope="col" style="width: 15%">Concepto</th>
+<th scope="col" style="width: 24%">Azure DevOps · CS Level</th>
+<th scope="col" style="width: 17%">Jira · Rambla</th>
+<th scope="col" style="width: 30%">Cómo se convierte</th>
+<th scope="col" style="width: 14%">Situación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><span class="text-body-strong">Título</span></th>
+<td><code>System.Title</code></td>
+<td><code>summary</code></td>
+<td style="color: var(--color-fg1)">Texto tal cual.</td>
+<td><span class="c" style="background: var(--color-success-bg)"><i aria-hidden="true" style="background: var(--color-success)"></i>Igual</span></td>
+</tr>
+<tr>
+<th scope="row"><span class="text-body-strong">Descripción</span></th>
+<td><code>System.Description</code></td>
+<td><code>description</code></td>
+<td style="color: var(--color-fg1)">Cada lado guarda el texto en un formato distinto. Se compara el texto, no el estilo.</td>
+<td><span class="c" style="background: var(--color-brand-bg1)"><i aria-hidden="true" style="background: var(--color-brand)"></i>Con conversión</span></td>
+</tr>
+<tr>
+<th scope="row"><span class="text-body-strong">Tipo</span></th>
+<td><code>System.WorkItemType</code></td>
+<td><code>issuetype</code></td>
+<td style="color: var(--color-fg1)">Tabla de tipos, más abajo.</td>
+<td><span class="c" style="background: var(--color-brand-bg1)"><i aria-hidden="true" style="background: var(--color-brand)"></i>Con tabla</span></td>
+</tr>
+<tr>
+<th scope="row"><span class="text-body-strong">Estado</span></th>
+<td><code>System.State</code></td>
+<td><code>status</code></td>
+<td style="color: var(--color-fg1)">Por el <a href="Diccionario.dc.html">diccionario de estados</a>.</td>
+<td><span class="c" style="background: var(--color-brand-bg1)"><i aria-hidden="true" style="background: var(--color-brand)"></i>Con tabla</span></td>
+</tr>
+<tr>
+<th scope="row"><span class="text-body-strong">Prioridad</span></th>
+<td><div style="display: flex; flex-direction: column"><code>Microsoft.VSTS.Common.Priority</code><span class="s">Número de 1 a 4</span></div></td>
+<td><div style="display: flex; flex-direction: column"><code>priority</code><span class="s">Cinco niveles con nombre</span></div></td>
+<td style="color: var(--color-fg1)">Tabla de prioridad, más abajo. Manda Jira: Azure DevOps se ajusta.</td>
+<td><span class="c" style="background: var(--color-brand-bg1)"><i aria-hidden="true" style="background: var(--color-brand)"></i>Con tabla</span></td>
+</tr>
+<tr>
+<th scope="row"><span class="text-body-strong">Estimación</span></th>
+<td><div style="display: flex; flex-direction: column"><code>Effort</code><span class="s">En PBI. En tareas, Remaining Work en horas</span></div></td>
+<td><div style="display: flex; flex-direction: column"><code>Story Points</code><span class="s">Campo personalizado</span></div></td>
+<td style="color: var(--color-fg1)">Unidades distintas. No se convierte: se muestran las dos y se avisa si una falta.</td>
+<td><span class="c" style="background: var(--color-warning-bg)"><i aria-hidden="true" style="background: var(--color-warning)"></i>Divergente</span></td>
+</tr>
+<tr>
+<th scope="row"><span class="text-body-strong">Sprint</span></th>
+<td><code>System.IterationPath</code></td>
+<td><code>Sprint</code></td>
+<td style="color: var(--color-fg1)">Por nombre y fechas del sprint. Si no cuadran, se avisa.</td>
+<td><span class="c" style="background: var(--color-brand-bg1)"><i aria-hidden="true" style="background: var(--color-brand)"></i>Con tabla</span></td>
+</tr>
+<tr>
+<th scope="row"><span class="text-body-strong">Criterios de aceptación</span></th>
+<td><code>Microsoft.VSTS.Common.AcceptanceCriteria</code></td>
+<td><span class="s">Sin campo propio</span></td>
+<td style="color: var(--color-fg1)">En Jira suelen ir dentro de la descripción. Se copian a mano al crear el ítem.</td>
+<td><span class="c" style="background: var(--color-danger-light)"><i aria-hidden="true" style="background: var(--color-error)"></i>Sin equivalente</span></td>
+</tr>
+<tr>
+<th scope="row"><span class="text-body-strong">Asignado</span></th>
+<td><code>System.AssignedTo</code></td>
+<td><code>assignee</code></td>
+<td style="color: var(--color-fg1)">Las cuentas son distintas en cada lado. Hace falta una tabla de personas, o no igualarlo.</td>
+<td><span class="c" style="background: var(--color-bg-muted)"><i aria-hidden="true" style="background: var(--color-neutral-90)"></i>Por decidir</span></td>
+</tr>
+<tr>
+<th scope="row"><span class="text-body-strong">Etiquetas</span></th>
+<td><code>System.Tags</code></td>
+<td><code>labels</code></td>
+<td style="color: var(--color-fg1)">Lista tal cual.</td>
+<td><span class="c" style="background: var(--color-success-bg)"><i aria-hidden="true" style="background: var(--color-success)"></i>Igual</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-10); align-items: flex-start">
+
+<section style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-6)">
+<h2 class="text-subhead" style="margin: 0">Tabla de prioridad</h2>
+<div style="overflow-x: auto; border: 1px solid var(--color-border-default); border-radius: var(--radius-lg)">
+<table class="t">
+<thead>
+<tr>
+<th scope="col" style="width: 30%">Jira</th>
+<th scope="col" style="width: 25%">Azure DevOps</th>
+<th scope="col" style="width: 45%">Nota</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Highest</th><td>1</td><td><br></td></tr>
+<tr><th scope="row">High</th><td>2</td><td><br></td></tr>
+<tr><th scope="row">Medium</th><td>3</td><td><br></td></tr>
+<tr><th scope="row">Low</th><td>4</td><td class="s">Dos niveles de Jira caen en el 4</td></tr>
+<tr><th scope="row">Lowest</th><td>4</td><td class="s">No se distingue de Low</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-6)">
+<h2 class="text-subhead" style="margin: 0">Tabla de tipos</h2>
+<div style="overflow-x: auto; border: 1px solid var(--color-border-default); border-radius: var(--radius-lg)">
+<table class="t">
+<thead>
+<tr>
+<th scope="col" style="width: 30%">Jira</th>
+<th scope="col" style="width: 40%">Azure DevOps</th>
+<th scope="col" style="width: 30%">Nota</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Historia</th><td>Product Backlog Item</td><td><br></td></tr>
+<tr><th scope="row">Bug</th><td>Bug</td><td><br></td></tr>
+<tr><th scope="row">Subtarea</th><td>Task</td><td><br></td></tr>
+<tr><th scope="row">Epic</th><td>[POR DECIDIR]</td><td class="s">Epic o Feature</td></tr>
+</tbody>
+</table>
+</div>
+<p class="s" style="margin: 0">Los campos personalizados de cada plantilla aparecen como «sin homologar» al leer los dos sistemas, igual que los estados sin clasificar.</p>
+</section>
+
+</div>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1220}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
