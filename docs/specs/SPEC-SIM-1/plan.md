@@ -1,6 +1,6 @@
 ---
 spec: SPEC-SIM-1
-status: draft
+status: approved
 adrs: []
 ---
 

@@ -1,12 +1,12 @@
 ---
 spec: SPEC-SIM-1
-plan_approved: false
+plan_approved: true
 generated_at: 2026-12-14
 ---
 
 # Tasks — Simulador (E1)
 
-Borrador: no ejecutable hasta que SPEC-SIM-1 esté `approved`. Los ficheros protegidos (`pyproject.toml`, `.importlinter`, `package.json`) fuera de la lista de `files:` de tareas aprobadas requieren la aprobación expresa de Alfred (spec §9.2).
+Spec aprobada el 2026-12-14. Los ficheros protegidos (`pyproject.toml`, `.importlinter`, `package.json`) fuera de la lista de `files:` de tareas aprobadas requieren la aprobación expresa de Alfred (spec §9.2).
 
 ### T-SIM-001 — Base común: servidor, middleware, semilla y salud
 

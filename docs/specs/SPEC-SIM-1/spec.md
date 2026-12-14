@@ -1,9 +1,9 @@
 ---
 id: SPEC-SIM-1
 title: Simulador de Azure DevOps, Jira y emisor de tokens (E1)
-status: draft
-approved_by:
-approved_at:
+status: approved
+approved_by: Alfred (decision card in the project thread, cmsg_01HU1tDAaYatWy1GX5HZC9LbU1fMimYfqzQQCYCWYv4QWh, option "Aprobar con valores por defecto")
+approved_at: 2026-12-14T17:34:37Z
 bounded_context: core
 risk: medium
 controls: []
@@ -126,3 +126,7 @@ Real recordings and the comparison against a real organisation (needs Alfred's H
 3. **Punto de entrada**: `pnpm sim` (ADR-0006 descartó `just`), no `just sim`.
 4. **Códigos HTTP exactos** de los rechazos de Azure DevOps (p. ej. `test` de `/rev` fallido) y forma de `nextPageToken` de Jira: no se fijan aquí de memoria; la tarea correspondiente debe citar la documentación oficial (API 7.1 / Jira Cloud REST) y, hasta que haya grabaciones reales (E1-23), se marcan como «supuesto documentado».
 5. **Tamaño**: ~23 tareas (ver `tasks.md`); varias necesitarán dividirse si superan 300 líneas.
+
+### Resolución (2026-12-14, Alfred)
+
+Aprobados los valores por defecto de §9: biblioteca estándar, `tools/sim`, `pnpm sim`. Ampliar ficheros protegidos sigue requiriendo su aprobación por tarea.
