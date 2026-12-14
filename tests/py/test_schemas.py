@@ -15,6 +15,10 @@ WRONG_FIELD = {
     "project": "write_enabled",
     "dictionary": "meanings.0.doneFor",
     "fieldmap": "fields.0.situation",
+    "mapping": "pairs.0.itemId",
+    "pending": "manualJira.0",
+    "plan": "stage",
+    "audit": "rejected",
 }
 
 

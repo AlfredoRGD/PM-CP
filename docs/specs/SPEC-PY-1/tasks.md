@@ -60,7 +60,7 @@ notes: uv.lock added to files: by Alfred (decision card cmsg_01HU1tDAaYatWy1GX5H
 
 ### T-PY-004b — Configuration schemas: links, pending Jira actions, plan, audit
 
-status: todo
+status: done
 type: architecture
 adr: ADR-0006
 refs: REQ-PY-005

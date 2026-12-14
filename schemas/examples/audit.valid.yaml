@@ -1,0 +1,7 @@
+id: audit-ejemplo-1
+at: '2026-12-01T10:00:00Z'
+operation: sprint-rollover
+project: proyecto-ejemplo
+changes: 1
+applied: 1
+rejected: 0

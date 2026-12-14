@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://consola-pm.local/schemas/pending.schema.json",
+  "title": "Manual Jira actions the user must do by hand (Jira is read-only)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["manualJira"],
+  "properties": {
+    "manualJira": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

@@ -187,3 +187,12 @@ assumptions: schemas per SPEC-PY-1 REQ-PY-005; credentials only as `keychain://`
 reviewer: FAIL on G5 only (now resolved); minor: example jiraProject changed to fictitious `PRJ`, client name removed from schema text.
 follow_ups: test_schemas WRONG_FIELD must grow with T-PY-004b schemas. `pnpm lint` fails when `.venv/` sits in the repo (eslint scans import-linter's bundled JS; eslint.config.js is protected and does not ignore `.venv/**`). Since T-PY-003; G4 there was run with check:py only. Verified this task with the venv outside the repo (UV_PROJECT_ENVIRONMENT). Needs a human decision before T-PY-005.
 glossary_added: Núcleo, Esquema
+
+## T-PY-004b — 2026-12-14T16:10Z → 2026-12-14T16:50Z — result: done
+
+commit: (this commit)
+gates: G0 ✓ (branch is feat/E0-nucleo-python, as for every E0 task) G1 ✓ (9 REQ-PY-005 cases red before the schemas) G2 ✓ (41 Python tests, 139 web) G3 ✓ (import-linter in check:py; no code changed) G4 ✓ G5 ✓ (no new deps) G6 ✓ G7 ✓ G8 ✓
+assumptions: fields follow the frontend contracts the backend must satisfy (ADR-0002): plan = `apps/web/src/change-plan/domain/plan.ts`, audit = `domain/audit.ts` `AuditEntry`, pair = glossary "Pareja" (`Pair`) with glossary identifiers `jiraKey` and `itemId`, pending = glossary "Acción manual Jira", same shape as plan `manualJira` (`readonly string[]`; one text may cover several Jira keys, as in demoChangePlan.ts:121); plan `force` from constitution Art. VI (>100 items). The REQ-PY-005 kind "links" is stored as `pairs` because the glossary forbids "link" for confirmed correspondences. date-time fields carry an RFC 3339 `pattern`, because jsonschema ignores `format: date-time` without the optional rfc3339-validator (not in ADR-0006).
+reviewer: first pass FAIL — "links" property (forbidden synonym), fields without a source (audit planId/prevHash/hash, pending createdAt/resolvedAt, pair confirmedAt/confirmedBy), missing glossary term. All fixed: renamed to `pairs`, unsourced fields removed, glossary row added. Second pass FAIL — pending used `items` and a per-key shape the contract lacks; pair used `adoId`. Fixed: `manualJira: string[]`, `itemId`.
+follow_ups: the hash-chained audit (original backlog E5-18) is not in SPEC-PY-1; it enters the audit schema when its spec does.
+glossary_added: Acción manual Jira

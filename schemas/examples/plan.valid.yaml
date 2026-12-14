@@ -1,0 +1,16 @@
+id: plan-ejemplo-1
+operation: sprint-rollover
+project: proyecto-ejemplo
+createdAt: '2026-12-01T09:30:00Z'
+expiresAt: '2026-12-01T10:30:00Z'
+changes:
+  - itemId: 1012
+    itemTitle: R-12 (ejemplo)
+    itemType: Product Backlog Item
+    field: System.IterationPath
+    before: Sprint 1
+    after: Sprint 2
+    revision: 7
+manualJira: []
+stage: computed
+verifiedCount: 0
