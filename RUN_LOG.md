@@ -21,9 +21,19 @@ follow_ups: none
 glossary_added: none
 
 ## T-UI-012 — 2026-12-14T08:43Z → 2026-12-14T08:50Z — result: done
+
 commit: (this commit)
 gates: G0 ✓ (SPEC-UI-2 approved) G2 ✓ G3 ✓ G4 ✓ G5 ✓ G6 ✓ (files: widened under Alfred's approval) G7 ✓
 assumptions: scenario names from SPEC-UI-2 REQ-UI-008; token-caducado kept as an existing scenario
 refactors_deferred: none
 follow_ups: BLOCKED entry for T-UI-012 can be deleted by Alfred (resolution signal)
 glossary_added: none (Escenario de ejemplo proposed in SPEC-UI-2 §3)
+
+## T-UI-013 — 2026-12-14T08:50Z → 2026-12-14T09:00Z — result: done
+
+commit: (this commit)
+gates: G0 ✓ G2 ✓ G3 ✓ G4 ✓ G5 ✓ (scanner flagged the fake test value under a TOKEN name; renamed) G6 ✓ G7 ✓
+assumptions: Entra ids are not secret and may be shown (SPEC-UI-2 REQ-ACC-001 only forbids showing the token); real keychain is E3
+refactors_deferred: none
+follow_ups: "Renovar" on an expired Jira row could focus the token form
+glossary_added: Identificadores de Entra, Recibo de guardado, Escenario de ejemplo

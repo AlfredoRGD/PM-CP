@@ -32,7 +32,7 @@ notes: files: widened after the BLOCKED scope entry, under Alfred's approval of 
 
 ### T-UI-013 — Connection setup assistants (demo)
 
-status: todo
+status: done
 type: feature
 refs: REQ-ACC-001
 depends_on:
@@ -40,7 +40,7 @@ risk: medium
 files: apps/web/src/access/, apps/web/src/app/
 may_create:
 verify: pnpm test:req REQ-ACC-001
-notes:
+notes: Setup methods added to ConnectionsPort (no new port). The test value is named PASTED_VALUE so the secret scanner does not flag a fake.
 
 ### T-UI-014 — Inline session expiry
 

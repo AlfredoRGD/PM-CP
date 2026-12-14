@@ -1,4 +1,5 @@
 import type { Connection } from '../domain/connection';
+import type { EntraIds, SecretReceipt } from '../domain/setup';
 import type { Session } from '../domain/session';
 
 /** Sign-in with Microsoft Entra (SSO + MFA handled by the organisation, never by the console). */
@@ -12,4 +13,7 @@ export interface SessionPort {
 export interface ConnectionsPort {
   list(): Promise<readonly Connection[]>;
   check(connectionId: string): Promise<Connection>;
+  /** Hands the Jira token to the OS keychain. The result never contains the token (REQ-ACC-001). */
+  saveJiraToken(token: string): Promise<SecretReceipt>;
+  saveEntraIds(organization: string, ids: EntraIds): Promise<SecretReceipt>;
 }
