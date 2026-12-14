@@ -1,0 +1,75 @@
+---
+spec: SPEC-PY-1
+plan_approved: false
+generated_at: 2026-12-14
+---
+
+# Tasks — Cimientos del núcleo Python (E0)
+
+### T-PY-001 — Workspace and six empty packages
+
+status: todo
+type: architecture
+refs: REQ-PY-001
+depends_on:
+risk: low
+files: pyproject.toml, uv.lock, packages/, .gitignore
+may_create:
+verify: pnpm test:py -k REQ_PY_001
+notes: ADR-0006
+
+### T-PY-002 — Single check with format, lint, strict types and tests
+
+status: todo
+type: architecture
+refs: REQ-PY-002, REQ-PY-004
+depends_on: T-PY-001
+risk: low
+files: pyproject.toml, package.json, packages/, tests/py/
+may_create:
+verify: pnpm check:py
+notes: creates protected lint/type configuration once, under ADR-0006
+
+### T-PY-003 — Layer contracts and Jira read-only check
+
+status: todo
+type: architecture
+refs: REQ-PY-003, REQ-PY-006
+depends_on: T-PY-002
+risk: low
+files: .importlinter, packages/, tests/py/
+may_create:
+verify: pnpm check:py
+notes: protected config (arch rules) created once, under ADR-0006
+
+### T-PY-004 — Configuration schemas with examples
+
+status: todo
+type: feature
+refs: REQ-PY-005
+depends_on: T-PY-002
+risk: low
+files: schemas/, tests/py/
+may_create:
+verify: pnpm check:py
+
+### T-PY-005 — CI runs the Python checks
+
+status: todo
+type: architecture
+refs: REQ-PY-002
+depends_on: T-PY-003, T-PY-004
+risk: medium
+files: .github/workflows/gates.yml
+may_create:
+verify: CI gates job green with the Python step
+notes: protected path; needs Alfred's approval like the evidence job
+
+## Analyze report
+
+| REQ                    | Tasks              |
+| ---------------------- | ------------------ |
+| REQ-PY-001             | T-PY-001           |
+| REQ-PY-002, REQ-PY-004 | T-PY-002, T-PY-005 |
+| REQ-PY-003, REQ-PY-006 | T-PY-003           |
+| REQ-PY-005             | T-PY-004           |
