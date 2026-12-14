@@ -10,7 +10,7 @@ Borrador: no ejecutable hasta `status: approved` con `approved_by`. Los ficheros
 
 ### T-AUT-101 — ADR de dependencias y esqueleto del paquete de autenticación
 
-status: todo
+status: done
 type: architecture
 refs: REQ-AUT-001
 depends_on: SPEC-API-2

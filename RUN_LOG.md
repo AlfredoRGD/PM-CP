@@ -362,3 +362,12 @@ assumptions: JSON instead of YAML (spec §8); capture not checked, board cited (
 refactors_deferred: none
 follow_ups: four tasks landed in one commit (tests share a file); `pnpm check:py` not run here (no uv).
 glossary_added: Estado funcional, Registro de validaciones, Mapa de estado
+
+## T-AUT-101 — 2026-12-14 → 2026-12-14 — result: done
+
+commit: see git log (feat(auth): esqueleto adopm_auth y puerto de credenciales)
+gates: G0 ✓ G1 ✓ (3 tests red, ModuleNotFoundError) G2 ✓ G3 ✓ (import-linter 7 kept) G4 ✓ G5 ✓ G6 ✓ G7 ✓ G8 ✓
+assumptions: port `CredentialProvider` lives in adopm_core/credentials.py, no dependencies (plan line 9); adopm_auth implements it and only imports adopm_core (ADR-0009); no real credentials or network (Art. VIII, REQ-AUT-001 criterion uses doubles).
+refactors_deferred: none
+follow_ups: tests/py/test_workspace.py package list extended to seven (outside files:, required by the new package); adopm_auth not added to coverage source because test_check pins it to six packages; mypy_path extended.
+glossary_added: none

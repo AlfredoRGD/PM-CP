@@ -7,7 +7,15 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-PACKAGES = ["adopm_core", "adopm_store", "adopm_ado", "adopm_jira", "adopm_rail", "adopm_api"]
+PACKAGES = [
+    "adopm_core",
+    "adopm_store",
+    "adopm_ado",
+    "adopm_jira",
+    "adopm_rail",
+    "adopm_api",
+    "adopm_auth",
+]
 
 
 @pytest.mark.parametrize("name", PACKAGES)
