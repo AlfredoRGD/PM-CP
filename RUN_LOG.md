@@ -209,3 +209,57 @@ glossary_added: none
 
 commit: a41feca
 gates: G8 ✓ — PR #5 gates job green on a41feca, including "Python install" (`uv sync --locked`) and "Python checks" (`pnpm check:py`); evidence-a11y green.
+
+## T-SIM-001 — 2026-12-14T17:36Z → 2026-12-14T17:50Z — result: done
+
+commit: (this commit)
+gates: G0 ✓ G2 ✓ (44 Python tests via `pnpm check:py`) G3 ✓ (new contract: packages never import tools) G4 ✓ (no suppressions) G5 ✓ (no new deps) G6 ✓ G7 ✓ G8 ✓
+assumptions: stdlib-only server, `tools/sim`, `pnpm sim` (SPEC-SIM-1 §9 defaults approved by card cmsg_01HU1tDAaYatWy1GX5HZC9LbU1fMimYfqzQQCYCWYv4QWh); `pyproject.toml` and `.importlinter` touched by Alfred's card cmsg_01HU1tDAaYatWy1GX5HZC9LbYT1AXojkcezGwp5UqVdwPf ("Sí, solo en T-SIM-001").
+refactors_deferred: none
+follow_ups: `tools/` is not in coverage `source` (tests/py/test_check.py pins it to the six packages); the three `__init__.py` under `tools/` were not in `files:` (empty, needed to import). Loopback binding is tested through the bind address, not a foreign-address connection.
+glossary_added: none
+
+## T-SIM-010, 011, 012, 013, 017, 018 — 2026-12-14T17:50Z → 2026-12-14T18:10Z — result: done
+
+commits: 7accfea (010) 7414b21 (011) de59fa8 (012) 6c9cbb6 (013) 88d44de (017) 37831a1 (018)
+gates: G0 ✓ G2 ✓ (99 Python tests) G3 ✓ G4 ✓ (no suppressions) G5 ✓ (no new deps) G6 ✓ G7 ✓ G8 ✓; independent reviewer: no findings for these tasks.
+assumptions: SPEC-SIM-1 §9 defaults. Unverified points are marked "supuesto documentado" in module docstrings: Jira field-level shapes are from memory (Atlassian docs did not render; to check against real recordings, E1-23 with Alfred's H-xx); 403 for rejected Jira writes is our choice; Azure DevOps rate limit simulates request counts, not TSTUs.
+refactors_deferred: `Request` has no query field, so `SimServer.start` drops the query string and `JiraServer` overrides `start` (~25 duplicated lines); ADO history `$top/$skip` and WIQL parameters need it.
+follow_ups: `tools/` not in coverage `source`; T-SIM-002/003/004 pending Alfred's approval of the seed.json scope (below).
+glossary_added: none
+
+## T-SIM-002, 003, 004 — 2026-12-14T17:50Z → 2026-12-14T18:10Z — result: done
+
+commits: c19174d (002) c8263d4 (003) b7a7dbd (004)
+gates: G0 ✓ G2 ✓ G3 ✓ G4 ✓ G5 ✓ G6 ✓ (seed.json scope approved by Alfred, card cmsg_01HU1tDAaYatWy1GX5HZC9Lb281YfBswNgMrURCd8dih2c) G7 ✓ G8 ✓
+assumptions: Azure DevOps shapes from learn.microsoft.com 7.1; points the docs do not give are marked "supuesto documentado" (states from `transitions` keys, WIQL limited to `[Field] = 'value'` joined by AND, batch envelope `{count, value}`, errorPolicy default fail).
+refactors_deferred: history `$top/$skip` and WIQL parameters need a query field on `Request` (common.py).
+follow_ups: none new
+glossary_added: none
+
+## T-SIM-005, 007, 008, 009 — 2026-12-14T18:10Z → 2026-12-14T18:30Z — result: done
+
+commits: 12f03e5 (005) 49f38c6 (007) 8d1a8b2 (008) 319f966 (009)
+gates: G0 ✓ G2 ✓ (126 Python tests) G3 ✓ G4 ✓ G5 ✓ G6 ✓ (seed scope by Alfred's card) G7 ✓ G8 ✓; reviewer PASS.
+assumptions: official 7.1 docs cited in docstrings; "supuesto documentado": 412 for a failed `/rev` test, 400/404 errors, 409 duplicates, 200 for adding a team iteration, relation `rel` names from memory, own route `/wit/workItems/{id}/pullrequests` because the query string is dropped.
+refactors_deferred: `Request.query` (blocks T-SIM-006 validateOnly: needs common.py, Alfred's approval requested).
+follow_ups: relation code arrived with T-SIM-005 (tested in 007); malformed bodies give 500 in iterations/capacity.
+glossary_added: none
+
+## T-SIM-006, 016 — 2026-12-14T18:30Z → 2026-12-14T18:50Z — result: done
+
+commits: 7dc5ea3 (006) 07bea2f (016); 05b6316 fixes the health route under T-SIM-014 so `/health` needs no token
+gates: G0 ✓ G2 ✓ (143 Python tests) G3 ✓ G4 ✓ G5 ✓ G6 ✓ (common.py for T-SIM-006 approved by card cmsg_01HU1tDAaYatWy1GX5HZC9LbAmKtVccUc1SRe2ZbxvPSq3) G7 ✓ G8 ✓
+assumptions: `pnpm sim` (ADR default); ports 8101/8102/8103; forbidden transition answers 400 (undocumented, "supuesto documentado"); validate-only returns the would-be item with rev unchanged.
+refactors_deferred: `JiraServer.start` override can use `Request.query` now (outside any task's files).
+follow_ups: `tools/` not in coverage `source`; T-SIM-014 and T-SIM-015 touched ado/app.py, seed/**init**.py and jira/app.py outside files: (approval requested).
+glossary_added: none
+
+## T-SIM-014, 015 — 2026-12-14T18:00Z → 2026-12-14T18:25Z — result: done
+
+commits: d239e1a (014) 05b6316 (014, health route) be721fb (015) f12cebf (format) plus the secret-scan fixture rename
+gates: G0 ✓ G2 ✓ (149 Python tests) G3 ✓ G4 ✓ G5 ✓ (`pnpm secrets` false positive on a test literal renamed) G6 ✓ (wiring files approved by card cmsg_01HU1tDAaYatWy1GX5HZC9LbWtS5ZNWL48cgco4wSiaCKA) G7 ✓ G8 ✓
+assumptions: tokens are fake `secrets.token_urlsafe` values valid only inside the simulator; 401 unknown token, 403 read token on a change ("supuesto documentado"); scenarios are overlays on the base seed, kebab-case names as in the web demo.
+refactors_deferred: none
+follow_ups: none new
+glossary_added: Simulador, Semilla, Escenario, Fallo provocado, Grabación anonimizada (proposed in SPEC-SIM-1 §3; not yet appended to the glossary)

@@ -1,0 +1,16 @@
+{
+  "id": 4821,
+  "rev": 7,
+  "fields": {
+    "System.Title": "Revisar tarifas del tramo MAD-LIS",
+    "System.State": "Committed",
+    "System.AssignedTo": {
+      "displayName": "Persona A",
+      "uniqueName": "persona.a@example.invalid",
+      "id": "00000000-0000-4000-8000-000000000001"
+    },
+    "System.TeamProject": "Tarifas Norte",
+    "System.Tags": "demo"
+  },
+  "url": "http://127.0.0.1:8081/demo/Tarifas%20Norte/_apis/wit/workItems/4821"
+}

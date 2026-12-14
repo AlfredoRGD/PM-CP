@@ -7,6 +7,7 @@ root_packages =
     adopm_jira
     adopm_rail
     adopm_api
+    tools
 
 [importlinter:contract:core-is-pure]
 name = adopm_core imports no other core package
@@ -58,3 +59,16 @@ forbidden_modules =
     adopm_ado
     adopm_jira
     adopm_api
+
+[importlinter:contract:no-package-uses-tools]
+name = Shipped packages never import the simulator tools (SPEC-SIM-1)
+type = forbidden
+source_modules =
+    adopm_core
+    adopm_store
+    adopm_ado
+    adopm_jira
+    adopm_rail
+    adopm_api
+forbidden_modules =
+    tools

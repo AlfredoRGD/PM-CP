@@ -1,0 +1,27 @@
+{
+  "id": 4821,
+  "rev": 7,
+  "fields": {
+    "System.Title": "Revisar tarifas del tramo MAD-LIS",
+    "System.State": "Active",
+    "System.AssignedTo": {
+      "displayName": "Lucía Gómez Herrero",
+      "uniqueName": "lucia.gomez@norteaereo-demo.com",
+      "id": "3f2b8c1e-6a47-4d0b-9b1e-5c7a2d9e4f10",
+      "descriptor": "aad.OTk3MTIzNDUtZGVtby1sdWNpYQ"
+    },
+    "System.CreatedBy": {
+      "displayName": "Tomás Villaverde Ibarra",
+      "uniqueName": "tomas.villaverde@norteaereo-demo.com",
+      "id": "a91d77c4-02be-4e35-8f6a-1b3c5d7e9f20"
+    },
+    "System.TeamProject": "Tarifas Norte",
+    "System.History": "Reasignado por Tomás Villaverde Ibarra a Lucía Gómez Herrero tras la reunión"
+  },
+  "url": "https://dev.azure.com/norteaereo-pmo/Tarifas%20Norte/_apis/wit/workItems/4821",
+  "_links": {
+    "html": {
+      "href": "https://dev.azure.com/norteaereo-pmo/a91d77c4-02be-4e35-8f6a-1b3c5d7e9f20/_workitems/edit/4821"
+    }
+  }
+}

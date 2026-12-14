@@ -48,12 +48,13 @@ max-complexity = 10
 [tool.mypy]
 strict = true
 python_version = "3.13"
-files = ["packages", "tests/py"]
+files = ["packages", "tests/py", "tools"]
 mypy_path = ["packages/adopm_core/src", "packages/adopm_store/src", "packages/adopm_ado/src", "packages/adopm_jira/src", "packages/adopm_rail/src", "packages/adopm_api/src"]
 explicit_package_bases = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests/py", "packages"]
+pythonpath = ["."]
 addopts = "-q --cov --cov-report=term"
 
 [tool.coverage.run]

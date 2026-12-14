@@ -1,0 +1,56 @@
+{
+  "ado": {
+    "organisations": [
+      {
+        "id": "org-a",
+        "projects": [
+          {
+            "id": "proj-1",
+            "workItems": [
+              {
+                "id": 4,
+                "type": "Product Backlog Item",
+                "state": "Done",
+                "title": "Informe de tarifas (ejemplo)",
+                "iteration": "it-1",
+                "assignedTo": "Persona A"
+              },
+              {
+                "id": 5,
+                "type": "Product Backlog Item",
+                "state": "Done",
+                "title": "Pantalla de filtros (ejemplo)",
+                "iteration": "it-1",
+                "assignedTo": "Persona B"
+              },
+              {
+                "id": 6,
+                "type": "Product Backlog Item",
+                "state": "Committed",
+                "title": "Exportación de datos (ejemplo)",
+                "iteration": "it-1",
+                "assignedTo": "Persona A"
+              },
+              {
+                "id": 7,
+                "type": "Bug",
+                "state": "Approved",
+                "title": "Error de redondeo (ejemplo)",
+                "iteration": "it-1",
+                "assignedTo": "Persona B"
+              },
+              {
+                "id": 8,
+                "type": "Product Backlog Item",
+                "state": "New",
+                "title": "Aviso de caducidad (ejemplo)",
+                "iteration": "it-1",
+                "assignedTo": "Persona A"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

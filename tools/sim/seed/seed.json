@@ -1,0 +1,104 @@
+{
+  "organisations": [
+    {
+      "id": "org-a",
+      "name": "org-a-ejemplo",
+      "projects": [
+        {
+          "id": "proj-1",
+          "name": "Proyecto 1 (ejemplo)",
+          "teams": [
+            { "id": "team-1", "name": "Equipo 1 (ejemplo)", "members": ["Persona A", "Persona B"] }
+          ],
+          "iterations": [{ "id": "it-1", "name": "Sprint 1 (ejemplo)" }],
+          "teamIterations": { "team-1": ["it-1"] },
+          "capacities": [
+            {
+              "team": "team-1",
+              "iteration": "it-1",
+              "member": "Persona A",
+              "activities": [{ "name": "Development", "capacityPerDay": 6 }]
+            }
+          ],
+          "pullRequests": [
+            {
+              "id": 101,
+              "repository": { "id": "repo-1", "name": "Repo 1 (ejemplo)" },
+              "title": "Entrega R-14 (ejemplo)",
+              "status": "completed",
+              "sourceRefName": "refs/heads/feature/r-14",
+              "targetRefName": "refs/heads/main",
+              "workItems": [3]
+            },
+            {
+              "id": 102,
+              "repository": { "id": "repo-1", "name": "Repo 1 (ejemplo)" },
+              "title": "Corrección R-13 (ejemplo)",
+              "status": "active",
+              "sourceRefName": "refs/heads/fix/r-13",
+              "targetRefName": "refs/heads/release/1",
+              "workItems": [2]
+            }
+          ],
+          "workItems": [
+            {
+              "id": 1,
+              "rev": 1,
+              "type": "Product Backlog Item",
+              "state": "New",
+              "title": "R-12 (ejemplo)",
+              "iteration": "it-1",
+              "assignedTo": "Persona A"
+            },
+            {
+              "id": 2,
+              "rev": 3,
+              "type": "Bug",
+              "state": "Committed",
+              "title": "R-13 (ejemplo)",
+              "iteration": "it-1",
+              "assignedTo": "Persona B",
+              "history": [{ "state": "New" }, { "state": "Approved", "assignedTo": "Persona A" }]
+            },
+            {
+              "id": 3,
+              "rev": 1,
+              "type": "Delivery",
+              "state": "Deployed",
+              "title": "R-14 (ejemplo)",
+              "iteration": "it-1",
+              "assignedTo": "Persona A"
+            }
+          ]
+        },
+        {
+          "id": "proj-2",
+          "name": "Proyecto 2 (ejemplo)",
+          "teams": [{ "id": "team-2", "name": "Equipo 2 (ejemplo)", "members": ["Persona C"] }],
+          "iterations": [{ "id": "it-2", "name": "Sprint 1 (ejemplo)" }],
+          "workItems": []
+        }
+      ]
+    },
+    {
+      "id": "org-b",
+      "name": "org-b-ejemplo",
+      "projects": [
+        {
+          "id": "proj-3",
+          "name": "Proyecto 3 (ejemplo)",
+          "teams": [{ "id": "team-3", "name": "Equipo 3 (ejemplo)", "members": ["Persona D"] }],
+          "iterations": [{ "id": "it-3", "name": "Sprint 1 (ejemplo)" }],
+          "workItems": []
+        },
+        {
+          "id": "proj-4",
+          "name": "Proyecto 4 (ejemplo)",
+          "teams": [{ "id": "team-4", "name": "Equipo 4 (ejemplo)", "members": ["Persona E"] }],
+          "iterations": [{ "id": "it-4", "name": "Sprint 1 (ejemplo)" }],
+          "workItems": []
+        }
+      ]
+    }
+  ]
+}
