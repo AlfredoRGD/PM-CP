@@ -1,3 +1,21 @@
 # RUN_LOG
 
 Append-only. One entry per task attempt (HARNESS §7).
+
+## T-UI-011 — 2026-12-14T08:31Z → 2026-12-14T08:34Z — result: done (spec still draft)
+
+commit: 42792e0
+gates: G0 ✗ (SPEC-UI-2 not approved yet — work done on Alfred's chat instruction, pending his approval) G2 ✓ G3 ✓ G4 ✓ G5 ✓ G7 ✓
+assumptions: figures from demo data cited in SPEC-UI-2 §5; stay total corrected 31→30 in the draft spec
+refactors_deferred: none
+follow_ups: other Fluent Field wrappers with several checkboxes (none found)
+glossary_added: none
+
+## T-UI-012 — 2026-12-14T08:34Z → 2026-12-14T08:38Z — result: blocked
+
+commit: none (parked in stash and patch)
+gates: G6 ✗ scope (main.tsx, test/renderApp.tsx not in files:)
+assumptions: scenario names from SPEC-UI-2 REQ-UI-008
+refactors_deferred: none
+follow_ups: none
+glossary_added: none

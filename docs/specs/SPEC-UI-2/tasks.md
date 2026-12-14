@@ -20,7 +20,7 @@ notes: The new test showed the carried-state checkboxes shared one id inside a F
 
 ### T-UI-012 — Named example scenarios
 
-status: todo
+status: blocked
 type: feature
 refs: REQ-UI-008
 depends_on:
