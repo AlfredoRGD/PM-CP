@@ -281,3 +281,12 @@ assumptions: POST /token with {"scope":"read"} on the issuer (read from tools/si
 refactors_deferred: none
 follow_ups: no test for an unknown route without token (404 vs 401); JiraCounterpart and ProjectsUnavailableError not in the glossary; HTTP adapter must treat 401 on GET /session as "no session".
 glossary_added: none
+
+## T-API-105, 106 — 2026-12-14T19:58Z → 2026-12-14T20:20Z — result: done
+
+commits: see git log (feat(sim)+feat(ado) projects reader; feat(api) projects route)
+gates: G1 ✓ G2 ✓ (178 Python tests) G3 ✓ G4 ✓ G5 ✓ G6 ✓ (sim files added by card cmsg_01HU1tDAaYatWy1GX5HZC9Lb9oEy14M7urQsydVFHXvBrB) G7 ✓ G8 ✓; reviewer: one finding (seed churn) fixed
+assumptions: GET {org}/_apis/projects shape from the official 7.1 docs; sprint, hours and Jira counterpart come from a simulator-only `x-console` property (documented in tools/sim/ado/projects.py); a source that cannot be reached is 502 `projects_unavailable`.
+refactors_deferred: none
+follow_ups: the reader ignores the official id/name (proj-1) in favour of x-console (cs-level): E4/E6 must compute the summary from real data; BLOCKED T-API-105 resolved by Alfred's card, awaiting his deletion.
+glossary_added: none

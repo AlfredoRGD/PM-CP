@@ -55,18 +55,19 @@ verify: pnpm test:py -k REQ_API_009
 
 ### T-API-105 — Lector mínimo de Azure DevOps: listar proyectos
 
-status: blocked
+status: done
 type: feature
 refs: REQ-API-009
 depends_on: T-API-104
 risk: medium
-files: packages/adopm_ado/, tests/py/ado/
+files: packages/adopm_ado/, tests/py/ado/, tools/sim/ado/, tools/sim/seed/, tests/py/sim/
 may_create:
 verify: pnpm test:py -k REQ_API_009
+notes: tools/sim/ado/, tools/sim/seed/ and tests/py/sim/ added to files: by Alfred (decision card cmsg_01HU1tDAaYatWy1GX5HZC9Lb9oEy14M7urQsydVFHXvBrB, "Sí, ampliar files").
 
 ### T-API-106 — Ruta de proyectos
 
-status: todo
+status: done
 type: feature
 refs: REQ-API-009
 depends_on: T-API-103, T-API-105

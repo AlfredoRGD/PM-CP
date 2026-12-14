@@ -4,9 +4,12 @@ from collections.abc import Awaitable, Callable
 from http import HTTPStatus
 
 import uvicorn
+from adopm_ado.projects import AdoProjectReader
+from adopm_core.projects import ProjectReader
 from fastapi import FastAPI, Request, Response
 from fastapi.responses import JSONResponse
 
+from adopm_api.projects_routes import projects_router
 from adopm_api.session_routes import session_router
 from adopm_api.sessions import SessionStore, bearer_token
 
@@ -14,6 +17,9 @@ LOCAL_ADDRESS = "127.0.0.1"
 DEFAULT_PORT = 8100
 # Token issuer started by `pnpm sim` (SPEC-SIM-1).
 DEFAULT_ISSUER_URL = "http://127.0.0.1:8103"
+# Azure DevOps simulator and its seeded organisations (SPEC-SIM-1).
+DEFAULT_ADO_URL = "http://127.0.0.1:8101"
+SEED_ORGANISATIONS = ("org-a-ejemplo", "org-b-ejemplo")
 # Host names a browser on this machine may use for the address above.
 _LOCAL_HOSTS = frozenset({LOCAL_ADDRESS, "localhost"})
 
@@ -28,11 +34,15 @@ def _needs_session(request: Request) -> bool:
 
 
 def create_app(
-    sessions: SessionStore | None = None, issuer_url: str = DEFAULT_ISSUER_URL
+    sessions: SessionStore | None = None,
+    issuer_url: str = DEFAULT_ISSUER_URL,
+    projects: ProjectReader | None = None,
 ) -> FastAPI:
     app = FastAPI(title="Consola PM · API local")
     store = sessions if sessions is not None else SessionStore()
     app.include_router(session_router(store, issuer_url))
+    reader = projects or AdoProjectReader(DEFAULT_ADO_URL, SEED_ORGANISATIONS)
+    app.include_router(projects_router(reader))
 
     @app.middleware("http")
     async def require_session(
