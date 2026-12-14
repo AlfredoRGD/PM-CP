@@ -15,7 +15,7 @@ type: architecture
 refs: REQ-STO-001
 depends_on:
 risk: medium
-files: docs/adr/0009-store-runtime-dependencies.md, packages/adopm_store/pyproject.toml, packages/adopm_store/src/adopm_store/load.py, pyproject.toml, uv.lock, tests/py/store/test_load.py
+files: docs/adr/0010-store-http-transport.md, packages/adopm_store/pyproject.toml, packages/adopm_store/src/adopm_store/load.py, pyproject.toml, uv.lock, tests/py/store/test_load.py
 may_create: tests/py/store/**init**.py
 verify: pnpm test:py -k REQ_STO_001
 notes: ADR propuesto; Alfred lo acepta antes (HARNESS §3, arquitectura). Directorio de configuración por parámetro (spec §10).

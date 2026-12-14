@@ -1,9 +1,9 @@
 ---
 id: SPEC-WRITE-1
 title: Carril de escritura — plan, canario, aplicación, verificación y registro (E5)
-status: draft
-approved_by:
-approved_at:
+status: approved
+approved_by: Alfred (tarjeta de decisión, hilo del proyecto, cmsg_01HU1tDAaYatWy1GX5HZC9Lb77WFxosh5kBrMRzw5hBZ4e, opción "Aprobar oleada 1: E3, E4, E5")
+approved_at: 2026-12-14T21:23:13Z
 bounded_context: change-plan
 risk: high
 controls: []
