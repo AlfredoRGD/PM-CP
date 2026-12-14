@@ -100,7 +100,7 @@ verify: pnpm test:py -k REQ_API_011
 
 ### T-API-109 — Cliente generado y comprobación de deriva
 
-status: todo
+status: done
 type: feature
 refs: REQ-API-012
 depends_on: T-API-108

@@ -308,3 +308,12 @@ assumptions: schemas only for the three implemented operations (Session, Session
 refactors_deferred: none
 follow_ups: add error-response schemas when the client is generated (T-API-109).
 glossary_added: none
+
+## T-API-109 — 2026-12-14T21:00Z → 2026-12-14T21:15Z — result: done
+
+commit: see git log (feat(web): client types generated from the contract)
+gates: G1 ✓ (empty generated file fails the drift test) G2 ✓ (142 web tests) G3 ✓ G4 ✓ G5 ✓ (no new dependency: own generator, no openapi-typescript) G6 ✓ G7 ✓ G8 ✓
+assumptions: spec §9.4 location apps/web/src/app/api-client/; drift check is a test inside `pnpm test` (hence `pnpm check`), regenerate with `pnpm api:client`; generated declarations carry `// prettier-ignore` (not a lint/type suppression).
+refactors_deferred: none
+follow_ups: the generator covers only the schema keywords used by the contract (object, array, oneOf, allOf, $ref, scalars).
+glossary_added: none
