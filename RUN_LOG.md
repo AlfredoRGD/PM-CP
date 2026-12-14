@@ -174,3 +174,7 @@ assumptions: layer rules exactly as ADR-0006; seeded forbidden imports go into a
 reviewer: first pass FAIL (Jira check skipped nested modules) — fixed with prefixed walk and a nested seeded proof; verbs widened (add, assign, set, remove, edit, upload, link); only callables are checked.
 follow_ups: plan.md lists `uv run lint-imports` as a step of `check:py`; it runs inside pytest instead (package.json is outside this task's files:). Same enforcement; a human may align plan or script.
 glossary_added: none
+
+## T-PY-001, T-PY-002, T-PY-003 — correction — 2026-12-14T15:35Z
+
+gates: G5 was recorded as ✓ but `scripts/gate_deps.sh` was not run. It fails for all three: they change pyproject.toml/uv.lock and their task blocks have no `adr:` line (T-PY-001..003 are `type: architecture`; ADR-0006 is accepted but not referenced in the block). Found by the reviewer on T-PY-004a. Needs a human to add `adr: ADR-0006` to the blocks (agents may only change `status:`); T-PY-004a is held until then.
