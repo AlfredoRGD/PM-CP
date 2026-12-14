@@ -48,4 +48,13 @@ follow_ups: none
 glossary_added: none
 
 ## T-UI-014 — 2026-12-14T09:10Z — correction
+
 commit e7fc784 was made with G3 red (test imported the demo adapter from ui/). Fixed in the next commit with an inline fake port; gates re-run green. Cause: check exit code not inspected before committing.
+
+## T-UI-013 — 2026-12-14T09:20Z — correction after review
+
+commit: (this commit)
+gates: G2 ✓ G3 ✓ G4 ✓ G5 ✓
+findings fixed: token was kept as TanStack mutation variables (now only in a closure); password-manager opt-out (new-password); organisations read from the connections port instead of hardcoded; unused now() parameter removed; Enter submits; status region always rendered; demo hint says the token is discarded
+not fixed: no automated test of the mutation cache (needs the QueryClient exposed to tests, outside scope); EntraIds/SecretReceipt stay primitives (existing style)
+note: Prettier inserted a blank line in the earlier T-UI-012 entry; entries are now written in Prettier's form

@@ -86,10 +86,7 @@ function seedConnections(jiraExpired: boolean): Connection[] {
 }
 
 /** Demo: checking turns "por verificar" into "conectado"; an expired token stays expired. */
-export function createDemoConnections(
-  options: { jiraExpired: boolean },
-  now: () => Date = () => new Date(),
-): ConnectionsPort {
+export function createDemoConnections(options: { jiraExpired: boolean }): ConnectionsPort {
   const connections = seedConnections(options.jiraExpired);
   return {
     list: () => delay(clone(connections)),
@@ -103,7 +100,7 @@ export function createDemoConnections(
       return delay(clone(updated), 300);
     },
     // Demo: the token is dropped on purpose; only the moment of saving is kept.
-    saveJiraToken: () => delay({ savedAt: now().toISOString() }),
-    saveEntraIds: () => delay({ savedAt: now().toISOString() }),
+    saveJiraToken: () => delay({ savedAt: new Date().toISOString() }),
+    saveEntraIds: () => delay({ savedAt: new Date().toISOString() }),
   };
 }

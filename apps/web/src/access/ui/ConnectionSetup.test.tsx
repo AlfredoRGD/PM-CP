@@ -15,7 +15,9 @@ describe('REQ-ACC-001 connection setup', () => {
     await user.type(field, PASTED_VALUE);
     await user.click(within(form).getByRole('button', { name: 'Guardar token' }));
 
-    expect(await within(form).findByRole('status')).toHaveTextContent(/^Guardado el /);
+    await vi.waitFor(() =>
+      expect(within(form).getByRole('status')).toHaveTextContent(/^Guardado el /),
+    );
     expect(field).toHaveValue('');
     expect(container.innerHTML).not.toContain(PASTED_VALUE);
     const stored = [localStorage, sessionStorage].flatMap((s) =>
@@ -32,7 +34,7 @@ describe('REQ-ACC-001 connection setup', () => {
     await user.type(within(form).getByLabelText('Token de API de Atlassian'), 'two words');
     await user.click(within(form).getByRole('button', { name: 'Guardar token' }));
     expect(within(form).getByText(/no lleva espacios/)).toBeInTheDocument();
-    expect(within(form).queryByRole('status')).not.toBeInTheDocument();
+    expect(within(form).getByRole('status')).toBeEmptyDOMElement();
   });
 
   it('REQ-ACC-001 Entra identifiers are validated and saved', async () => {
@@ -49,7 +51,9 @@ describe('REQ-ACC-001 connection setup', () => {
       within(form).getByLabelText('Id. de la aplicación (cliente)'),
       '7c9e6679-7425-40de-944b-e07fc1f90ae7',
     );
-    await user.click(within(form).getByRole('button', { name: 'Guardar identificadores' }));
-    expect(await within(form).findByRole('status')).toHaveTextContent(/^Guardado el /);
+    await user.keyboard('{Enter}');
+    await vi.waitFor(() =>
+      expect(within(form).getByRole('status')).toHaveTextContent(/^Guardado el /),
+    );
   });
 });
