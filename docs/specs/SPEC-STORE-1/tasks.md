@@ -16,7 +16,7 @@ refs: REQ-STO-001
 depends_on:
 risk: medium
 files: docs/adr/0009-store-runtime-dependencies.md, packages/adopm_store/pyproject.toml, packages/adopm_store/src/adopm_store/load.py, pyproject.toml, uv.lock, tests/py/store/test_load.py
-may_create: tests/py/store/__init__.py
+may_create: tests/py/store/**init**.py
 verify: pnpm test:py -k REQ_STO_001
 notes: ADR propuesto; Alfred lo acepta antes (HARNESS §3, arquitectura). Directorio de configuración por parámetro (spec §10).
 
@@ -113,7 +113,7 @@ depends_on: T-STO-401
 blocked_by: analisis-sdk-mcp
 risk: medium
 files: packages/adopm_jira/pyproject.toml, packages/adopm_jira/src/adopm_jira/transport.py, pyproject.toml, uv.lock, tests/py/jira/test_transport.py, tests/py/test_jira_read_only.py
-may_create: tests/py/jira/__init__.py
+may_create: tests/py/jira/**init**.py
 verify: pnpm test:py -k REQ_STO_009
 notes: ampliar la prueba existente de solo lectura de Jira, sin debilitarla (Art. VII).
 

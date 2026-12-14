@@ -19,41 +19,41 @@ Origen: backlog E8 (`docs/backlog/plan-original-215.md` E8-01 a E8-09; `docs/bac
 
 ## 2. Actors
 
-| Actor     | Role                                                                                                       |
-| --------- | ---------------------------------------------------------------------------------------------------------- |
-| Alfred    | Aprueba esta spec; revisa el plan de creación y lo aplica; valida la pantalla (V-07); no lee código        |
-| Consola   | Cliente de la API local; muestra padre, tareas propuestas, horas editables y total frente al padre         |
-| Simulador | Fuente de tareas cerradas y de incidencias de Jira (ficticias); nunca una organización real                |
-| Agente    | Implementa las tareas; no usa credenciales reales, tablero real ni claves de modelo (Art. VIII)            |
+| Actor     | Role                                                                                                |
+| --------- | --------------------------------------------------------------------------------------------------- |
+| Alfred    | Aprueba esta spec; revisa el plan de creación y lo aplica; valida la pantalla (V-07); no lee código |
+| Consola   | Cliente de la API local; muestra padre, tareas propuestas, horas editables y total frente al padre  |
+| Simulador | Fuente de tareas cerradas y de incidencias de Jira (ficticias); nunca una organización real         |
+| Agente    | Implementa las tareas; no usa credenciales reales, tablero real ni claves de modelo (Art. VIII)     |
 
 ## 3. Glossary delta
 
 Existentes y reutilizados: Estimación, `MIN_REFERENCES`, Plan, `PlanRequest` (`docs/domain/ubiquitous-language.md`). Propuestos:
 
-| Term               | Definition                                                                                         | Context |
-| ------------------ | -------------------------------------------------------------------------------------------------- | ------- |
-| Tarea parecida     | Tarea cerrada del mismo proyecto, dentro de la ventana de sprints, de título similar al propuesto  | sprint  |
-| Ventana de sprints | Número de sprints cerrados hacia atrás en que se buscan tareas parecidas                           | sprint  |
-| Sin apoyo          | Marca de una estimación con menos de `MIN_REFERENCES` tareas parecidas                             | sprint  |
-| Tarea tipo         | Tarea propuesta por plantilla según la clase del padre (p. ej. PBI, bug), sin modelo               | sprint  |
-| Puerto del modelo  | Contrato por el que se pediría ayuda a un modelo de lenguaje; el adaptador nulo no envía nada      | sprint  |
+| Term               | Definition                                                                                        | Context |
+| ------------------ | ------------------------------------------------------------------------------------------------- | ------- |
+| Tarea parecida     | Tarea cerrada del mismo proyecto, dentro de la ventana de sprints, de título similar al propuesto | sprint  |
+| Ventana de sprints | Número de sprints cerrados hacia atrás en que se buscan tareas parecidas                          | sprint  |
+| Sin apoyo          | Marca de una estimación con menos de `MIN_REFERENCES` tareas parecidas                            | sprint  |
+| Tarea tipo         | Tarea propuesta por plantilla según la clase del padre (p. ej. PBI, bug), sin modelo              | sprint  |
+| Puerto del modelo  | Contrato por el que se pediría ayuda a un modelo de lenguaje; el adaptador nulo no envía nada     | sprint  |
 
 ## 4. Requirements (EARS)
 
 IDs verificados sin choque con las specs existentes (prefijos usados: ACC, API, DEL, JIR, PY, SIM, SPR, STA, UI). REQ-UI-023 (SPEC-UI-1) sigue vigente para la pantalla en modo demo.
 
-| ID          | Requirement                                                                                                                                                                                                        |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| REQ-EST-001 | When tasks are proposed for a parent item, the system shall search for similar closed tasks of the same project within the sprint window and return only those.                                                      |
-| REQ-EST-002 | The estimator shall propose the median hours of the similar tasks, and when fewer than two references exist it shall mark the estimate «sin apoyo»; its results shall equal `docs/golden/estimate.json`.            |
-| REQ-EST-003 | When the model port is the null adapter, the system shall propose the task list from the template of the parent's class, with no model call.                                                                         |
-| REQ-EST-004 | While the null adapter is in use, no outbound request shall be made, and the system shall record an annotation of what would have been sent.                                                                         |
-| REQ-EST-005 | When a Jira issue is chosen as the source, the system shall convert its fields through the field map and, if a field has no equivalent, shall list it instead of guessing; the new item shall be linked at creation. |
-| REQ-EST-006 | When the user confirms a proposal, the system shall produce a change plan with one `create_item` step per task and one `add_relation` step to the parent, each task assigned to the parent's assignee.              |
-| REQ-EST-007 | When the console requests proposals for a parent, the API shall answer with the tasks, their hours, references and «sin apoyo» marks, as described in the contract document; it shall change nothing.               |
-| REQ-EST-008 | If an operation of this feature would write to Jira or write to Azure DevOps outside a plan, then the system shall not provide it.                                                                                  |
+| ID          | Requirement                                                                                                                                                                                                                |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| REQ-EST-001 | When tasks are proposed for a parent item, the system shall search for similar closed tasks of the same project within the sprint window and return only those.                                                            |
+| REQ-EST-002 | The estimator shall propose the median hours of the similar tasks, and when fewer than two references exist it shall mark the estimate «sin apoyo»; its results shall equal `docs/golden/estimate.json`.                   |
+| REQ-EST-003 | When the model port is the null adapter, the system shall propose the task list from the template of the parent's class, with no model call.                                                                               |
+| REQ-EST-004 | While the null adapter is in use, no outbound request shall be made, and the system shall record an annotation of what would have been sent.                                                                               |
+| REQ-EST-005 | When a Jira issue is chosen as the source, the system shall convert its fields through the field map and, if a field has no equivalent, shall list it instead of guessing; the new item shall be linked at creation.       |
+| REQ-EST-006 | When the user confirms a proposal, the system shall produce a change plan with one `create_item` step per task and one `add_relation` step to the parent, each task assigned to the parent's assignee.                     |
+| REQ-EST-007 | When the console requests proposals for a parent, the API shall answer with the tasks, their hours, references and «sin apoyo» marks, as described in the contract document; it shall change nothing.                      |
+| REQ-EST-008 | If an operation of this feature would write to Jira or write to Azure DevOps outside a plan, then the system shall not provide it.                                                                                         |
 | REQ-EST-009 | Where the console uses the local API, the new items screen shall show the parent, the proposed tasks, editable hours and the tasks' total against the parent's estimate; on error it shall show retry and no example data. |
-| REQ-EST-010 | The epic report shall list the differences with the prototype, the golden cases used and the pending validation V-07.                                                                                                |
+| REQ-EST-010 | The epic report shall list the differences with the prototype, the golden cases used and the pending validation V-07.                                                                                                      |
 
 ## 5. Acceptance criteria
 
@@ -126,12 +126,12 @@ Real model adapter (needs ADR, key entered by Alfred in the keychain: H-xx, Art.
 
 No podemos leer ese repositorio todavía; todo lo siguiente es hipótesis a confirmar con `analisis-sdk-mcp` antes de ejecutar las tareas marcadas.
 
-| Parte de este alcance                               | Posible solape con un servidor MCP de ese nombre                      | Tareas              |
-| --------------------------------------------------- | --------------------------------------------------------------------- | ------------------- |
-| Consultar tareas cerradas por proyecto e iteración  | Herramientas de lectura de Azure DevOps/WIQL (hipótesis)              | T-EST-101           |
-| Puerto del modelo y anotación de lo enviado         | Capa de invocación de modelos o de herramientas MCP (hipótesis)       | T-EST-104           |
-| Creación de ítems y relaciones                      | Herramientas de escritura en Azure DevOps (hipótesis; aquí solo plan) | T-EST-106           |
-| Mediana, plantillas, pantalla, informe              | Sin solape plausible                                                  | resto               |
+| Parte de este alcance                              | Posible solape con un servidor MCP de ese nombre                      | Tareas    |
+| -------------------------------------------------- | --------------------------------------------------------------------- | --------- |
+| Consultar tareas cerradas por proyecto e iteración | Herramientas de lectura de Azure DevOps/WIQL (hipótesis)              | T-EST-101 |
+| Puerto del modelo y anotación de lo enviado        | Capa de invocación de modelos o de herramientas MCP (hipótesis)       | T-EST-104 |
+| Creación de ítems y relaciones                     | Herramientas de escritura en Azure DevOps (hipótesis; aquí solo plan) | T-EST-106 |
+| Mediana, plantillas, pantalla, informe             | Sin solape plausible                                                  | resto     |
 
 ## 11. Ficheros compartidos
 

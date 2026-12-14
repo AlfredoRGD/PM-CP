@@ -12,16 +12,18 @@ Borrador: ninguna tarea es ejecutable hasta que la spec tenga `status: approved`
 ## Capacidad
 
 ### T-SPR-101 — Capacidad: cálculo puro (E6-10)
+
 status: todo
 type: feature
 refs: REQ-SPR-003
 depends_on: E2-02
 risk: low
 files: packages/adopm_core/src/adopm_core/capacity.py, tests/py/sprint/test_capacity.py
-may_create: tests/py/sprint/__init__.py
+may_create: tests/py/sprint/**init**.py
 verify: pnpm test:py -k REQ_SPR_003
 
 ### T-SPR-102 — Capacidad: lectura desde Azure DevOps (E6-11)
+
 status: todo
 type: feature
 refs: REQ-SPR-004
@@ -33,6 +35,7 @@ may_create:
 verify: pnpm test:py -k REQ_SPR_004
 
 ### T-SPR-103 — Trabajo asignado y sin estimar (E6-12 + E6-13)
+
 status: todo
 type: feature
 refs: REQ-SPR-005
@@ -44,6 +47,7 @@ may_create:
 verify: pnpm test:py -k REQ_SPR_005
 
 ### T-SPR-104 — Capacidad cruzada con la tabla de personas (E6-14)
+
 status: todo
 type: feature
 refs: REQ-SPR-006
@@ -55,6 +59,7 @@ verify: pnpm test:py -k REQ_SPR_006
 notes: se bloquea si la tabla de personas no existe (pregunta 2).
 
 ### T-SPR-105 — Rutas de capacidad (E6-15)
+
 status: todo
 type: feature
 refs: REQ-SPR-007
@@ -65,6 +70,7 @@ may_create:
 verify: pnpm test:py -k REQ_SPR_007 && pnpm check
 
 ### T-SPR-106 — Conectar pantallas de capacidad (E6-16 + E6-17)
+
 status: todo
 type: feature
 refs: REQ-SPR-008
@@ -75,6 +81,7 @@ may_create: apps/web/src/sprint/infrastructure/httpSprint.contract.test.ts
 verify: pnpm test:req REQ-SPR-008
 
 ### T-SPR-107 — Días libres: plan `set_capacity` (E6-18, núcleo)
+
 status: todo
 type: feature
 refs: REQ-SPR-009
@@ -86,6 +93,7 @@ verify: pnpm test:py -k REQ_SPR_009
 notes: aplicar y deshacer en el simulador usa el carril de E5; no escribe directo.
 
 ### T-SPR-108 — Días libres: formulario (E6-18, pantalla)
+
 status: todo
 type: feature
 refs: REQ-SPR-009
@@ -98,6 +106,7 @@ verify: pnpm test:req REQ-SPR-009
 ## Arrastre y clonado
 
 ### T-SPR-110 — Arrastre: selección por estados (E6-01)
+
 status: todo
 type: feature
 refs: REQ-SPR-010
@@ -109,6 +118,7 @@ may_create:
 verify: pnpm test:py -k REQ_SPR_010
 
 ### T-SPR-111 — Arrastre: hijas y excepciones (E6-02)
+
 status: todo
 type: feature
 refs: REQ-SPR-011
@@ -120,6 +130,7 @@ may_create:
 verify: pnpm test:py -k REQ_SPR_011
 
 ### T-SPR-112 — Arrastre: plan de cambio de iteración (E6-03)
+
 status: todo
 type: feature
 refs: REQ-SPR-012
@@ -130,6 +141,7 @@ may_create:
 verify: pnpm test:py -k REQ_SPR_012
 
 ### T-SPR-113 — Clonado: plan de creación (E6-04)
+
 status: todo
 type: feature
 refs: REQ-SPR-013
@@ -140,6 +152,7 @@ may_create:
 verify: pnpm test:py -k REQ_SPR_013
 
 ### T-SPR-114 — Crear iteración dentro del plan (E6-05)
+
 status: todo
 type: feature
 refs: REQ-SPR-014
@@ -151,6 +164,7 @@ verify: pnpm test:py -k REQ_SPR_014
 notes: la prueba aplicada en el simulador necesita el carril de E5-15/16.
 
 ### T-SPR-115 — Ruta de vista previa de sprint (E6-06)
+
 status: todo
 type: feature
 refs: REQ-SPR-015
@@ -161,6 +175,7 @@ may_create:
 verify: pnpm test:py -k REQ_SPR_015 && pnpm check
 
 ### T-SPR-116 — Conectar Generar sprint (E6-07/08/09)
+
 status: todo
 type: feature
 refs: REQ-SPR-016
@@ -173,6 +188,7 @@ verify: pnpm test:req REQ-SPR-016
 ## Conformar
 
 ### T-SPR-120 — Conformar: orden y acumulado (E6-19)
+
 status: todo
 type: feature
 refs: REQ-SPR-017
@@ -184,6 +200,7 @@ verify: pnpm test:py -k REQ_SPR_017
 notes: criterio de horas acumuladas pendiente (pregunta 3).
 
 ### T-SPR-121 — Conformar: corte y encaje por persona (E6-20)
+
 status: todo
 type: feature
 refs: REQ-SPR-018
@@ -194,6 +211,7 @@ may_create:
 verify: pnpm test:py -k REQ_SPR_018
 
 ### T-SPR-122 — Conformar: plan (E6-21)
+
 status: todo
 type: feature
 refs: REQ-SPR-019
@@ -204,6 +222,7 @@ may_create:
 verify: pnpm test:py -k REQ_SPR_019
 
 ### T-SPR-123 — Ruta de conformar (E6-22)
+
 status: todo
 type: feature
 refs: REQ-SPR-020
@@ -214,6 +233,7 @@ may_create:
 verify: pnpm test:py -k REQ_SPR_020 && pnpm check
 
 ### T-SPR-124 — Conectar pantalla de conformar (E6-23)
+
 status: todo
 type: feature
 refs: REQ-SPR-021
@@ -226,6 +246,7 @@ verify: pnpm test:req REQ-SPR-021
 ## Cierre
 
 ### T-SPR-125 — Informe de la épica (E6-24)
+
 status: todo
 type: docs
 refs: REQ-SPR-022

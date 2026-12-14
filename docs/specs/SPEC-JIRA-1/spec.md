@@ -19,83 +19,114 @@ Origen: backlog E7 (`docs/backlog/plan-original-215.md`, E7-01 a E7-28); termina
 
 ## 2. Actors
 
-| Actor   | Role                                                                          |
-| ------- | ----------------------------------------------------------------------------- |
-| Alfred  | Aprueba esta spec; aporta H-09; valida en pantalla V-06                       |
-| Consola | Cliente de la API local                                                       |
+| Actor   | Role                                                                             |
+| ------- | -------------------------------------------------------------------------------- |
+| Alfred  | Aprueba esta spec; aporta H-09; valida en pantalla V-06                          |
+| Consola | Cliente de la API local                                                          |
 | Agente  | Implementa con simulador y semilla; sin credenciales ni tablero real (Art. VIII) |
 
 ## 3. Glossary delta
 
 Términos existentes reutilizados: Pareja, Candidato, Diccionario de estados, Significado, Sin clasificar, Coherencia, Homologación de campos, Acción manual Jira. Propuestos:
 
-| Term                 | Definition                                                                                          | Context   |
-| -------------------- | --------------------------------------------------------------------------------------------------- | --------- |
-| Enlace               | Relación persistida entre incidencias Jira e ítems ADO: uno a uno, uno a varios, interno o roto     | jira-link |
-| Enlace interno       | Ítem ADO marcado por el usuario como sin contraparte en Jira                                        | jira-link |
-| Enlace roto          | Enlace cuyo ítem ADO o incidencia Jira fue borrado, movido de proyecto o cambió de tipo             | jira-link |
-| Lista corta          | Hasta tres candidatos de una propuesta de confianza media                                           | jira-link |
-| Pendiente de Jira    | Acción manual Jira persistida; se cierra sola cuando ambos lados cuadran                            | jira-link |
+| Term              | Definition                                                                                      | Context   |
+| ----------------- | ----------------------------------------------------------------------------------------------- | --------- |
+| Enlace            | Relación persistida entre incidencias Jira e ítems ADO: uno a uno, uno a varios, interno o roto | jira-link |
+| Enlace interno    | Ítem ADO marcado por el usuario como sin contraparte en Jira                                    | jira-link |
+| Enlace roto       | Enlace cuyo ítem ADO o incidencia Jira fue borrado, movido de proyecto o cambió de tipo         | jira-link |
+| Lista corta       | Hasta tres candidatos de una propuesta de confianza media                                       | jira-link |
+| Pendiente de Jira | Acción manual Jira persistida; se cierra sola cuando ambos lados cuadran                        | jira-link |
 
 ## 4. Requirements (EARS)
 
 Continúan REQ-JIR-001/002 (SPEC-UI-1). IDs libres verificados: `grep REQ-JIR docs` solo da 001 y 002.
 
-| ID          | Requirement                                                                                                                                                                        |
-| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| REQ-JIR-003 | The link model shall represent one-to-one, one-to-many, internal and broken links, and its persisted form shall validate against `schemas/mapping.schema.json`.                    |
+| ID          | Requirement                                                                                                                                                                                   |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| REQ-JIR-003 | The link model shall represent one-to-one, one-to-many, internal and broken links, and its persisted form shall validate against `schemas/mapping.schema.json`.                               |
 | REQ-JIR-004 | The system shall score the similarity of two titles after normalisation (lowercase, no accents, no stop words) from trigrams and edit distance; the score shall be symmetric and within 0..1. |
-| REQ-JIR-005 | Where a pair of items has compatible type, close dates or the same sprint, the system shall add that signal to the score, each signal independently.                              |
-| REQ-JIR-006 | When proposing, the system shall classify each Jira issue as high match, medium match with at most three candidates, or none; it shall never confirm a pair by itself.            |
-| REQ-JIR-007 | Where an adjudication port is configured, the system shall pass it the shortlist; with the null adapter the shortlist shall be returned unchanged and no request shall leave.     |
-| REQ-JIR-008 | When the user confirms pairs, the system shall persist the links and produce a `PlanRequest` of hyperlink relations on the ADO items; nothing is written to Jira or ADO outside the plan. |
-| REQ-JIR-009 | When a state is translated, the system shall use the dictionary of that pair kind; a state repeated on one side of the same dictionary shall be rejected.                         |
-| REQ-JIR-010 | When states read from a system have no meaning in the dictionary, the system shall report them as unclassified with the number of linked items using them.                         |
-| REQ-JIR-011 | When the user saves a dictionary, the API shall validate it against `schemas/dictionary.schema.json` and persist it with a history entry.                                         |
-| REQ-JIR-012 | The field homologation shall support four converters: same, table, format and no-equivalent; a value with no correspondence shall be reported, not guessed.                       |
-| REQ-JIR-013 | The system shall keep value tables for priority, types, people and sprints, and flag every Jira value without a row.                                                               |
-| REQ-JIR-014 | When fields read from a system have no homologation, the system shall report them as unmapped.                                                                                    |
-| REQ-JIR-015 | When a confirmed pair's states differ by meaning, the system shall report which side is ahead and offer a plan (ADO behind) or a pending Jira action (Jira behind).               |
-| REQ-JIR-016 | When title, priority or sprint of a pair drift through the homologation, the system shall report the drift and resolve it the same way as REQ-JIR-015.                           |
-| REQ-JIR-017 | The system shall persist pending Jira actions and remove each automatically when the next read shows both sides coherent.                                                          |
-| REQ-JIR-018 | When links are checked, the system shall report items deleted, moved or changed of type as broken links.                                                                           |
-| REQ-JIR-019 | While composing a CS Level sprint, the system shall order candidates by the homologated Jira priority.                                                                             |
-| REQ-JIR-020 | The console, set to the API, shall run the four link screens (matching, dictionary, field map, coherence) through it; on failure it shall show the error with retry and no example data. |
-| REQ-JIR-021 | If any link operation would write to Jira, then the system shall refuse it before any request leaves.                                                                              |
+| REQ-JIR-005 | Where a pair of items has compatible type, close dates or the same sprint, the system shall add that signal to the score, each signal independently.                                          |
+| REQ-JIR-006 | When proposing, the system shall classify each Jira issue as high match, medium match with at most three candidates, or none; it shall never confirm a pair by itself.                        |
+| REQ-JIR-007 | Where an adjudication port is configured, the system shall pass it the shortlist; with the null adapter the shortlist shall be returned unchanged and no request shall leave.                 |
+| REQ-JIR-008 | When the user confirms pairs, the system shall persist the links and produce a `PlanRequest` of hyperlink relations on the ADO items; nothing is written to Jira or ADO outside the plan.     |
+| REQ-JIR-009 | When a state is translated, the system shall use the dictionary of that pair kind; a state repeated on one side of the same dictionary shall be rejected.                                     |
+| REQ-JIR-010 | When states read from a system have no meaning in the dictionary, the system shall report them as unclassified with the number of linked items using them.                                    |
+| REQ-JIR-011 | When the user saves a dictionary, the API shall validate it against `schemas/dictionary.schema.json` and persist it with a history entry.                                                     |
+| REQ-JIR-012 | The field homologation shall support four converters: same, table, format and no-equivalent; a value with no correspondence shall be reported, not guessed.                                   |
+| REQ-JIR-013 | The system shall keep value tables for priority, types, people and sprints, and flag every Jira value without a row.                                                                          |
+| REQ-JIR-014 | When fields read from a system have no homologation, the system shall report them as unmapped.                                                                                                |
+| REQ-JIR-015 | When a confirmed pair's states differ by meaning, the system shall report which side is ahead and offer a plan (ADO behind) or a pending Jira action (Jira behind).                           |
+| REQ-JIR-016 | When title, priority or sprint of a pair drift through the homologation, the system shall report the drift and resolve it the same way as REQ-JIR-015.                                        |
+| REQ-JIR-017 | The system shall persist pending Jira actions and remove each automatically when the next read shows both sides coherent.                                                                     |
+| REQ-JIR-018 | When links are checked, the system shall report items deleted, moved or changed of type as broken links.                                                                                      |
+| REQ-JIR-019 | While composing a CS Level sprint, the system shall order candidates by the homologated Jira priority.                                                                                        |
+| REQ-JIR-020 | The console, set to the API, shall run the four link screens (matching, dictionary, field map, coherence) through it; on failure it shall show the error with retry and no example data.      |
+| REQ-JIR-021 | If any link operation would write to Jira, then the system shall refuse it before any request leaves.                                                                                         |
 
 ## 5. Acceptance criteria
 
 ### REQ-JIR-003
+
 - Given links of each shape, When serialised, Then the file validates; a link naming a missing item is stored as broken.
+
 ### REQ-JIR-004
+
 - Given twenty title pairs, Then scores match the table; by property, score(a,b)=score(b,a) and 0≤score≤1.
+
 ### REQ-JIR-005
+
 - Given each signal alone, Then only that signal changes the score.
+
 ### REQ-JIR-006
+
 - Given scenario «parejas dudosas» (`tools/sim/scenarios/parejas-dudosas.json`: R-20 against items 20, 21, 22), Then R-20 is medium with three candidates and the reference plan is stable.
+
 ### REQ-JIR-007
+
 - Given the null adapter, Then output equals input and no request is made.
+
 ### REQ-JIR-008
+
 - Given a confirmation, Then the link persists and the plan validates in the simulator (`validateOnly`).
+
 ### REQ-JIR-009
+
 - Given the example dictionary and `docs/golden/state-comparison.json`, Then Python results equal the golden file; a repeated state is rejected.
+
 ### REQ-JIR-010
+
 - Given the simulator's extra state, Then it appears as unclassified.
+
 ### REQ-JIR-011
+
 - Given a save, Then the API answers 200 and one history entry exists; an invalid dictionary answers 422 and persists nothing.
+
 ### REQ-JIR-012 / 013 / 014
+
 - Given one case per converter, Then each converts or reports; given the simulator's custom field, Then it appears unmapped.
+
 ### REQ-JIR-015 / 016
+
 - Given sembrados states and drifts, Then the reference plan is exact and Jira-behind cases yield instructions, never a Jira call.
+
 ### REQ-JIR-017
+
 - Given a pending whose pair becomes coherent in the simulator, Then the next read drops it.
+
 ### REQ-JIR-018
+
 - Given three seeded broken links, Then the report lists exactly those three.
+
 ### REQ-JIR-019
+
 - Given the CS Level reference sprint, Then the order follows the homologated priority.
+
 ### REQ-JIR-020
+
 - Given the API stopped, Then each screen shows the error and retry, with no example rows.
+
 ### REQ-JIR-021
+
 - Given any link operation, Then `tests/py/test_jira_read_only.py` still passes and no write method exists.
 
 ## 6. Non-functional requirements

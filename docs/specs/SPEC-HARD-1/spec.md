@@ -21,76 +21,88 @@ Origen: `plan-original-215.md` E10-01 a E10-10.
 
 ## 2. Actors
 
-| Actor   | Role                                                                                         |
-| ------- | -------------------------------------------------------------------------------------------- |
+| Actor   | Role                                                                                           |
+| ------- | ---------------------------------------------------------------------------------------------- |
 | Alfred  | Aprueba spec y ADR; valida V-09; aporta cuenta de firma (H-11) si quiere distribuir el binario |
-| Consola | Interfaz; muestra bloqueo y estados de error                                                 |
-| API     | Sirve la interfaz compilada, aplica el bloqueo, escribe logs                                 |
-| Agente  | Implementa; solo con simulador y datos ficticios (Art. VIII)                                 |
+| Consola | Interfaz; muestra bloqueo y estados de error                                                   |
+| API     | Sirve la interfaz compilada, aplica el bloqueo, escribe logs                                   |
+| Agente  | Implementa; solo con simulador y datos ficticios (Art. VIII)                                   |
 
 ## 3. Glossary delta
 
-| Term                  | Definition                                                                                      | Context |
-| --------------------- | ----------------------------------------------------------------------------------------------- | ------- |
-| Bloqueo por inactividad | Estado de la sesión tras un tiempo sin uso: la interfaz se oculta y exige iniciar sesión de nuevo | access  |
-| Copia de trabajo      | Archivo reproducible de la carpeta de trabajo (configuración e historial), restaurable en otro directorio | core    |
-| Lanzador              | Orden `consola-pm` que arranca el proceso único y abre el navegador                             | app     |
+| Term                    | Definition                                                                                                | Context |
+| ----------------------- | --------------------------------------------------------------------------------------------------------- | ------- |
+| Bloqueo por inactividad | Estado de la sesión tras un tiempo sin uso: la interfaz se oculta y exige iniciar sesión de nuevo         | access  |
+| Copia de trabajo        | Archivo reproducible de la carpeta de trabajo (configuración e historial), restaurable en otro directorio | core    |
+| Lanzador                | Orden `consola-pm` que arranca el proceso único y abre el navegador                                       | app     |
 
 ## 4. Requirements (EARS)
 
 IDs verificados sin uso: `grep -rho "REQ-HAR-[0-9]*" docs` no devuelve resultados.
 
-| ID          | Requirement                                                                                                                                                                         |
-| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ID          | Requirement                                                                                                                                                                                                      |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | REQ-HAR-001 | When any of the 13 routes (`apps/web/src/shared/ui/routes.ts`) is rendered and its data read fails, loads, is empty or the session has expired, the screen shall show the matching state and never a blank page. |
-| REQ-HAR-002 | While the session has had no activity for the configured period, the API shall reject its token and the console shall show the lock and ask to sign in again, keeping the current route. |
-| REQ-HAR-003 | The API shall write logs with rotation by size and count, and shall redact tokens before writing.                                                                                  |
-| REQ-HAR-004 | If a log or response contains a token issued by the simulator or seed data (names, emails), then the leak check shall fail.                                                         |
-| REQ-HAR-005 | When the user orders a copy, the system shall produce an archive of the working folder; when restore is ordered into another directory, the result shall validate against `schemas/`. |
-| REQ-HAR-006 | If the restore target is not empty, then the system shall refuse and change nothing.                                                                                                |
-| REQ-HAR-007 | One command shall start a single process that serves the API and the compiled console on `127.0.0.1` only.                                                                         |
-| REQ-HAR-008 | When `consola-pm` is run, it shall start the single process and open the browser at its local address; when the process ends, no child process shall remain.                       |
-| REQ-HAR-009 | Where the core is packaged as a binary, it shall start and answer on its health route.                                                                                              |
-| REQ-HAR-010 | Where the desktop wrapper is used, closing its window shall leave no process running.                                                                                              |
-| REQ-HAR-011 | The signing script shall pass a dry run with no credentials; if it runs without the signing identity (H-11), then it shall stop with a clear message and sign nothing.            |
-| REQ-HAR-012 | The final report shall list the nine validations with their state and the differences with the prototype, and warn that V-09 awaits Alfred.                                         |
+| REQ-HAR-002 | While the session has had no activity for the configured period, the API shall reject its token and the console shall show the lock and ask to sign in again, keeping the current route.                         |
+| REQ-HAR-003 | The API shall write logs with rotation by size and count, and shall redact tokens before writing.                                                                                                                |
+| REQ-HAR-004 | If a log or response contains a token issued by the simulator or seed data (names, emails), then the leak check shall fail.                                                                                      |
+| REQ-HAR-005 | When the user orders a copy, the system shall produce an archive of the working folder; when restore is ordered into another directory, the result shall validate against `schemas/`.                            |
+| REQ-HAR-006 | If the restore target is not empty, then the system shall refuse and change nothing.                                                                                                                             |
+| REQ-HAR-007 | One command shall start a single process that serves the API and the compiled console on `127.0.0.1` only.                                                                                                       |
+| REQ-HAR-008 | When `consola-pm` is run, it shall start the single process and open the browser at its local address; when the process ends, no child process shall remain.                                                     |
+| REQ-HAR-009 | Where the core is packaged as a binary, it shall start and answer on its health route.                                                                                                                           |
+| REQ-HAR-010 | Where the desktop wrapper is used, closing its window shall leave no process running.                                                                                                                            |
+| REQ-HAR-011 | The signing script shall pass a dry run with no credentials; if it runs without the signing identity (H-11), then it shall stop with a clear message and sign nothing.                                           |
+| REQ-HAR-012 | The final report shall list the nine validations with their state and the differences with the prototype, and warn that V-09 awaits Alfred.                                                                      |
 
 ## 5. Acceptance criteria
 
 ### REQ-HAR-001
+
 - Given each route and each provoked state (error de lectura, carga, vacío, sesión caducada, sin conexión; ver Open questions 1), Then the screen shows its message/action and has an accessible landmark.
 
 ### REQ-HAR-002
+
 - Given an idle limit of 2 s in test, When it elapses, Then the API answers 401 and the console shows the lock on the same route; after signing in it returns to that route.
 
 ### REQ-HAR-003
+
 - Given a run with sign-in and failures, Then the log file rotates at the limit and a search for the issued tokens and seed names/emails returns nothing.
 
 ### REQ-HAR-004
+
 - Given a run with sign-in and failures, Then the log file rotates at the limit and a search for the issued tokens and seed names/emails returns nothing.
 
 ### REQ-HAR-005
+
 - Given a working folder, When copy then restore into an empty directory, Then schema validation passes and contents are equal; Given a non-empty target, Then refusal and no change.
 
 ### REQ-HAR-006
+
 - Given a working folder, When copy then restore into an empty directory, Then schema validation passes and contents are equal; Given a non-empty target, Then refusal and no change.
 
 ### REQ-HAR-007
+
 - Given the single command, Then `/` returns the compiled console and `/health` the API's answer; Given the launcher, Then the browser opener is invoked with the local address (stubbed) and stopping leaves no process.
 
 ### REQ-HAR-008
+
 - Given the single command, Then `/` returns the compiled console and `/health` the API's answer; Given the launcher, Then the browser opener is invoked with the local address (stubbed) and stopping leaves no process.
 
 ### REQ-HAR-009
+
 - Given the binary, Then the health route answers; Given the wrapper closed, Then no process of the core remains.
 
 ### REQ-HAR-010
+
 - Given the binary, Then the health route answers; Given the wrapper closed, Then no process of the core remains.
 
 ### REQ-HAR-011
+
 - Given a dry run, Then exit 0 and the list of steps; without H-11, Then non-zero and no artefact signed.
 
 ### REQ-HAR-012
+
 - Given the report, Then it lists V-01..V-09 read from `docs/status/validaciones.json`.
 
 ## 6. Non-functional requirements
@@ -105,8 +117,8 @@ Instalador, actualizaciones automáticas, Windows/Linux firmados, multiusuario, 
 
 ## 8. Clarifications
 
-| Date | Question | Answer | By |
-| ---- | -------- | ------ | -- |
+| Date | Question | Answer | By  |
+| ---- | -------- | ------ | --- |
 
 ## 9. Open questions
 

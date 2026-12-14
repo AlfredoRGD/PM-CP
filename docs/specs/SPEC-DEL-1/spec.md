@@ -19,56 +19,73 @@ Origen: backlog E9 (`docs/backlog/plan-original-215.md` E9-01 a E9-08; E9-09 que
 
 ## 2. Actors
 
-| Actor     | Role                                                                                  |
-| --------- | ------------------------------------------------------------------------------------- |
-| Alfred    | Revisa el contenido, el plan y el borrador; copia o abre el correo; valida V-08       |
-| Consola   | Muestra la pantalla `delivery` (mapa.json) a través de la API local                   |
+| Actor     | Role                                                                                    |
+| --------- | --------------------------------------------------------------------------------------- |
+| Alfred    | Revisa el contenido, el plan y el borrador; copia o abre el correo; valida V-08         |
+| Consola   | Muestra la pantalla `delivery` (mapa.json) a través de la API local                     |
 | Simulador | Fuente de ítems, relaciones y pull requests ficticios (escenario «delivery incompleta») |
-| Agente    | Implementa; sin credenciales ni tablero reales (Art. VIII)                            |
+| Agente    | Implementa; sin credenciales ni tablero reales (Art. VIII)                              |
 
 ## 3. Glossary delta
 
-| Term                  | Definition                                                                                               | Context  |
-| --------------------- | -------------------------------------------------------------------------------------------------------- | -------- |
-| Auditoría de despliegue | Comparación de los ítems fusionados en la rama de SBX con los que figuran como Desplegado              | delivery |
-| Faltante              | Ítem fusionado que debería estar en la delivery (hija o relacionada) y no lo está, o que no figura Desplegado | delivery |
-| Plan a Deployed       | `PlanRequest` que cambia a Desplegado los ítems de la delivery y añade las relaciones que faltan         | delivery |
+| Term                    | Definition                                                                                                    | Context  |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------- | -------- |
+| Auditoría de despliegue | Comparación de los ítems fusionados en la rama de SBX con los que figuran como Desplegado                     | delivery |
+| Faltante                | Ítem fusionado que debería estar en la delivery (hija o relacionada) y no lo está, o que no figura Desplegado | delivery |
+| Plan a Deployed         | `PlanRequest` que cambia a Desplegado los ítems de la delivery y añade las relaciones que faltan              | delivery |
 
 ## 4. Requirements (EARS)
 
 REQ-DEL-001 vive en SPEC-UI-1 (correo cliente por clave Jira, sin trabajo interno; correo equipo por número ADO). Aquí se continúa la numeración.
 
-| ID          | Requirement                                                                                                                                                                                                  |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| REQ-DEL-002 | When the audit runs for a project, the core shall list the work items merged into the SBX branch (via pull-request links) that are not in state Deployed.                                                      |
-| REQ-DEL-003 | When the content of a delivery is requested, the core shall return its child and related items and the missing items, each marked ready, in progress or missing relation.                                       |
-| REQ-DEL-004 | When the user requests the plan to Deployed, the core shall produce a `PlanRequest` with one state-change step per eligible item and one add-relation step per missing relation, and shall not touch ADO itself. |
-| REQ-DEL-005 | If an item is in progress, or the simulator's transition validation rejects the change, then the plan shall list it as excluded or invalid with the reason, and shall not include a step for it.               |
-| REQ-DEL-006 | The core shall offer four email templates (client and team, Spanish and English), keeping the wording the console already uses.                                                                               |
+| ID          | Requirement                                                                                                                                                                                                                              |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| REQ-DEL-002 | When the audit runs for a project, the core shall list the work items merged into the SBX branch (via pull-request links) that are not in state Deployed.                                                                                |
+| REQ-DEL-003 | When the content of a delivery is requested, the core shall return its child and related items and the missing items, each marked ready, in progress or missing relation.                                                                |
+| REQ-DEL-004 | When the user requests the plan to Deployed, the core shall produce a `PlanRequest` with one state-change step per eligible item and one add-relation step per missing relation, and shall not touch ADO itself.                         |
+| REQ-DEL-005 | If an item is in progress, or the simulator's transition validation rejects the change, then the plan shall list it as excluded or invalid with the reason, and shall not include a step for it.                                         |
+| REQ-DEL-006 | The core shall offer four email templates (client and team, Spanish and English), keeping the wording the console already uses.                                                                                                          |
 | REQ-DEL-007 | When a draft is generated, the core shall group items by type, exclude internal work from the client audience and items still in progress from the list of what ships, and produce text equal to the console's draft for the same input. |
-| REQ-DEL-008 | The API shall expose list deliveries, delivery items (with checks) and generate draft; the operation `delivery.items` keeps its identifier in the contract; no operation sends an email.                       |
-| REQ-DEL-009 | Where the console uses the local API, the delivery screen shall read from it and show table, draft, copy and open-in-mail, with error and retry (no example data) when the API fails.                           |
-| REQ-DEL-010 | The epic report shall show the «delivery incompleta» scenario end to end with no serious accessibility violation and list the differences with the prototype.                                                  |
+| REQ-DEL-008 | The API shall expose list deliveries, delivery items (with checks) and generate draft; the operation `delivery.items` keeps its identifier in the contract; no operation sends an email.                                                 |
+| REQ-DEL-009 | Where the console uses the local API, the delivery screen shall read from it and show table, draft, copy and open-in-mail, with error and retry (no example data) when the API fails.                                                    |
+| REQ-DEL-010 | The epic report shall show the «delivery incompleta» scenario end to end with no serious accessibility violation and list the differences with the prototype.                                                                            |
 
 ## 5. Acceptance criteria
 
 ### REQ-DEL-002
+
 - Given the scenario «delivery incompleta», Then the report lists exactly the merged items not Deployed; an item merged into another branch is not listed.
+
 ### REQ-DEL-003
+
 - Given the scenario, Then each item carries its link (child, related, missing) and check; the result equals the reference plan.
+
 ### REQ-DEL-004
+
 - Given the scenario, Then the plan has the expected `change_state` and `add_relation` steps in stable order and no write reaches the simulator before apply.
+
 ### REQ-DEL-005
+
 - Given an item in progress, Then it appears as excluded; Given a transition the simulator forbids (validate-only), Then it appears as invalid with the simulator's message.
+
 ### REQ-DEL-006
+
 - Given each of the four combinations, Then a snapshot test matches.
+
 ### REQ-DEL-007
+
 - Given the scenario, Then the client text has Jira keys and no internal item, the team text has ADO numbers, and both equal the golden text (F3-3) used by the TypeScript tests.
+
 ### REQ-DEL-008
+
 - Given an authenticated request, Then the three routes answer per the contract and validate against it; there is no send route in the contract.
+
 ### REQ-DEL-009
+
 - Given the API stopped, Then the screen shows the error with retry and no example rows.
+
 ### REQ-DEL-010
+
 - Given `pnpm evidence`/`pnpm a11y` on `/delivery`, Then `docs/acceptance/E9.md` lists the capture and the differences.
 
 ## 6. Non-functional requirements
@@ -100,8 +117,8 @@ Probables conflictos con otras épicas (SPEC-STORE-1, SPEC-WRITE-1 y otras): `py
 
 ## 8. Clarifications
 
-| Date | Question | Answer | By |
-| ---- | -------- | ------ | -- |
+| Date | Question | Answer | By  |
+| ---- | -------- | ------ | --- |
 
 ## 9. Open questions
 

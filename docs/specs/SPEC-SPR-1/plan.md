@@ -8,13 +8,13 @@ adrs: []
 
 ## 0. Constitution check
 
-| Article | Compliant | Justification |
-| ------- | --------- | ------------- |
-| I Spec precedes code | pendiente | Spec en borrador; sin `approved_by` no se ejecuta (G0) |
-| III Dependency rule | sí | Reglas puras en `adopm_core`; lectura en `adopm_ado`; rutas en `adopm_api`; sin import cruzado |
-| VI Write safety | sí | Solo se construyen `PlanRequest`; aplicar es de E5 |
-| VII Jira read-only | sí | Ningún camino toca Jira |
-| VIII Credenciales | sí | Solo simulador y escenarios |
+| Article              | Compliant | Justification                                                                                  |
+| -------------------- | --------- | ---------------------------------------------------------------------------------------------- |
+| I Spec precedes code | pendiente | Spec en borrador; sin `approved_by` no se ejecuta (G0)                                         |
+| III Dependency rule  | sí        | Reglas puras en `adopm_core`; lectura en `adopm_ado`; rutas en `adopm_api`; sin import cruzado |
+| VI Write safety      | sí        | Solo se construyen `PlanRequest`; aplicar es de E5                                             |
+| VII Jira read-only   | sí        | Ningún camino toca Jira                                                                        |
+| VIII Credenciales    | sí        | Solo simulador y escenarios                                                                    |
 
 ## 1. Bounded context and integration
 
@@ -26,14 +26,14 @@ Funciones puras en `packages/adopm_core/src/adopm_core/`: `capacity.py` (capacid
 
 ## 3. Application / API
 
-| Operación | Ruta del contrato | REQs |
-| --------- | ----------------- | ---- |
-| sprint.sprints | `GET /sprint/{project}/sprints` | 004 |
-| sprint.capacity | `GET /sprint/{project}/sprints/{sprintId}/capacity` | 004-007 |
-| capacidad por persona | nueva, bajo `/sprint/capacity/people` (ver pregunta 1) | 006-007 |
-| sprint.rolloverPreview | `GET /sprint/{project}/rollover-preview` | 010-015 |
-| sprint.composeInput | `GET /sprint/{project}/compose-input` | 017-020 |
-| plan de arrastre, clonado, conformar, días libres | crean `PlanRequest` por las rutas de planes de E5-23 | 009, 012-014, 019 |
+| Operación                                         | Ruta del contrato                                      | REQs              |
+| ------------------------------------------------- | ------------------------------------------------------ | ----------------- |
+| sprint.sprints                                    | `GET /sprint/{project}/sprints`                        | 004               |
+| sprint.capacity                                   | `GET /sprint/{project}/sprints/{sprintId}/capacity`    | 004-007           |
+| capacidad por persona                             | nueva, bajo `/sprint/capacity/people` (ver pregunta 1) | 006-007           |
+| sprint.rolloverPreview                            | `GET /sprint/{project}/rollover-preview`               | 010-015           |
+| sprint.composeInput                               | `GET /sprint/{project}/compose-input`                  | 017-020           |
+| plan de arrastre, clonado, conformar, días libres | crean `PlanRequest` por las rutas de planes de E5-23   | 009, 012-014, 019 |
 
 ## 4. Adapters
 

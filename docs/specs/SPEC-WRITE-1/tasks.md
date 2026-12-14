@@ -318,28 +318,28 @@ notes: `package.json` es compartido y protegido. El informe avisa de que V-04 (v
 
 ## Traceability
 
-| REQ         | Tasks                  |
-| ----------- | ---------------------- |
-| REQ-WRI-001 | T-WRI-002, T-WRI-003   |
-| REQ-WRI-002 | T-WRI-004, T-WRI-017   |
-| REQ-WRI-003 | T-WRI-005              |
-| REQ-WRI-004 | T-WRI-006              |
-| REQ-WRI-005 | T-WRI-007              |
-| REQ-WRI-006 | T-WRI-008              |
-| REQ-WRI-007 | T-WRI-010              |
-| REQ-WRI-008 | T-WRI-009              |
-| REQ-WRI-009 | T-WRI-011              |
-| REQ-WRI-010 | T-WRI-012              |
-| REQ-WRI-011 | T-WRI-013              |
-| REQ-WRI-012 | T-WRI-014              |
-| REQ-WRI-013 | T-WRI-001, T-WRI-015   |
-| REQ-WRI-014 | T-WRI-016              |
-| REQ-WRI-015 | T-WRI-017              |
-| REQ-WRI-016 | T-WRI-018              |
-| REQ-WRI-017 | T-WRI-019              |
-| REQ-WRI-018 | T-WRI-020              |
-| REQ-WRI-019 | T-WRI-021              |
-| REQ-WRI-020 | T-WRI-022              |
-| REQ-WRI-021 | T-WRI-023              |
-| REQ-WRI-022 | T-WRI-024              |
-| REQ-WRI-023 | T-WRI-025, T-WRI-026   |
+| REQ         | Tasks                |
+| ----------- | -------------------- |
+| REQ-WRI-001 | T-WRI-002, T-WRI-003 |
+| REQ-WRI-002 | T-WRI-004, T-WRI-017 |
+| REQ-WRI-003 | T-WRI-005            |
+| REQ-WRI-004 | T-WRI-006            |
+| REQ-WRI-005 | T-WRI-007            |
+| REQ-WRI-006 | T-WRI-008            |
+| REQ-WRI-007 | T-WRI-010            |
+| REQ-WRI-008 | T-WRI-009            |
+| REQ-WRI-009 | T-WRI-011            |
+| REQ-WRI-010 | T-WRI-012            |
+| REQ-WRI-011 | T-WRI-013            |
+| REQ-WRI-012 | T-WRI-014            |
+| REQ-WRI-013 | T-WRI-001, T-WRI-015 |
+| REQ-WRI-014 | T-WRI-016            |
+| REQ-WRI-015 | T-WRI-017            |
+| REQ-WRI-016 | T-WRI-018            |
+| REQ-WRI-017 | T-WRI-019            |
+| REQ-WRI-018 | T-WRI-020            |
+| REQ-WRI-019 | T-WRI-021            |
+| REQ-WRI-020 | T-WRI-022            |
+| REQ-WRI-021 | T-WRI-023            |
+| REQ-WRI-022 | T-WRI-024            |
+| REQ-WRI-023 | T-WRI-025, T-WRI-026 |

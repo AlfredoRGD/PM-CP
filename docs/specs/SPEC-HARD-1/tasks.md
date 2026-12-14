@@ -9,6 +9,7 @@ generated_at: 2026-12-14
 Borrador. Las dependencias entre épicas usan IDs del backlog. Ninguna tarea es ejecutable hasta aprobar spec y hasta que sus dependencias estén `done`. Todas tocan como mucho 300 líneas.
 
 ### T-HAR-101 — Auditoría de estados de las 13 rutas
+
 status: todo
 type: feature
 refs: REQ-HAR-001
@@ -20,6 +21,7 @@ verify: pnpm test:req REQ-HAR-001
 notes: diff <=300; estados a fijar en Open question 1.
 
 ### T-HAR-102 — Bloqueo por inactividad
+
 status: todo
 type: feature
 refs: REQ-HAR-002
@@ -31,6 +33,7 @@ verify: pnpm test:py -k REQ_HAR_002 && pnpm test:req REQ-HAR-002
 notes: diff <=300; reutiliza la sesión caducada de E3-17.
 
 ### T-HAR-103 — Logs con rotación y redacción
+
 status: todo
 type: feature
 refs: REQ-HAR-003, REQ-HAR-004
@@ -43,6 +46,7 @@ verify: pnpm test:py -k "REQ_HAR_003 or REQ_HAR_004"
 notes: diff <=300.
 
 ### T-HAR-104 — Copia y restauración de la carpeta de trabajo
+
 status: todo
 type: feature
 refs: REQ-HAR-005, REQ-HAR-006
@@ -54,6 +58,7 @@ verify: pnpm test:py -k "REQ_HAR_005 or REQ_HAR_006"
 notes: diff <=300; operación destructiva solo sobre directorio vacío (spec).
 
 ### T-HAR-105 — Un solo proceso: la API sirve la interfaz compilada
+
 status: todo
 type: feature
 refs: REQ-HAR-007
@@ -65,6 +70,7 @@ verify: pnpm test:py -k REQ_HAR_007
 notes: E2-03 y E2-07 ya hechos (SPEC-API-2, F1).
 
 ### T-HAR-106 — Lanzador `consola-pm`
+
 status: todo
 type: feature
 refs: REQ-HAR-008
@@ -77,6 +83,7 @@ verify: pnpm test:py -k REQ_HAR_008
 notes: protegidos (`pyproject.toml`, `uv.lock`): aprobación expresa de Alfred. Sin dependencias nuevas (stdlib).
 
 ### T-HAR-107 — ADR y binario del núcleo (PyInstaller)
+
 status: todo
 type: architecture
 refs: REQ-HAR-009
@@ -89,6 +96,7 @@ verify: bash scripts/build_core.sh --check
 notes: HALT `architecture` hasta que Alfred acepte el ADR (nueva dependencia). `risk: high` ⇒ fuera de ejecución desatendida. El número de ADR es provisional.
 
 ### T-HAR-108 — Envoltorio de escritorio (Tauri)
+
 status: todo
 type: architecture
 refs: REQ-HAR-010
@@ -100,6 +108,7 @@ verify: bash scripts/desktop_smoke.sh
 notes: HALT `architecture` (Rust/Tauri, ADR de T-HAR-107). Probar el cierre sin procesos requiere entorno gráfico: posible acción de Alfred (V-09).
 
 ### T-HAR-109 — Guion de firma y notarización (en seco)
+
 status: todo
 type: feature
 refs: REQ-HAR-011
@@ -111,6 +120,7 @@ verify: bash scripts/sign_macos.sh --dry-run
 notes: la firma real requiere H-11 (credenciales de Alfred); ningún agente la ejecuta (Art. VIII, HARNESS §9).
 
 ### T-HAR-110 — Informe final y resumen de las nueve validaciones
+
 status: todo
 type: docs
 refs: REQ-HAR-012

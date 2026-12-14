@@ -19,77 +19,108 @@ Origen: backlog E3 (`docs/backlog/plan-original-215.md` E3-01 a E3-18).
 
 ## 2. Actors
 
-| Actor     | Role                                                                                    |
-| --------- | --------------------------------------------------------------------------------------- |
-| Alfred    | Aprueba esta spec y los ADR; hace el inicio de sesión real (H-05/H-06) y valida V-02    |
-| Consola   | Cliente de la API local (pantalla `/conexiones`)                                        |
-| Simulador | Emisor de tokens y servidores ficticios para probar; nunca una organización real        |
+| Actor     | Role                                                                                      |
+| --------- | ----------------------------------------------------------------------------------------- |
+| Alfred    | Aprueba esta spec y los ADR; hace el inicio de sesión real (H-05/H-06) y valida V-02      |
+| Consola   | Cliente de la API local (pantalla `/conexiones`)                                          |
+| Simulador | Emisor de tokens y servidores ficticios para probar; nunca una organización real          |
 | Agente    | Implementa con dobles de MSAL y de llavero; no lee ni usa credenciales reales (Art. VIII) |
 
 ## 3. Glossary delta
 
 Se reutiliza «Conexión» (`docs/domain/ubiquitous-language.md`). Términos nuevos propuestos:
 
-| Term                  | Definition                                                                                  | Context |
-| --------------------- | ------------------------------------------------------------------------------------------- | ------- |
-| Proveedor de credenciales | Implementación del puerto de credenciales: `demo` (simulador), `real` (Entra) o `pat`   | access  |
-| Token de escritura    | Token de corta vida pedido para aplicar un plan concreto; no existe sin `plan_id` en aplicación | access  |
-| Comprobación de conexión | Prueba activa de una conexión que devuelve estado, latencia y motivo                     | access  |
+| Term                      | Definition                                                                                      | Context |
+| ------------------------- | ----------------------------------------------------------------------------------------------- | ------- |
+| Proveedor de credenciales | Implementación del puerto de credenciales: `demo` (simulador), `real` (Entra) o `pat`           | access  |
+| Token de escritura        | Token de corta vida pedido para aplicar un plan concreto; no existe sin `plan_id` en aplicación | access  |
+| Comprobación de conexión  | Prueba activa de una conexión que devuelve estado, latencia y motivo                            | access  |
 
 ## 4. Requirements (EARS)
 
-| ID          | Requirement                                                                                                                                                                                         |
-| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| REQ-AUT-001 | The core shall obtain credentials through one port; when the configuration selects `demo` or `real`, the API shall work with either provider without code changes.                                  |
-| REQ-AUT-002 | The token cache shall be encrypted at rest through a replaceable persistence; no token shall be written in clear text to any file.                                                                  |
-| REQ-AUT-003 | When two Entra directories are configured, the core shall create one client per directory sharing one cache.                                                                                         |
-| REQ-AUT-004 | When a token is needed, the core shall try silent acquisition first and then interactive sign-in, with a timeout and cancellation; the three outcomes (success, cancelled, timed out) shall be distinguishable. |
-| REQ-AUT-005 | When a write token is requested for a plan being applied, the core shall issue it bound to that plan id; if no plan is being applied, then it shall raise an error.                                  |
-| REQ-AUT-006 | The core shall read the Jira credential from the operating-system keychain with its expiry date; if it is missing or expired, then the connection shall report it as such.                          |
-| REQ-AUT-007 | Where an organisation is configured in `pat` mode, the core shall use a personal access token for it; changing the mode in the configuration shall change the provider.                             |
-| REQ-AUT-008 | When a connection is checked, the core shall return status, latency and reason, distinguishing at least `expired`, `denied`, `offline` and `unverified`.                                             |
-| REQ-AUT-009 | If a connection needed by an operation is not usable, then the operation shall not start.                                                                                                           |
-| REQ-AUT-010 | When the user signs out, the core shall delete the cache and the in-memory tokens; no recoverable token shall remain.                                                                                |
-| REQ-AUT-011 | The `adopm auth status`, `login` and `logout` commands shall report and change the authentication state without printing any token.                                                                  |
-| REQ-AUT-012 | When the console lists or checks connections, the API shall answer `access.list` and `access.check` in the shape of the connections port; no token appears in any response or log.                  |
+| ID          | Requirement                                                                                                                                                                                                                |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| REQ-AUT-001 | The core shall obtain credentials through one port; when the configuration selects `demo` or `real`, the API shall work with either provider without code changes.                                                         |
+| REQ-AUT-002 | The token cache shall be encrypted at rest through a replaceable persistence; no token shall be written in clear text to any file.                                                                                         |
+| REQ-AUT-003 | When two Entra directories are configured, the core shall create one client per directory sharing one cache.                                                                                                               |
+| REQ-AUT-004 | When a token is needed, the core shall try silent acquisition first and then interactive sign-in, with a timeout and cancellation; the three outcomes (success, cancelled, timed out) shall be distinguishable.            |
+| REQ-AUT-005 | When a write token is requested for a plan being applied, the core shall issue it bound to that plan id; if no plan is being applied, then it shall raise an error.                                                        |
+| REQ-AUT-006 | The core shall read the Jira credential from the operating-system keychain with its expiry date; if it is missing or expired, then the connection shall report it as such.                                                 |
+| REQ-AUT-007 | Where an organisation is configured in `pat` mode, the core shall use a personal access token for it; changing the mode in the configuration shall change the provider.                                                    |
+| REQ-AUT-008 | When a connection is checked, the core shall return status, latency and reason, distinguishing at least `expired`, `denied`, `offline` and `unverified`.                                                                   |
+| REQ-AUT-009 | If a connection needed by an operation is not usable, then the operation shall not start.                                                                                                                                  |
+| REQ-AUT-010 | When the user signs out, the core shall delete the cache and the in-memory tokens; no recoverable token shall remain.                                                                                                      |
+| REQ-AUT-011 | The `adopm auth status`, `login` and `logout` commands shall report and change the authentication state without printing any token.                                                                                        |
+| REQ-AUT-012 | When the console lists or checks connections, the API shall answer `access.list` and `access.check` in the shape of the connections port; no token appears in any response or log.                                         |
 | REQ-AUT-013 | When the user saves the Jira token or the Entra identifiers, the API shall send the token to the keychain and the identifiers to the configuration, validated against its schema; the token shall never touch disk or log. |
-| REQ-AUT-014 | Where the console uses the API and a real sign-in is configured, sign-in shall open the browser and wait; success, cancellation and timeout shall each show their own message.                       |
-| REQ-AUT-015 | When the session expires on a screen served by the API, the console shall ask to sign in again in place and return to the same screen (extends REQ-ACC-002 to a real expiry).                       |
-| REQ-AUT-016 | The epic report shall list the differences with the prototype, and `just smoke-auth` shall run the guided real sign-in checklist for Alfred (V-02, H-05, H-06) without any agent holding a credential. |
+| REQ-AUT-014 | Where the console uses the API and a real sign-in is configured, sign-in shall open the browser and wait; success, cancellation and timeout shall each show their own message.                                             |
+| REQ-AUT-015 | When the session expires on a screen served by the API, the console shall ask to sign in again in place and return to the same screen (extends REQ-ACC-002 to a real expiry).                                              |
+| REQ-AUT-016 | The epic report shall list the differences with the prototype, and `just smoke-auth` shall run the guided real sign-in checklist for Alfred (V-02, H-05, H-06) without any agent holding a credential.                     |
 
 ## 5. Acceptance criteria
 
 ### REQ-AUT-001
+
 - Given `demo` or `real` (with doubles), When the API starts, Then the same session and connection tests pass with both.
+
 ### REQ-AUT-002
+
 - Given an in-memory persistence, Then tokens round-trip; Given the file persistence, Then the stored bytes contain no token text.
+
 ### REQ-AUT-003
+
 - Given two directories, Then two clients are built and both use the same cache.
+
 ### REQ-AUT-004
+
 - Given a MSAL double, Then silent success, interactive success, cancellation and timeout each yield their own outcome.
+
 ### REQ-AUT-005
+
 - Given no plan in apply state, When a write token is requested, Then an error is raised; Given a plan id, Then the token is bound to it and rejected for another plan.
+
 ### REQ-AUT-006
+
 - Given an in-memory keychain, Then present, absent and expired credentials give three distinct results.
+
 ### REQ-AUT-007
+
 - Given the mode changed to `pat` in the configuration, Then the provider for that organisation changes.
+
 ### REQ-AUT-008
+
 - Given the simulator, Then four forced failures give `expired`, `denied`, `offline` and `unverified`, each with a reason and latency.
+
 ### REQ-AUT-009
+
 - Given a down connection, Then a test operation decorated with the check does not start.
+
 ### REQ-AUT-010
+
 - Given a signed-in state, When signing out, Then cache file and memory hold no token.
+
 ### REQ-AUT-011
+
 - Given each command, Then output and exit code match the state and contain no token.
+
 ### REQ-AUT-012
+
 - Given the API against the simulator, Then both operations validate against the contract schema and the logs contain no token.
+
 ### REQ-AUT-013
+
 - Given a saved token, Then it appears in no file or log; Given saved identifiers, Then the file validates against its schema.
+
 ### REQ-AUT-014
+
 - Given doubles, Then success, cancellation and timeout show different messages.
+
 ### REQ-AUT-015
+
 - Given a provoked expiry, Then the dialog appears over the same route and, after signing in, the route and its state are kept.
+
 ### REQ-AUT-016
+
 - Given the report validator, Then it passes; the smoke script prints the H-05/H-06 steps and runs no real call by itself.
 
 ## 6. Non-functional requirements

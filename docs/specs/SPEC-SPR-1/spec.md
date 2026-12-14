@@ -35,77 +35,89 @@ Origen: backlog E6-01 a E6-24 (`docs/backlog/plan-original-215.md`, sección E6)
 
 Se reutilizan Capacidad, Margen, Conformar sprint (glosario). Propuestos:
 
-| Term              | Definition                                                                                 | Context |
-| ----------------- | ------------------------------------------------------------------------------------------ | ------- |
-| Arrastre          | Mover a la iteración siguiente los ítems abiertos de una iteración, con sus hijas abiertas | sprint  |
-| Clonado           | Crear en la iteración nueva copias de ítems de otra, con asignado y relaciones             | sprint  |
-| Excepción         | Identificador de ítem excluido del arrastre por decisión del usuario                       | sprint  |
-| Trabajo sin estimar | Ítem de la iteración sin horas restantes                                                 | sprint  |
-| Capacidad cruzada | Capacidad de una persona sumada entre proyectos, contada una sola vez                      | sprint  |
+| Term                | Definition                                                                                 | Context |
+| ------------------- | ------------------------------------------------------------------------------------------ | ------- |
+| Arrastre            | Mover a la iteración siguiente los ítems abiertos de una iteración, con sus hijas abiertas | sprint  |
+| Clonado             | Crear en la iteración nueva copias de ítems de otra, con asignado y relaciones             | sprint  |
+| Excepción           | Identificador de ítem excluido del arrastre por decisión del usuario                       | sprint  |
+| Trabajo sin estimar | Ítem de la iteración sin horas restantes                                                   | sprint  |
+| Capacidad cruzada   | Capacidad de una persona sumada entre proyectos, contada una sola vez                      | sprint  |
 
 ## 4. Requirements (EARS)
 
 REQ-SPR-001/002 ya existen (SPEC-UI-1) y no se redefinen; aquí se continúa desde 003.
 
-| ID          | Requirement                                                                                                                                                                                             |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| REQ-SPR-003 | The core shall compute a person's capacity as working days minus personal and team days off, times hours per day, never below zero; its results shall equal the golden cases in `docs/golden/capacity.json`. |
-| REQ-SPR-004 | When capacity is requested, the system shall read each person's capacity and days off for the iteration from Azure DevOps.                                                                              |
-| REQ-SPR-005 | The system shall sum remaining work per person and iteration, and count exactly the iteration's items with no hours.                                                                                    |
-| REQ-SPR-006 | Where a person belongs to more than one project, the cross-project view shall add their capacity once, resolving identity through the people table.                                                     |
-| REQ-SPR-007 | The API shall serve capacity per project (`sprint.capacity`) and per person across projects, with schemas in the contract document.                                                                     |
-| REQ-SPR-008 | While connected to the API, the capacity screens shall show the API's figures with the unestimated warning, and on error shall show retry with no example data.                                         |
-| REQ-SPR-009 | When the user edits days off, the system shall produce a `set_capacity` plan and shall not write until the plan is applied.                                                                             |
-| REQ-SPR-010 | When a rollover is requested, the system shall select the iteration's items whose state is in the given list of states.                                                                                 |
-| REQ-SPR-011 | The rollover shall include the open children of selected parents and exclude every identifier listed as an exception.                                                                                   |
-| REQ-SPR-012 | When a rollover is computed, the system shall produce a plan of iteration-change steps, each with the item's revision and previous value, identical for identical input.                                |
-| REQ-SPR-013 | When a clone is requested, the system shall produce `create_item` steps carrying the assignee and `add_relation` steps for the original relations.                                                      |
-| REQ-SPR-014 | If the target iteration does not exist, then the plan shall begin with a `create_iteration` step before any move or clone step.                                                                          |
-| REQ-SPR-015 | The preview served by the API shall equal, per item type, the moves and stays of the plan computed from the same input.                                                                                 |
-| REQ-SPR-016 | While connected to the API, the generate-sprint screen shall use the API preview and open the computed plan in the plans screen; Jira shall not be touched.                                            |
-| REQ-SPR-017 | The system shall order composition candidates by backlog order and give each a cumulative total of hours.                                                                                               |
+| ID          | Requirement                                                                                                                                                                                                     |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| REQ-SPR-003 | The core shall compute a person's capacity as working days minus personal and team days off, times hours per day, never below zero; its results shall equal the golden cases in `docs/golden/capacity.json`.    |
+| REQ-SPR-004 | When capacity is requested, the system shall read each person's capacity and days off for the iteration from Azure DevOps.                                                                                      |
+| REQ-SPR-005 | The system shall sum remaining work per person and iteration, and count exactly the iteration's items with no hours.                                                                                            |
+| REQ-SPR-006 | Where a person belongs to more than one project, the cross-project view shall add their capacity once, resolving identity through the people table.                                                             |
+| REQ-SPR-007 | The API shall serve capacity per project (`sprint.capacity`) and per person across projects, with schemas in the contract document.                                                                             |
+| REQ-SPR-008 | While connected to the API, the capacity screens shall show the API's figures with the unestimated warning, and on error shall show retry with no example data.                                                 |
+| REQ-SPR-009 | When the user edits days off, the system shall produce a `set_capacity` plan and shall not write until the plan is applied.                                                                                     |
+| REQ-SPR-010 | When a rollover is requested, the system shall select the iteration's items whose state is in the given list of states.                                                                                         |
+| REQ-SPR-011 | The rollover shall include the open children of selected parents and exclude every identifier listed as an exception.                                                                                           |
+| REQ-SPR-012 | When a rollover is computed, the system shall produce a plan of iteration-change steps, each with the item's revision and previous value, identical for identical input.                                        |
+| REQ-SPR-013 | When a clone is requested, the system shall produce `create_item` steps carrying the assignee and `add_relation` steps for the original relations.                                                              |
+| REQ-SPR-014 | If the target iteration does not exist, then the plan shall begin with a `create_iteration` step before any move or clone step.                                                                                 |
+| REQ-SPR-015 | The preview served by the API shall equal, per item type, the moves and stays of the plan computed from the same input.                                                                                         |
+| REQ-SPR-016 | While connected to the API, the generate-sprint screen shall use the API preview and open the computed plan in the plans screen; Jira shall not be touched.                                                     |
+| REQ-SPR-017 | The system shall order composition candidates by backlog order and give each a cumulative total of hours.                                                                                                       |
 | REQ-SPR-018 | The system shall place the cut line where cumulative hours exceed free team capacity, and flag per person whose assigned hours exceed their own capacity, so that a sprint can fit in total and not per person. |
-| REQ-SPR-019 | When the user confirms a composition, the system shall produce iteration-change steps only for the selected items, never including internal items unless the user selected them.                          |
-| REQ-SPR-020 | The API shall serve the composition input and a recomputed preview when items are toggled (`sprint.composeInput`, compose preview), equal to the plan's content.                                        |
-| REQ-SPR-021 | While connected to the API, the compose screen shall recalculate the margin on toggling and pass the sprint contract, with retry on error and no example data.                                          |
-| REQ-SPR-022 | The epic report shall list the differences with the prototype and the checks run, and the V-05 validation shall be requested only once the report validates.                                            |
+| REQ-SPR-019 | When the user confirms a composition, the system shall produce iteration-change steps only for the selected items, never including internal items unless the user selected them.                                |
+| REQ-SPR-020 | The API shall serve the composition input and a recomputed preview when items are toggled (`sprint.composeInput`, compose preview), equal to the plan's content.                                                |
+| REQ-SPR-021 | While connected to the API, the compose screen shall recalculate the margin on toggling and pass the sprint contract, with retry on error and no example data.                                                  |
+| REQ-SPR-022 | The epic report shall list the differences with the prototype and the checks run, and the V-05 validation shall be requested only once the report validates.                                                    |
 
 ## 5. Acceptance criteria
 
 ### REQ-SPR-003
+
 - Given golden cases, When computed, Then results equal; Given days off above working days, Then capacity is 0 (property test: never negative, monotone in days off).
 
 ### REQ-SPR-004
+
 - Given the simulator seed, Then capacity and days off equal the seed's (`tools/sim` capacity routes).
 
 ### REQ-SPR-005
+
 - Given scenario «capacidad excedida», Then assigned sums per person equal the seed's and the unestimated count is exact.
 
 ### REQ-SPR-006
+
 - Given a person in two projects, Then the cross view shows one row with the sum; Given an unmapped person, Then a visible "sin identificar" row, never a silent merge.
 
 ### REQ-SPR-007
+
 - Given the API and simulator, Then both routes answer and validate against their schemas.
 
 ### REQ-SPR-008
+
 - Given the API stopped, Then the screen shows error and retry and no example figures.
 
 ### REQ-SPR-009
+
 - Given edited days off, Then the plan has `set_capacity` steps; applied and undone in the simulator, capacity returns to the initial values.
 
 ### REQ-SPR-010 / 011
+
 - Given scenario «sprint a medias» and states [Active, To Do], Then exactly those items are selected. Given an exception id and a parent with open and closed children, Then open children are included and the exception is not.
 
 ### REQ-SPR-012 / 013 / 014
+
 - Reference plans are stable (same input, same plan); a clone step carries the assignee; a missing target iteration yields a `create_iteration` first step, and applying in the simulator leaves the iteration with the items.
 
 ### REQ-SPR-015 / 016
+
 - Preview equals the plan's moves/stays per type; the screen opens the plan; no Jira call occurs.
 
 ### REQ-SPR-017 / 018 / 019
+
 - Given priorities, Then order and cumulative are as the golden `docs/golden/compose.json`; a sprint that fits in total and not for one person flags that person; internal items are never auto-selected.
 
 ### REQ-SPR-020 / 021 / 022
+
 - Toggling an item changes the margin by its hours; the sprint contract (`SPRINT_CONTRACT`) passes for the HTTP adapter; the validator passes on `docs/acceptance/E6.md`.
 
 ## 6. Non-functional requirements
@@ -120,8 +132,8 @@ Jira priority in composition (E7-27, backlog); new-task proposal and estimates (
 
 ## 8. Clarifications
 
-| Date | Question | Answer | By |
-| ---- | -------- | ------ | -- |
+| Date | Question | Answer | By  |
+| ---- | -------- | ------ | --- |
 
 ## 9. Open questions
 

@@ -17,7 +17,7 @@ depends_on: E7-03, E4-08
 blocked_by: analisis-sdk-mcp
 risk: medium
 files: packages/adopm_core/src/adopm_core/sprint/similar.py, packages/adopm_ado/src/adopm_ado/closed_tasks.py, tests/py/core/test_similar.py, tests/py/ado/test_closed_tasks.py, tools/sim/seed/seed.json, tests/py/sim/
-may_create: packages/adopm_core/src/adopm_core/sprint/__init__.py
+may_create: packages/adopm_core/src/adopm_core/sprint/**init**.py
 verify: pnpm test:py -k REQ_EST_001
 diff: ≤ 300 líneas
 notes: ampliar la semilla del simulador (tareas cerradas en tres sprints, una de otro proyecto) puede necesitar aprobación de Alfred como en SPEC-API-2 T-API-105.
@@ -130,15 +130,15 @@ notes: termina avisando de V-07 (Alfred valida; el agente no la marca).
 
 ## Matriz REQ ↔ tarea
 
-| REQ         | Tarea               | Prueba                          |
-| ----------- | ------------------- | ------------------------------- |
-| REQ-EST-001 | T-EST-101           | `tests/py/core/test_similar.py` |
-| REQ-EST-002 | T-EST-102           | `tests/py/core/test_estimate.py` |
-| REQ-EST-003 | T-EST-103           | `tests/py/core/test_templates.py` |
-| REQ-EST-004 | T-EST-104           | `tests/py/core/test_model_port.py` |
-| REQ-EST-005 | T-EST-105           | `tests/py/core/test_from_jira.py` |
-| REQ-EST-006 | T-EST-106           | `tests/py/core/test_creation_plan.py` |
-| REQ-EST-007 | T-EST-107           | `tests/py/api/test_proposals.py` |
+| REQ         | Tarea                | Prueba                                    |
+| ----------- | -------------------- | ----------------------------------------- |
+| REQ-EST-001 | T-EST-101            | `tests/py/core/test_similar.py`           |
+| REQ-EST-002 | T-EST-102            | `tests/py/core/test_estimate.py`          |
+| REQ-EST-003 | T-EST-103            | `tests/py/core/test_templates.py`         |
+| REQ-EST-004 | T-EST-104            | `tests/py/core/test_model_port.py`        |
+| REQ-EST-005 | T-EST-105            | `tests/py/core/test_from_jira.py`         |
+| REQ-EST-006 | T-EST-106            | `tests/py/core/test_creation_plan.py`     |
+| REQ-EST-007 | T-EST-107            | `tests/py/api/test_proposals.py`          |
 | REQ-EST-008 | T-EST-105, T-EST-106 | pruebas de arquitectura y de cliente Jira |
-| REQ-EST-009 | T-EST-108           | `apps/web/src/sprint/**/*.test.ts*` |
-| REQ-EST-010 | T-EST-109           | validador de informes |
+| REQ-EST-009 | T-EST-108            | `apps/web/src/sprint/**/*.test.ts*`       |
+| REQ-EST-010 | T-EST-109            | validador de informes                     |

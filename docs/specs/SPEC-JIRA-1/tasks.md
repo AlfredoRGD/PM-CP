@@ -13,7 +13,7 @@ Borrador: spec sin aprobar (G0 falla). Tareas con `blocked_by: analisis-sdk-mcp`
 status: todo
 type: feature
 refs: REQ-JIR-003
-depends_on: 
+depends_on:
 risk: low
 files: packages/adopm_core/src/adopm_core/jira_link/, tests/py/jira_link/, schemas/examples/
 may_create:
@@ -108,7 +108,7 @@ notes: Protegido: package.json solo si cambia el script del cliente.
 status: todo
 type: feature
 refs: REQ-JIR-009
-depends_on: 
+depends_on:
 risk: low
 files: packages/adopm_core/src/adopm_core/jira_link/, tests/py/jira_link/, docs/golden/
 may_create:
@@ -154,7 +154,7 @@ verify: pnpm test:req REQ-JIR-020
 status: todo
 type: feature
 refs: REQ-JIR-012
-depends_on: 
+depends_on:
 risk: low
 files: packages/adopm_core/src/adopm_core/jira_link/, tests/py/jira_link/
 may_create:

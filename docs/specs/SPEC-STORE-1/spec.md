@@ -19,44 +19,44 @@ Origen: backlog E4 (`docs/backlog/plan-original-215.md` E4-01 a E4-20); Alfred e
 
 ## 2. Actors
 
-| Actor     | Role                                                                                     |
-| --------- | ---------------------------------------------------------------------------------------- |
-| Alfred    | Aprueba esta spec; valida el alta en la UI (V-03); lanza el descubrimiento real (H-07)   |
-| Consola   | Muestra el asistente de alta y el resumen por proyecto                                   |
-| Simulador | Fuente de datos ficticios de Azure DevOps y Jira                                         |
-| Agente    | Implementa las tareas; no usa credenciales ni tableros reales (Art. VIII)                |
+| Actor     | Role                                                                                   |
+| --------- | -------------------------------------------------------------------------------------- |
+| Alfred    | Aprueba esta spec; valida el alta en la UI (V-03); lanza el descubrimiento real (H-07) |
+| Consola   | Muestra el asistente de alta y el resumen por proyecto                                 |
+| Simulador | Fuente de datos ficticios de Azure DevOps y Jira                                       |
+| Agente    | Implementa las tareas; no usa credenciales ni tableros reales (Art. VIII)              |
 
 ## 3. Glossary delta
 
-| Term           | Definition                                                                                          | Context   |
-| -------------- | --------------------------------------------------------------------------------------------------- | --------- |
-| Almacén        | Carpeta de trabajo con la configuración en YAML, validada por esquema y versionada con git          | store     |
+| Term           | Definition                                                                                              | Context   |
+| -------------- | ------------------------------------------------------------------------------------------------------- | --------- |
+| Almacén        | Carpeta de trabajo con la configuración en YAML, validada por esquema y versionada con git              | store     |
 | Descubrimiento | Lectura de un sistema (Azure DevOps o Jira) que produce una propuesta de configuración, nunca un cambio | portfolio |
-| Alta           | Proceso de tres pasos (organización, descubrimiento, aceptación) que incorpora un proyecto          | portfolio |
+| Alta           | Proceso de tres pasos (organización, descubrimiento, aceptación) que incorpora un proyecto              | portfolio |
 
 (`Proyecto` ya existe en el glosario, `docs/domain/ubiquitous-language.md` línea 7; se reutiliza.)
 
 ## 4. Requirements (EARS)
 
-| ID          | Requirement                                                                                                                                                                                         |
-| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| REQ-STO-001 | When the store loads a configuration file, it shall validate it against its schema in `schemas/`; if invalid, it shall fail naming the file path and the reason.                                    |
-| REQ-STO-002 | When the store saves a file, it shall write a temporary file and rename it; if the process is cut mid-write, no partial file shall remain at the target path.                                       |
-| REQ-STO-003 | When the store saves configuration, it shall create one git commit carrying the date and the reason; two saves shall produce two commits.                                                           |
-| REQ-STO-004 | When a project is requested by name, the store shall match only an exact alias; if the name is merely similar, it shall fail without choosing one.                                                  |
-| REQ-STO-005 | The Azure DevOps transport shall set a timeout and a request identifier on every request and shall redact tokens from every log line.                                                               |
-| REQ-STO-006 | When reading work items, the Azure DevOps reader shall read them in batches and shall complete a read of 450 items.                                                                                 |
-| REQ-STO-007 | While the simulator's rate limiting is enabled, the Azure DevOps reader shall wait the `Retry-After` time on a 429 answer, read the limit headers, and complete.                                    |
-| REQ-STO-008 | The query builder shall produce the query text for a given iteration, states, types and assignee, and shall reject any filter outside that subset.                                                  |
-| REQ-STO-009 | The Jira transport shall allow only reading methods on an allow-list of routes; if a call would write, it shall fail before leaving the client (Art. VII).                                          |
-| REQ-STO-010 | The Jira reader shall walk search results page by page with `nextPageToken` and shall read issues, statuses, priorities, types, fields and sprints.                                                  |
-| REQ-STO-011 | When a response from Azure DevOps or Jira is read, the reader shall return domain models; no raw response shall cross the port.                                                                    |
-| REQ-STO-012 | When discovery runs on an Azure DevOps project, it shall propose `projects/<project>.yaml` as a difference that validates; it shall never overwrite an existing file.                                |
-| REQ-STO-013 | When discovery runs on Jira, it shall report statuses, priorities, types and fields read; the report of the simulator shall match its seed.                                                         |
-| REQ-STO-014 | The API shall expose the onboarding routes (organisation, discovery, acceptance); acceptance shall save the proposal through the store; a state not read shall never be guessed (REQ-JIR-002).    |
-| REQ-STO-015 | The console shall offer a three-step project onboarding with the difference in view; accepting a fifth project shall make it appear in the project list.                                            |
+| ID          | Requirement                                                                                                                                                                                                       |
+| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| REQ-STO-001 | When the store loads a configuration file, it shall validate it against its schema in `schemas/`; if invalid, it shall fail naming the file path and the reason.                                                  |
+| REQ-STO-002 | When the store saves a file, it shall write a temporary file and rename it; if the process is cut mid-write, no partial file shall remain at the target path.                                                     |
+| REQ-STO-003 | When the store saves configuration, it shall create one git commit carrying the date and the reason; two saves shall produce two commits.                                                                         |
+| REQ-STO-004 | When a project is requested by name, the store shall match only an exact alias; if the name is merely similar, it shall fail without choosing one.                                                                |
+| REQ-STO-005 | The Azure DevOps transport shall set a timeout and a request identifier on every request and shall redact tokens from every log line.                                                                             |
+| REQ-STO-006 | When reading work items, the Azure DevOps reader shall read them in batches and shall complete a read of 450 items.                                                                                               |
+| REQ-STO-007 | While the simulator's rate limiting is enabled, the Azure DevOps reader shall wait the `Retry-After` time on a 429 answer, read the limit headers, and complete.                                                  |
+| REQ-STO-008 | The query builder shall produce the query text for a given iteration, states, types and assignee, and shall reject any filter outside that subset.                                                                |
+| REQ-STO-009 | The Jira transport shall allow only reading methods on an allow-list of routes; if a call would write, it shall fail before leaving the client (Art. VII).                                                        |
+| REQ-STO-010 | The Jira reader shall walk search results page by page with `nextPageToken` and shall read issues, statuses, priorities, types, fields and sprints.                                                               |
+| REQ-STO-011 | When a response from Azure DevOps or Jira is read, the reader shall return domain models; no raw response shall cross the port.                                                                                   |
+| REQ-STO-012 | When discovery runs on an Azure DevOps project, it shall propose `projects/<project>.yaml` as a difference that validates; it shall never overwrite an existing file.                                             |
+| REQ-STO-013 | When discovery runs on Jira, it shall report statuses, priorities, types and fields read; the report of the simulator shall match its seed.                                                                       |
+| REQ-STO-014 | The API shall expose the onboarding routes (organisation, discovery, acceptance); acceptance shall save the proposal through the store; a state not read shall never be guessed (REQ-JIR-002).                    |
+| REQ-STO-015 | The console shall offer a three-step project onboarding with the difference in view; accepting a fifth project shall make it appear in the project list.                                                          |
 | REQ-STO-016 | When the console asks for a project summary, the API shall return it with the current sprint, and the home screen shall use it; if the API fails, the screen shall show the error with retry and no example data. |
-| REQ-STO-017 | The epic report shall list differences with the prototype and warn that V-03 awaits Alfred; real discovery shall be left to Alfred (H-07) and never run by an agent.                                |
+| REQ-STO-017 | The epic report shall list differences with the prototype and warn that V-03 awaits Alfred; real discovery shall be left to Alfred (H-07) and never run by an agent.                                              |
 
 ## 5. Acceptance criteria
 
