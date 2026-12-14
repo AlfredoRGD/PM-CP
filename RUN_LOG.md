@@ -326,3 +326,12 @@ assumptions: the session token lives only in the HTTP client's memory (a reload 
 refactors_deferred: none
 follow_ups: none
 glossary_added: none
+
+## T-API-111 — 2026-12-14T20:45Z → 2026-12-14T21:30Z — result: done
+
+commit: see git log (feat: demo-API mode in one command)
+gates: G1 ✓ G2 ✓ (147 web, 181 Python; `pnpm smoke:api` 1/1 in Chrome) G3 ✓ G4 ✓ G5 ✓ G6 ✓ (files widened by card) G7 ✓ G8 ✓
+assumptions: `pnpm demo:api` runs the simulator, the API (uvicorn on 127.0.0.1:8100) and Vite with VITE_API_URL=/api and VITE_SIMULATOR=1; Vite proxies /api to the API (no CORS opened on the API); the notice for a simulator-fed API is its own text.
+refactors_deferred: none
+follow_ups: the smoke test found a design gap in T-API-103: the simulator's guarded Azure DevOps needs a read token to answer, so the API now keeps the issuer's read token in memory per session (never returned or logged) and the reader sends it as Basic. Also touched packages/adopm_api, packages/adopm_ado and tests/py/api (T-API-103/105 areas) for that fix; reviewer to confirm. The smoke test is not in CI (needs a workflow change, protected).
+glossary_added: none

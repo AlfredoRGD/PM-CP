@@ -11,18 +11,24 @@ BEARER_PREFIX = "bearer "
 
 class SessionStore:
     def __init__(self) -> None:
-        self._tokens: set[str] = set()
+        # Session token -> the read token the simulator's issuer gave at sign-in (kept in memory
+        # only, never returned or logged); the readers use it to reach the source.
+        self._tokens: dict[str, str | None] = {}
         self._lock = threading.Lock()
 
-    def open(self) -> str:
+    def open(self, source_token: str | None = None) -> str:
         token = secrets.token_urlsafe(SESSION_TOKEN_BYTES)
         with self._lock:
-            self._tokens.add(token)
+            self._tokens[token] = source_token
         return token
 
     def close(self, token: str) -> None:
         with self._lock:
-            self._tokens.discard(token)
+            self._tokens.pop(token, None)
+
+    def source_token(self, token: str) -> str | None:
+        with self._lock:
+            return self._tokens.get(token)
 
     def is_open(self, token: str) -> bool:
         with self._lock:

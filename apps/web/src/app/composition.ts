@@ -10,10 +10,13 @@ import type { Services } from './services';
 export function chooseServices(
   apiUrl: string | undefined,
   search: string,
-  fetchFn?: typeof fetch,
+  options: { fetchFn?: typeof fetch; simulator?: boolean } = {},
 ): { services: Services; mode: AppMode } {
   if (apiUrl !== undefined && apiUrl !== '') {
-    return { services: createHttpServices(apiUrl, fetchFn), mode: { demo: false } };
+    return {
+      services: createHttpServices(apiUrl, options.fetchFn),
+      mode: { demo: false, simulator: options.simulator ?? false },
+    };
   }
   const scenario = scenarioFromUrl(search);
   return {

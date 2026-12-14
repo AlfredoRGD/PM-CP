@@ -1,8 +1,8 @@
 """Sign-in, current session and sign-out (REQ-API-008). The sign-in asks the simulator's token
 issuer (our own convention, tools/sim/tokens/app.py: POST /token {"scope": "read"} answers
-200 {"token", "scope"}) for a read token. That token only proves the issuer is reachable and
-is dropped at once: it is never stored, returned or logged. The console works with its own
-session token."""
+200 {"token", "scope"}) for a read token. The API keeps that token in memory
+only, to read the source on the session's behalf: it is never returned or logged. The console
+works with its own session token."""
 
 from http import HTTPStatus
 from typing import Any
@@ -24,14 +24,17 @@ DEMO_SESSION = {
 }
 
 
-def _issuer_accepts_read_token(issuer_url: str) -> bool:
+def _read_token_from_issuer(issuer_url: str) -> str | None:
     try:
         response = httpx.post(
             f"{issuer_url}/token", json={"scope": READ_SCOPE}, timeout=ISSUER_TIMEOUT_SECONDS
         )
     except httpx.HTTPError:
-        return False
-    return response.status_code == HTTPStatus.OK
+        return None
+    if response.status_code != HTTPStatus.OK:
+        return None
+    token = response.json().get("token")
+    return token if isinstance(token, str) and token else None
 
 
 def session_router(store: SessionStore, issuer_url: str) -> APIRouter:
@@ -39,9 +42,10 @@ def session_router(store: SessionStore, issuer_url: str) -> APIRouter:
 
     @router.post("/session")
     def sign_in() -> Any:
-        if not _issuer_accepts_read_token(issuer_url):
+        source_token = _read_token_from_issuer(issuer_url)
+        if source_token is None:
             return JSONResponse({"error": "issuer_unavailable"}, HTTPStatus.BAD_GATEWAY)
-        return {**DEMO_SESSION, "sessionToken": store.open()}
+        return {**DEMO_SESSION, "sessionToken": store.open(source_token)}
 
     @router.get("/session")
     def current() -> dict[str, object]:

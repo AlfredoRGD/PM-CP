@@ -7,7 +7,8 @@ const SESSION = {
   organization: 'Airplane Solutions',
   secondFactorDone: true,
 };
-const OPENED = { ...SESSION, sessionToken: 'session-value-1' };
+const OPENED_VALUE = 'session-value-1';
+const OPENED = { ...SESSION, sessionToken: OPENED_VALUE };
 
 function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), { status });
@@ -30,7 +31,7 @@ describe('REQ-API-013 the console signs in through the local API', () => {
 
   it('REQ-API-013 sign-out stops sending the token', async () => {
     const seen: (string | null)[] = [];
-    const fetchFn: typeof fetch = async (input, init) => {
+    const fetchFn: typeof fetch = async (_input, init) => {
       seen.push(new Headers(init?.headers).get('Authorization'));
       return init?.method === 'POST' ? json(OPENED) : json({});
     };

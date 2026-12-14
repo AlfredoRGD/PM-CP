@@ -8,6 +8,8 @@
   "scripts": {
     "dev": "pnpm --filter @consola-pm/web dev",
     "demo": "pnpm --filter @consola-pm/web dev",
+    "demo:api": "bash scripts/demo_api.sh",
+    "smoke:api": "pnpm --filter @consola-pm/web smoke:api",
     "build": "pnpm --filter @consola-pm/web build",
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --write .",

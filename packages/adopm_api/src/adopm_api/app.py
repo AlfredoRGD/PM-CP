@@ -34,6 +34,10 @@ def _needs_session(request: Request) -> bool:
     return (request.method, request.url.path) not in open_routes
 
 
+def _ado_reader(token: str | None) -> ProjectReader:
+    return AdoProjectReader(DEFAULT_ADO_URL, SEED_ORGANISATIONS, token)
+
+
 def create_app(
     sessions: SessionStore | None = None,
     issuer_url: str = DEFAULT_ISSUER_URL,
@@ -42,8 +46,7 @@ def create_app(
     app = FastAPI(title="Consola PM · API local")
     store = sessions if sessions is not None else SessionStore()
     app.include_router(session_router(store, issuer_url))
-    reader = projects or AdoProjectReader(DEFAULT_ADO_URL, SEED_ORGANISATIONS)
-    app.include_router(projects_router(reader))
+    app.include_router(projects_router(store, lambda token: projects or _ado_reader(token)))
     app.include_router(reserved_router())
 
     @app.middleware("http")

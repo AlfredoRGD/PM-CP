@@ -8,9 +8,11 @@ import pytest
 from adopm_ado.projects import AdoProjectReader
 from adopm_api.app import create_app
 from adopm_api.sessions import SessionStore
+from adopm_core.projects import ProjectsUnavailableError
 from fastapi.testclient import TestClient
 
 from tools.sim.ado.app import create_ado_server
+from tools.sim.tokens.registry import TokenRegistry
 
 ORGANISATIONS = ("org-a-ejemplo", "org-b-ejemplo")
 PROJECT_COUNT = 4
@@ -58,3 +60,16 @@ def test_REQ_API_009_a_stopped_simulator_is_an_explicit_error() -> None:
     response = signed_in(UNUSED_PORT_URL).get("/portfolio/projects")
     assert response.status_code == HTTPStatus.BAD_GATEWAY
     assert response.json() == {"error": "projects_unavailable"}
+
+
+def test_REQ_API_009_a_guarded_source_needs_the_read_token_the_session_got_at_sign_in() -> None:
+    registry = TokenRegistry()
+    ado = create_ado_server(registry)
+    url = f"http://127.0.0.1:{ado.start()}"
+    try:
+        with_token = AdoProjectReader(url, ORGANISATIONS, registry.issue("read"))
+        assert len(with_token.list_projects()) == PROJECT_COUNT
+        with pytest.raises(ProjectsUnavailableError):
+            AdoProjectReader(url, ORGANISATIONS).list_projects()
+    finally:
+        ado.stop()

@@ -123,7 +123,7 @@ notes: files: widened by Alfred (decision card cmsg_01HU1tDAaYatWy1GX5HZC9Lb4EDk
 
 ### T-API-111 — Modo demo-API: un comando y aviso visible
 
-status: todo
+status: done
 type: feature
 refs: REQ-API-014
 depends_on: T-API-110
