@@ -158,6 +158,10 @@ a:hover {
   gap: var(--space-12);
   align-items: start;
 }
+/* Beside a side panel a table gets ~640 px at 1440: let it wrap instead of hiding its last column. */
+.split .table {
+  min-width: 0;
+}
 .card {
   box-sizing: border-box;
   padding: var(--space-8);

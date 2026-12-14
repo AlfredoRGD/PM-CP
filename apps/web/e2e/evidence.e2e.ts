@@ -14,6 +14,13 @@ for (const screen of SCREENS) {
     await page.waitForLoadState('networkidle');
     // Demo adapters answer after a short delay; wait until no screen part is still loading.
     await expect(page.locator('[aria-busy="true"]')).toHaveCount(0);
+    // No table may hide columns behind a horizontal scroll at the reference width.
+    const clipped = await page.$$eval('.table-wrap', (wraps) =>
+      wraps
+        .filter((w) => w.scrollWidth > w.clientWidth + 1)
+        .map((w) => w.querySelector('table')?.getAttribute('aria-label') ?? '?'),
+    );
+    expect(clipped).toEqual([]);
     await page.screenshot({ path: `${EVIDENCE}/${screen.board}.app.png`, fullPage: true });
 
     // The boards link the design system as ds/teams/...; the copies in docs/prototype are flat.

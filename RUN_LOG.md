@@ -85,3 +85,12 @@ assumptions: Alfred's "si" (2026-12-14 09:16, project chat) answers the question
 refactors_deferred: none
 follow_ups: none
 glossary_added: none
+
+## T-UI-017 — 2026-12-14T09:27Z → 2026-12-14T09:40Z — result: done
+
+commit: (this commit)
+gates: G2 ✓ G3 ✓ G4 ✓ G5 ✓; pnpm evidence 14/14 with the new no-clipped-table check (negative control fails 2 screens as expected)
+assumptions: login chip tones follow the prototype (success / warning / neutral)
+refactors_deferred: none
+follow_ups: none
+glossary_added: none

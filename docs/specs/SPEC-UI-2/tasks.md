@@ -79,6 +79,18 @@ may_create: docs/acceptance/F1.md
 verify: every screen listed with its differences or "sin diferencias"
 notes: Items marked ✔ were checked one by one on the screenshots; the rest come from a second reviewer comparing them.
 
+### T-UI-017 — Fix the defects found in the prototype comparison
+
+status: done
+type: fix
+refs: REQ-UI-050
+depends_on: T-UI-016
+risk: low
+files: apps/web/src/shared/ui/app.css, apps/web/src/access/ui/LoginPage.tsx, apps/web/e2e/
+may_create:
+verify: pnpm evidence (fails if a table hides columns at 1440 px)
+notes: From docs/acceptance/F1.md "Fallos". Added after Alfred's "continúa con el desarrollo" (2026-12-14 09:25) following the stated next step. Negative control: without the CSS fix the new evidence check fails on "Trabajo candidato" and "Tareas propuestas".
+
 ## Analyze report
 
 | REQ                | Tasks              |
