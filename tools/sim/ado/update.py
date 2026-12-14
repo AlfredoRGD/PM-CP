@@ -10,12 +10,21 @@ is known to answer; not on the page), an unsupported operation or path answers 4
 item 404, and the patch is atomic (any failure leaves the item unchanged). Relations follow the
 page's samples: add at /relations/-, remove at /relations/{index}, change a comment at
 /relations/{index}/attributes/comment. Every accepted patch appends a revision, relation changes
-included. The simulator does not create the inverse link on the target item."""
+included. The simulator does not create the inverse link on the target item.
+
+Validate-only (REQ-SIM-006): the query parameter `validateOnly` "Indicate if you only want to
+validate the changes without saving the work item"; the sample says the title is not patched and
+Rev not increased https://learn.microsoft.com/en-us/rest/api/azure/devops/wit/work-items/update?view=azure-devops-rest-7.1
+The page documents no errors and its sample returns the unchanged item. Supuestos documentados:
+validate-only runs the same checks as a real update (revision guard, patch, state transitions)
+and answers the would-be item without saving it; a forbidden state transition answers 400 with
+a message, in both modes."""
 
 import json
 import re
 from typing import Any
 
+from tools.sim.ado.metadata import TransitionRules, transition_error
 from tools.sim.ado.state import AdoState, Fields, WorkItem
 from tools.sim.common import HTTP_NOT_FOUND, HTTP_OK, Request, Response, SimServer
 
@@ -105,7 +114,20 @@ def work_item_body(item: WorkItem, request: Request, org: str) -> dict[str, Any]
     }
 
 
-def register(server: SimServer, state: AdoState) -> None:
+STATE_FIELD = "System.State"
+TYPE_FIELD = "System.WorkItemType"
+
+
+def _check_transition(rules: TransitionRules, item: WorkItem, fields: Fields) -> None:
+    old, new = item.fields.get(STATE_FIELD), fields.get(STATE_FIELD)
+    if old is None or new is None:
+        return
+    message = transition_error(rules, str(item.fields[TYPE_FIELD]), str(old), str(new))
+    if message:
+        raise _bad(message)
+
+
+def register(server: SimServer, state: AdoState, rules: TransitionRules) -> None:
     def find(match: re.Match[str]) -> WorkItem | None:
         project = state.project(match["org"], match["project"])
         return project.items.get(int(match["id"])) if project else None
@@ -123,10 +145,14 @@ def register(server: SimServer, state: AdoState) -> None:
         try:
             ops = json.loads(request.body or b"[]")
             fields, relations = apply_patch(item.fields, item.relations, item.rev, ops)
+            _check_transition(rules, item, fields)
         except json.JSONDecodeError as error:
             return Response(HTTP_BAD_REQUEST, {"message": str(error)})
         except PatchError as error:
             return Response(error.status, {"message": str(error)})
+        if request.query.get("validateOnly", "").lower() == "true":
+            preview = WorkItem(item.id, [*item.revisions, fields], relations)
+            return Response(HTTP_OK, work_item_body(preview, request, match["org"]))
         item.revisions.append(fields)
         item.relations = relations
         return Response(HTTP_OK, work_item_body(item, request, match["org"]))

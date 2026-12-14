@@ -11,6 +11,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
+from urllib.parse import parse_qsl
 
 LOOPBACK = "127.0.0.1"
 HTTP_METHODS = ("GET", "POST", "PUT", "PATCH", "DELETE")
@@ -32,6 +33,8 @@ class Request:
     path: str
     headers: dict[str, str]
     body: bytes
+    # Parsed query parameters (validateOnly, api-version); `path` never carries them.
+    query: dict[str, str] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -135,6 +138,7 @@ class SimServer:
                     self.path.split("?")[0],
                     {key.lower(): value for key, value in self.headers.items()},
                     self.rfile.read(length),
+                    dict(parse_qsl(self.path.partition("?")[2])),
                 )
                 response = sim._answer(request)
                 if response is None:
