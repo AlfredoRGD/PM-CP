@@ -131,6 +131,7 @@ risk: medium
 files: package.json, scripts/, tests/
 may_create:
 verify: pnpm test:req REQ-API-014
+notes: packages/adopm_api/, packages/adopm_ado/, tests/py/api/ and apps/web/src/app/ added to files: by Alfred (decision card cmsg_01HU1tDAaYatWy1GX5HZC9Lb8Fyze3aWNUvSNfWzMxXQjm, "Confirmar"): per-session read token kept in memory.
 
 ### T-API-112 — Evidencia y accesibilidad contra la API
 

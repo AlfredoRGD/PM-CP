@@ -17,7 +17,7 @@ _Updated: 2026-12-14 · by: Claude (session https://claude.ai/code/session_01Xkw
 ## Owner view (Alfred)
 
 - To see it: `pnpm install && pnpm dev` → http://127.0.0.1:5173/?sesion=1 (add `&escenario=token-caducado` to see an expired Jira token).
-- Decisions waiting on you: confirm the T-API-111 changes outside files: (per-session read token, adopm_api/adopm_ado); review/merge PR #5 (E0); ADR-0002..0004; Conformar accumulated-hours definition (docs/acceptance/F1.md); delete resolved BLOCKED entries.
+- Decisions waiting on you: review/merge PR #8 (E2, stacked on #6, #5) and PR #5 (E0); ADR-0002..0004; Conformar accumulated-hours definition (docs/acceptance/F1.md); delete resolved BLOCKED entries.
 
 ## Do not
 
