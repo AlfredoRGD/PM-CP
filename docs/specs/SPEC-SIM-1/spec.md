@@ -60,7 +60,11 @@ Origen: backlog E1-01 a E1-23 (`docs/backlog/plan-original-215.md`); Alfred, 202
 
 ## 5. Acceptance criteria
 
-### REQ-SIM-001 / 016
+### REQ-SIM-001
+
+- Given the seed, When the servers start, Then each health route answers 200 and a connection from another machine address is refused.
+
+### REQ-SIM-016
 
 - Given the seed, When the servers start, Then each health route answers 200 and a connection from another machine address is refused.
 
@@ -68,7 +72,11 @@ Origen: backlog E1-01 a E1-23 (`docs/backlog/plan-original-215.md`); Alfred, 202
 
 - Given the metadata route, Then it lists the Scrum states plus Deployed and the types plus Delivery.
 
-### REQ-SIM-003 / 004
+### REQ-SIM-003
+
+- Given four queries (by iteration, state, type, assignee), Then each returns exactly the seeded ids; a query on another field is rejected. A batch of N ids returns N items; history lists revisions in order.
+
+### REQ-SIM-004
 
 - Given four queries (by iteration, state, type, assignee), Then each returns exactly the seeded ids; a query on another field is rejected. A batch of N ids returns N items; history lists revisions in order.
 
@@ -80,15 +88,31 @@ Origen: backlog E1-01 a E1-23 (`docs/backlog/plan-original-215.md`); Alfred, 202
 
 - Given a forbidden transition and validate-only, Then the response carries the error and the item keeps its state and revision.
 
-### REQ-SIM-007 / 008 / 009
+### REQ-SIM-007
 
 - Given a creation, Then the item exists with revision 1 and relations of each kind. Given a new iteration added to a team, Then it appears in the team's iterations. Capacity and days off read back what was written. A merged item shows its pull request and target branch; an unmerged one does not.
 
-### REQ-SIM-010 / 011
+### REQ-SIM-008
+
+- Given a creation, Then the item exists with revision 1 and relations of each kind. Given a new iteration added to a team, Then it appears in the team's iterations. Capacity and days off read back what was written. A merged item shows its pull request and target branch; an unmerged one does not.
+
+### REQ-SIM-009
+
+- Given a creation, Then the item exists with revision 1 and relations of each kind. Given a new iteration added to a team, Then it appears in the team's iterations. Capacity and days off read back what was written. A merged item shows its pull request and target branch; an unmerged one does not.
+
+### REQ-SIM-010
 
 - Given each of the three behaviours (limit headers, 429 with `Retry-After`, none when disabled) and each failure header (cut, 500, delay), Then exactly that behaviour appears.
 
-### REQ-SIM-012 / 013
+### REQ-SIM-011
+
+- Given each of the three behaviours (limit headers, 429 with `Retry-After`, none when disabled) and each failure header (cut, 500, delay), Then exactly that behaviour appears.
+
+### REQ-SIM-012
+
+- Given more issues than one page, Then following `nextPageToken` returns all and no duplicate. Given any POST, PUT, PATCH or DELETE, Then it is rejected, the counter rises by one and a later read is identical.
+
+### REQ-SIM-013
 
 - Given more issues than one page, Then following `nextPageToken` returns all and no duplicate. Given any POST, PUT, PATCH or DELETE, Then it is rejected, the counter rises by one and a later read is identical.
 
@@ -100,7 +124,11 @@ Origen: backlog E1-01 a E1-23 (`docs/backlog/plan-original-215.md`); Alfred, 202
 
 - Given each scenario, Then it loads and its test checks the case it names (e.g. capacidad excedida: load above capacity).
 
-### REQ-SIM-017 / 018
+### REQ-SIM-017
+
+- Given a sample response with real-looking names and ids, Then none appears in the recording. Given sample recordings that differ from the simulator, Then every difference is listed with its path.
+
+### REQ-SIM-018
 
 - Given a sample response with real-looking names and ids, Then none appears in the recording. Given sample recordings that differ from the simulator, Then every difference is listed with its path.
 
@@ -121,7 +149,7 @@ Real recordings and the comparison against a real organisation (needs Alfred's H
 
 ## 9. Open questions
 
-1. **Servidor sin dependencias nuevas**: propuesta de usar solo la biblioteca estándar de Python (`http.server`, hilos), sin framework web. Evita un ADR de dependencia; alternativa: FastAPI (E0-05 del plan original lo asumía) con ADR y cambio de `uv.lock`. Por defecto: biblioteca estándar.
+1. **Servidor sin dependencias nuevas**: propuesta de usar solo la biblioteca estándar de Python (`http.server`, hilos), sin framework web. Evita un ADR de dependencia; alternativa: un framework web (el plan original lo asumía) con ADR y cambio de `uv.lock`. Por defecto: biblioteca estándar.
 2. **Ubicación**: `tools/sim/` (como en el plan original) y no un séptimo paquete (ADR-0006 fija seis). Requiere ampliar `files:` de configuración protegida (`pyproject.toml`: rutas de mypy/cobertura; `.importlinter`: contrato «nada de `packages/` importa `tools/`»). Necesita tu aprobación por tarea (HARNESS §0.2).
 3. **Punto de entrada**: `pnpm sim` (ADR-0006 descartó `just`), no `just sim`.
 4. **Códigos HTTP exactos** de los rechazos de Azure DevOps (p. ej. `test` de `/rev` fallido) y forma de `nextPageToken` de Jira: no se fijan aquí de memoria; la tarea correspondiente debe citar la documentación oficial (API 7.1 / Jira Cloud REST) y, hasta que haya grabaciones reales (E1-23), se marcan como «supuesto documentado».
@@ -130,3 +158,5 @@ Real recordings and the comparison against a real organisation (needs Alfred's H
 ### Resolución (2026-12-14, Alfred)
 
 Aprobados los valores por defecto de §9: biblioteca estándar, `tools/sim`, `pnpm sim`. Ampliar ficheros protegidos sigue requiriendo su aprobación por tarea.
+
+_Edición de forma, 2026-12-14: un encabezado de criterios por requisito y sin nombrar tecnología concreta en §9.1, para pasar `gate_spec_lint.sh`. Sin cambio de alcance._

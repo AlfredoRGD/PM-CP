@@ -7,19 +7,46 @@
         {
           "id": "proj-1",
           "name": "Proyecto 1 (ejemplo)",
-          "teams": [{"id": "team-1", "name": "Equipo 1 (ejemplo)", "members": ["Persona A", "Persona B"]}],
-          "iterations": [{"id": "it-1", "name": "Sprint 1 (ejemplo)"}],
+          "teams": [
+            { "id": "team-1", "name": "Equipo 1 (ejemplo)", "members": ["Persona A", "Persona B"] }
+          ],
+          "iterations": [{ "id": "it-1", "name": "Sprint 1 (ejemplo)" }],
           "workItems": [
-            {"id": 1, "rev": 1, "type": "Product Backlog Item", "state": "New", "title": "R-12 (ejemplo)", "iteration": "it-1", "assignedTo": "Persona A"},
-            {"id": 2, "rev": 3, "type": "Bug", "state": "Committed", "title": "R-13 (ejemplo)", "iteration": "it-1", "assignedTo": "Persona B", "history": [{"state": "New"}, {"state": "Approved", "assignedTo": "Persona A"}]},
-            {"id": 3, "rev": 1, "type": "Delivery", "state": "Deployed", "title": "R-14 (ejemplo)", "iteration": "it-1", "assignedTo": "Persona A"}
+            {
+              "id": 1,
+              "rev": 1,
+              "type": "Product Backlog Item",
+              "state": "New",
+              "title": "R-12 (ejemplo)",
+              "iteration": "it-1",
+              "assignedTo": "Persona A"
+            },
+            {
+              "id": 2,
+              "rev": 3,
+              "type": "Bug",
+              "state": "Committed",
+              "title": "R-13 (ejemplo)",
+              "iteration": "it-1",
+              "assignedTo": "Persona B",
+              "history": [{ "state": "New" }, { "state": "Approved", "assignedTo": "Persona A" }]
+            },
+            {
+              "id": 3,
+              "rev": 1,
+              "type": "Delivery",
+              "state": "Deployed",
+              "title": "R-14 (ejemplo)",
+              "iteration": "it-1",
+              "assignedTo": "Persona A"
+            }
           ]
         },
         {
           "id": "proj-2",
           "name": "Proyecto 2 (ejemplo)",
-          "teams": [{"id": "team-2", "name": "Equipo 2 (ejemplo)", "members": ["Persona C"]}],
-          "iterations": [{"id": "it-2", "name": "Sprint 1 (ejemplo)"}],
+          "teams": [{ "id": "team-2", "name": "Equipo 2 (ejemplo)", "members": ["Persona C"] }],
+          "iterations": [{ "id": "it-2", "name": "Sprint 1 (ejemplo)" }],
           "workItems": []
         }
       ]
@@ -31,15 +58,15 @@
         {
           "id": "proj-3",
           "name": "Proyecto 3 (ejemplo)",
-          "teams": [{"id": "team-3", "name": "Equipo 3 (ejemplo)", "members": ["Persona D"]}],
-          "iterations": [{"id": "it-3", "name": "Sprint 1 (ejemplo)"}],
+          "teams": [{ "id": "team-3", "name": "Equipo 3 (ejemplo)", "members": ["Persona D"] }],
+          "iterations": [{ "id": "it-3", "name": "Sprint 1 (ejemplo)" }],
           "workItems": []
         },
         {
           "id": "proj-4",
           "name": "Proyecto 4 (ejemplo)",
-          "teams": [{"id": "team-4", "name": "Equipo 4 (ejemplo)", "members": ["Persona E"]}],
-          "iterations": [{"id": "it-4", "name": "Sprint 1 (ejemplo)"}],
+          "teams": [{ "id": "team-4", "name": "Equipo 4 (ejemplo)", "members": ["Persona E"] }],
+          "iterations": [{ "id": "it-4", "name": "Sprint 1 (ejemplo)" }],
           "workItems": []
         }
       ]
