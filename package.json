@@ -22,6 +22,7 @@
     "check": "pnpm format:check && pnpm lint && pnpm types && pnpm arch && pnpm test && bash scripts/gate_no_suppress.sh && pnpm check:py",
     "evidence": "pnpm --filter @consola-pm/web evidence",
     "a11y": "pnpm --filter @consola-pm/web a11y",
+    "hooks:install": "bash scripts/install-hooks.sh",
     "test:py": "uv run pytest",
     "check:py": "uv run ruff format --check . && uv run ruff check . && uv run mypy && uv run pytest && uv run coverage report --include='packages/adopm_core/*' --fail-under=90"
   },

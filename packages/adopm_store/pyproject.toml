@@ -3,7 +3,10 @@ name = "adopm-store"
 version = "0.1.0"
 description = "Configuración local y sus esquemas"
 requires-python = ">=3.13"
-dependencies = []
+dependencies = ["jsonschema>=4.25", "pyyaml>=6"]
+
+[project.scripts]
+adopm = "adopm_store.cli:main"
 
 [build-system]
 requires = ["uv_build>=0.11,<0.12"]

@@ -209,3 +209,30 @@ glossary_added: none
 
 commit: a41feca
 gates: G8 ✓ — PR #5 gates job green on a41feca, including "Python install" (`uv sync --locked`) and "Python checks" (`pnpm check:py`); evidence-a11y green.
+
+## T-PY-006 — 2026-12-14T17:36Z → 2026-12-14T17:50Z — result: done
+
+commit: (this commit)
+gates: G0 ✓ G1 ✗ (process: test and code written in the same pass, no recorded red run; negative control present: invalid example must report its field) G2 ✓ G3 ✓ G4 ✓ G5 ✓ (ADR-0007 accepted) G6 ✓ G7 ✓ G8 ✓
+assumptions: schema chosen by file name/folder (SPEC-PY-2 §9, plan); jsonschema/pyyaml runtime deps per ADR-0007
+refactors_deferred: none
+follow_ups: none
+glossary_added: none
+
+## T-PY-007 — 2026-12-14T17:52Z → 2026-12-14T18:10Z — result: done
+
+commit: (this commit)
+gates: G0 ✓ G1 ✓ (8 of 10 tests failed before the hooks existed; the 2 acceptance cases passed trivially) G2 ✓ G3 ✓ G4 ✓ G5 ✓ (ADR-0007) G6 ✓ G7 ✓ G8 ✓
+assumptions: native hooks under scripts/githooks (SPEC-PY-2 §9, approved); pre-push runs `pnpm check` (REQ-PY-009); suppression scan uses BASE_REF=HEAD so only the commit's changes count; tests stand in a fake `pnpm` for the push so the full check does not recurse.
+refactors_deferred: none
+follow_ups: pre-commit scans (secrets, suppression) look at the whole working tree, not only staged files, and the validator reads the working copy of partially staged files; the prettier path has no seeded test; a malformed YAML/JSON file raises a traceback in the pre-commit validator instead of a clean message (REQ-PY-008 does not ask); scripts/gate_no_suppress.sh would flag any test string containing a marker, so tests build it in two parts.
+glossary_added: none
+
+## T-PY-008 — 2026-12-14T17:48Z → 2026-12-14T18:00Z — result: done
+
+commit: (this commit)
+gates: G0 ✓ G1 ✓ (test_init.py failed at collection before cli.py existed) G2 ✓ G3 ✓ G4 ✓ G5 ✓ (ADR-0007) G6 ✓ G7 ✓ G8 ✓
+assumptions: template limited to files valid while empty (SPEC-PY-2 §9, Alfred's card cmsg_01HU1tDAaYatWy1GX5HZC9LbNpK6QqAC74MzRXVJmUJbrd); command `adopm` declared in adopm_store (ADR-0007); folders keep a `.gitkeep`.
+refactors_deferred: none
+follow_ups: `adopm init` on a path that is an existing file raises NotADirectoryError (not in spec); `.import_linter_cache/` is not git-ignored and trips `prettier --check .` if `check:py` runs before it (gitignore not in any task's files).
+glossary_added: none

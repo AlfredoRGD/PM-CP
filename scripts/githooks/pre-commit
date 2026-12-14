@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# REQ-PY-007/008: fast checks on the staged files. Tools come from the repository this hook
+# belongs to; the files judged are those staged in the repository where git runs.
+set -euo pipefail
+tools=$(cd "$(dirname "$(readlink -f "$0")")/../.." && pwd)
+mapfile -t staged < <(git diff --cached --name-only --diff-filter=ACMR)
+[ "${#staged[@]}" -gt 0 ] || exit 0
+pick() { printf '%s\n' "${staged[@]}" | grep -E "$1" || true; }
+
+fail() { echo "pre-commit: $1 failed"; exit 1; }
+
+mapfile -t py < <(pick '\.py$')
+if [ "${#py[@]}" -gt 0 ]; then
+  uv run --project "$tools" ruff format --check -- "${py[@]}" || fail "format"
+  uv run --project "$tools" ruff check -- "${py[@]}" || fail "lint"
+fi
+mapfile -t web < <(pick '\.(ts|tsx|js|json|md|ya?ml|css)$')
+if [ "${#web[@]}" -gt 0 ]; then
+  pnpm --dir "$tools" exec prettier --check "${web[@]/#/$PWD/}" || fail "format"
+fi
+bash "$tools/scripts/secret_scan.sh" || fail "secrets"
+BASE_REF=HEAD bash "$tools/scripts/gate_no_suppress.sh" || fail "suppression"
+uv run --project "$tools" python "$tools/scripts/validate_config.py" "${staged[@]}" || fail "configuration"

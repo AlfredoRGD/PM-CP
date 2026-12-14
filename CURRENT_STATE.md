@@ -9,7 +9,7 @@ _Updated: 2026-12-14 · by: Claude (session https://claude.ai/code/session_01Xkw
 - 139 unit/UI tests and 41 Python tests; `pnpm evidence` 14/14, `pnpm a11y` 13/13 (CI job evidence-a11y).
 - Open: BLOCKED entries T-UI-012, T-UI-015, T-API-002, T-API-003, T-API-004 are resolved by Alfred's cards and wait for him to delete them. ADR-0002/0003/0004 still proposed.
 - Gate script defects (human to fix): gate_trace.sh looks in root `src/`; gate_scope.sh counts co-located tests in the budget.
-- E0 left for the next spec: inventory of earlier adopm code (E0-01, needs H-03), pre-commit/pre-push hooks (E0-09/10), `adopm init` (E0-25).
+- SPEC-PY-2 (approved 2026-12-14, ADR-0007 accepted) done on claude/project-thread-ftn9jz, stacked on PR #5: validator for configuration files, native Git hooks in scripts/githooks (install with `pnpm hooks:install`), `adopm init <folder>` (creates folders, fieldmap.yaml, pending.yaml). E0 left: inventory of earlier adopm code (E0-01, needs H-03).
 - Next: E1 simulator (docs/backlog/BACKLOG.md), then E2 API, which must pass the port contracts, docs/golden and docs/api/openapi.json. The Estado column in BACKLOG.md is out of date (F1–F3 done).
 
 ## Owner view (Alfred)
