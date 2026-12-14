@@ -161,7 +161,7 @@ verify: pnpm test:py -k REQ_SIM_013
 
 ### T-SIM-014 — Emisor de tokens de lectura y escritura
 
-status: todo
+status: done
 type: feature
 refs: REQ-SIM-014
 depends_on: T-SIM-005
@@ -169,10 +169,11 @@ risk: low
 files: tools/sim/tokens/, tools/sim/common.py, tests/py/sim/
 may_create:
 verify: pnpm test:py -k REQ_SIM_014
+notes: tools/sim/ado/app.py added to files: (token wiring), by Alfred (decision card cmsg_01HU1tDAaYatWy1GX5HZC9LbWtS5ZNWL48cgco4wSiaCKA, "Sí, aceptar y registrar").
 
 ### T-SIM-015 — Escenarios con nombre
 
-status: todo
+status: done
 type: feature
 refs: REQ-SIM-015
 depends_on: T-SIM-003, T-SIM-011
@@ -180,6 +181,7 @@ risk: low
 files: tools/sim/scenarios/, tests/py/sim/
 may_create:
 verify: pnpm test:py -k REQ_SIM_015
+notes: tools/sim/seed/**init**.py and tools/sim/jira/app.py added to files: (optional seed override), by Alfred (decision card cmsg_01HU1tDAaYatWy1GX5HZC9LbWtS5ZNWL48cgco4wSiaCKA, "Sí, aceptar y registrar").
 
 ### T-SIM-016 — Arranque conjunto (pnpm sim)
 

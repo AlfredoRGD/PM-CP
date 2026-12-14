@@ -254,3 +254,12 @@ assumptions: `pnpm sim` (ADR default); ports 8101/8102/8103; forbidden transitio
 refactors_deferred: `JiraServer.start` override can use `Request.query` now (outside any task's files).
 follow_ups: `tools/` not in coverage `source`; T-SIM-014 and T-SIM-015 touched ado/app.py, seed/**init**.py and jira/app.py outside files: (approval requested).
 glossary_added: none
+
+## T-SIM-014, 015 — 2026-12-14T18:00Z → 2026-12-14T18:25Z — result: done
+
+commits: d239e1a (014) 05b6316 (014, health route) be721fb (015) f12cebf (format) plus the secret-scan fixture rename
+gates: G0 ✓ G2 ✓ (149 Python tests) G3 ✓ G4 ✓ G5 ✓ (`pnpm secrets` false positive on a test literal renamed) G6 ✓ (wiring files approved by card cmsg_01HU1tDAaYatWy1GX5HZC9LbWtS5ZNWL48cgco4wSiaCKA) G7 ✓ G8 ✓
+assumptions: tokens are fake `secrets.token_urlsafe` values valid only inside the simulator; 401 unknown token, 403 read token on a change ("supuesto documentado"); scenarios are overlays on the base seed, kebab-case names as in the web demo.
+refactors_deferred: none
+follow_ups: none new
+glossary_added: Simulador, Semilla, Escenario, Fallo provocado, Grabación anonimizada (proposed in SPEC-SIM-1 §3; not yet appended to the glossary)

@@ -37,6 +37,11 @@ Shared vocabulary for conversation (Spanish, as the user speaks), specs, tests a
 | Etapa requerida          | Stage a plan must be in for the next step of the write rail (canary, rest)                      | change-plan | `RailStep`, `canRun`               | no          |
 | Núcleo                   | Python half that holds the rules, the readers and the write rail                                | core        | `adopm_core` … `adopm_api`         | no          |
 | Esquema                  | Definition of the valid shape of a configuration file                                           | core        | `schemas/<kind>.schema.json`       | no          |
+| Simulador                | Local servers imitating Azure DevOps, Jira and a token issuer with fictitious data              | core        | `tools/sim`                        | no          |
+| Semilla                  | Fictitious data set the simulator starts from                                                   | core        | `tools/sim/seed`                   | no          |
+| Escenario                | Named seed overlay reproducing a demo case (sprint a medias, parejas dudosas, …)                | core        | `tools/sim/scenarios`              | no          |
+| Fallo provocado          | Error (cut, 500, delay, 429) the simulator gives on demand by a test header                     | core        | `x-sim-fail`                       | no          |
+| Grabación anonimizada    | Recorded response with names and identifiers replaced                                           | core        | `tools/record.py`                  | no          |
 | Acción manual Jira       | A Jira change the user makes by hand; Jira is read-only                                         | jira-link   | `manualJira`                       | no          |
 
 Forbidden synonyms:
