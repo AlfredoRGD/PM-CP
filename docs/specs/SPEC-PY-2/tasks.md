@@ -36,7 +36,7 @@ notes: ganchos nativos (spec §9.1). package.json añade `hooks:install`; requie
 
 ### T-PY-008 — `adopm init`
 
-status: todo
+status: done
 type: architecture
 adr: ADR-0007
 refs: REQ-PY-011, REQ-PY-012

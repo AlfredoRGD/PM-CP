@@ -87,3 +87,4 @@ Inventario del código previo de `adopm` (E0-01, necesita H-03). Cualquier regla
 
 - Ninguna. Alfred aprobó la spec el 2026-12-14 con ganchos nativos de Git (sin dependencia nueva ni ADR), `adopm init` en `adopm_store` y la inclusión de `package.json`, `pyproject.toml` y `uv.lock` en `files:` solo de estas tareas (ver `approved_by`).
 - Si un esquema no admite el fichero vacío de la plantilla de `adopm init`, es [NEEDS CLARIFICATION] de T-PY-008: parar y preguntar.
+- Resuelta por Alfred (tarjeta cmsg_01HU1tDAaYatWy1GX5HZC9LbNpK6QqAC74MzRXVJmUJbrd): como el diccionario (exige tipo de pareja) y los enlaces (exigen proyecto) no pueden ir vacíos, `adopm init` crea solo las carpetas `tenants/`, `projects/`, `plans/`, `audit/` y los ficheros vacíos válidos `fieldmap.yaml` y `pending.yaml`; las funciones que los usan crean el diccionario y los enlaces (E7).

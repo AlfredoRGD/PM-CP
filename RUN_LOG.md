@@ -227,3 +227,12 @@ assumptions: native hooks under scripts/githooks (SPEC-PY-2 §9, approved); pre-
 refactors_deferred: none
 follow_ups: pre-commit scans (secrets, suppression) look at the whole working tree, not only staged files, and the validator reads the working copy of partially staged files; the prettier path has no seeded test; a malformed YAML/JSON file raises a traceback in the pre-commit validator instead of a clean message (REQ-PY-008 does not ask); scripts/gate_no_suppress.sh would flag any test string containing a marker, so tests build it in two parts.
 glossary_added: none
+
+## T-PY-008 — 2026-12-14T17:48Z → 2026-12-14T18:00Z — result: done
+
+commit: (this commit)
+gates: G0 ✓ G1 ✓ (test_init.py failed at collection before cli.py existed) G2 ✓ G3 ✓ G4 ✓ G5 ✓ (ADR-0007) G6 ✓ G7 ✓ G8 ✓
+assumptions: template limited to files valid while empty (SPEC-PY-2 §9, Alfred's card cmsg_01HU1tDAaYatWy1GX5HZC9LbNpK6QqAC74MzRXVJmUJbrd); command `adopm` declared in adopm_store (ADR-0007); folders keep a `.gitkeep`.
+refactors_deferred: none
+follow_ups: `adopm init` on a path that is an existing file raises NotADirectoryError (not in spec); `.import_linter_cache/` is not git-ignored and trips `prettier --check .` if `check:py` runs before it (gitignore not in any task's files).
+glossary_added: none
