@@ -20,7 +20,7 @@ notes: ADR-0006
 
 ### T-PY-002 — Single check with format, lint, strict types and tests
 
-status: todo
+status: done
 type: architecture
 refs: REQ-PY-002, REQ-PY-004
 depends_on: T-PY-001

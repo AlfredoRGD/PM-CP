@@ -156,3 +156,12 @@ assumptions: six packages and uv workspace per ADR-0006 (accepted); root is a no
 note: the task's `verify:` (`pnpm test:py`) needs the package.json script that T-PY-002 adds; verified with `uv run pytest tests/py` meanwhile.
 follow_ups: none
 glossary_added: Núcleo, Esquema (in spec §3; added to the glossary with T-PY-004)
+
+## T-PY-002 — 2026-12-14T13:05Z → 2026-12-14T13:35Z — result: done
+
+commit: (this commit)
+gates: G0 ✓ G1 ✓ (no REQ-PY-002/004 test before) G2 ✓ (`pnpm check`: 139 web tests + 18 Python tests) G4 ✓ G5 ✓ (secrets clean; dev tools under ADR-0006: ruff, mypy, pytest-cov; uv.lock in files: by Alfred's card) G6 ✓ G7 ✓
+assumptions: one entry point `pnpm check` chains `pnpm check:py` (ADR-0006); seeded-error proofs run each tool isolated in a temporary folder (plan.md) and a test pins the exact steps of `check:py`, including the adopm_core 90 % floor.
+reviewer: first pass FAIL (REQ-PY-004 test could pass without pytest-cov; no passing counterpart for the failing-test proof; check:py chain untested; per-package coverage untested; decision edit mixed into the feature commit) — all fixed; decision recorded in its own commit; unused hypothesis dropped until a task uses it.
+follow_ups: `test:py` script added here (T-PY-001's verify: named it). AGENTS §7 "params ≤ 3" is not enforced in Python (ruff PLR0913 default 5).
+glossary_added: none

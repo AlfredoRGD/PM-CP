@@ -16,7 +16,9 @@ def test_REQ_PY_001_each_core_package_imports(name: str) -> None:
 
 
 def test_REQ_PY_001_workspace_members_are_exactly_the_six_packages() -> None:
-    found = sorted(p.name for p in (ROOT / "packages").iterdir() if (p / "pyproject.toml").is_file())
+    found = sorted(
+        p.name for p in (ROOT / "packages").iterdir() if (p / "pyproject.toml").is_file()
+    )
     assert found == sorted(PACKAGES)
 
 
