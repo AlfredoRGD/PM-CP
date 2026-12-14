@@ -198,8 +198,8 @@ class JiraHandlers:
         return Response(HTTP_OK, found)
 
 
-def create_jira_server() -> JiraServer:
-    handlers = JiraHandlers(load_jira_seed())
+def create_jira_server(seed: dict[str, Any] | None = None) -> JiraServer:
+    handlers = JiraHandlers(seed if seed is not None else load_jira_seed())
     server = JiraServer()
     server.route("GET", r"/health", health)
     server.route("GET", rf"/rest/api/3/myself{QUERY}", handlers.myself)

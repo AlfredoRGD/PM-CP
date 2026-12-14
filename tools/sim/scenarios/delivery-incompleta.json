@@ -1,0 +1,30 @@
+{
+  "ado": {
+    "organisations": [
+      {
+        "id": "org-a",
+        "projects": [
+          {
+            "id": "proj-1",
+            "workItems": [
+              { "id": 30, "type": "Product Backlog Item", "state": "Deployed", "title": "Alta de aerolíneas (ejemplo)", "iteration": "it-1", "assignedTo": "Persona A" },
+              { "id": 31, "type": "Product Backlog Item", "state": "Committed", "title": "Baja de aerolíneas (ejemplo)", "iteration": "it-1", "assignedTo": "Persona B" },
+              { "id": 32, "type": "Bug", "state": "Done", "title": "Fallo en el alta (ejemplo)", "iteration": "it-1", "assignedTo": "Persona A" }
+            ],
+            "pullRequests": [
+              {
+                "id": 103,
+                "repository": { "id": "repo-1", "name": "Repo 1 (ejemplo)" },
+                "title": "Entrega R-20 (ejemplo)",
+                "status": "completed",
+                "sourceRefName": "refs/heads/feature/r-20",
+                "targetRefName": "refs/heads/main",
+                "workItems": [30, 31, 32]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
