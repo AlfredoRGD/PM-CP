@@ -184,12 +184,13 @@ Real credentials and real boards (E3, H-05/H-06/H-08). Readers beyond what plan 
 
 ## 8. Clarifications
 
-| Date | Question | Answer | By  |
-| ---- | -------- | ------ | --- |
+| Date       | Question                                                                  | Answer                                                                                                         | By               |
+| ---------- | ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ---------------- |
+| 2026-12-14 | Trinquete (E5-22): ¿qué significa «no admite escritura hasta la tercera»? | Lectura (a): las dos primeras aplicaciones, paso a paso y supervisadas; desde la tercera rige canario + resto. | Alfred (tarjeta) |
 
 ## 9. Open questions
 
-1. **[NEEDS CLARIFICATION] Trinquete (E5-22)**: «un proyecto nuevo no admite escritura hasta la tercera» es contradictorio si toda aplicación es escritura. Lecturas: (a) las dos primeras aplicaciones exigen confirmación paso a paso (supervisadas) y desde la tercera rige canario + resto; (b) la escritura queda desactivada hasta tres ensayos en simulador. Propuesta por defecto: (a), contador por proyecto en el almacén, ligado a `write_enabled`. Bloquea T-WRI-019 y REQ-WRI-017.
+1. **Resuelta por Alfred (tarjeta cmsg_01HU1tDAaYatWy1GX5HZC9LbE8oVFpwhazoK4VSRwCQaKY, lectura (a))** Trinquete (E5-22)**: «un proyecto nuevo no admite escritura hasta la tercera» es contradictorio si toda aplicación es escritura. Lecturas: (a) las dos primeras aplicaciones exigen confirmación paso a paso (supervisadas) y desde la tercera rige canario + resto; (b) la escritura queda desactivada hasta tres ensayos en simulador. Propuesta por defecto: (a), contador por proyecto en el almacén, ligado a `write_enabled`. Bloquea T-WRI-019 y REQ-WRI-017.
 2. **Modelos de ítem/iteración**: E2-02 no los creó. Propuesta: tipos mínimos de cada paso dentro de `adopm_core/rail_steps.py`; E4 podrá sustituirlos por los modelos completos sin cambiar el contrato.
 3. **Dónde vive el registro**: `audit.jsonl` en el directorio de datos del almacén (`adopm_store` está vacío). Propuesta: ruta configurable y directorio temporal en pruebas; formato y SHA-256 (biblioteca estándar) fijados en un ADR (T-WRI-001). Hay que ampliar `schemas/audit.schema.json` (hoy sin campos de huella entre los obligatorios) en SPEC-PY-1.
 4. **Progreso por eventos (E5-24)**: propuesta de Server-Sent Events sobre el marco ya elegido (ADR-0008) sin dependencia nueva; alternativa: sondeo de `GET /plans/{id}`. El contrato actual solo tiene `change-plan.runCanary` y `applyRest` sin canal de eventos.

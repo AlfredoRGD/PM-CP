@@ -1,8 +1,8 @@
 # ADR-0011 — Audit log format and hash chain (E5)
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-14
-- Deciders: Alfred (pending)
+- Deciders: Alfred (tarjeta de decisión cmsg_01HU1tDAaYatWy1GX5HZC9LbE8oVFpwhazoK4VSRwCQaKY, 2026-12-14; autoriza además los cambios en pyproject.toml, uv.lock y .importlinter de sus tareas)
 
 ## Context
 

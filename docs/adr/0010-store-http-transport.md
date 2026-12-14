@@ -1,8 +1,8 @@
 # ADR-0010 — HTTP transport for reading Azure DevOps and Jira (E4)
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-14
-- Deciders: Alfred (pending)
+- Deciders: Alfred (tarjeta de decisión cmsg_01HU1tDAaYatWy1GX5HZC9LbE8oVFpwhazoK4VSRwCQaKY, 2026-12-14; autoriza además los cambios en pyproject.toml, uv.lock y .importlinter de sus tareas)
 
 ## Context
 
