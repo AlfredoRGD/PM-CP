@@ -79,6 +79,16 @@ source = { editable = "packages/adopm_rail" }
 name = "adopm-store"
 version = "0.1.0"
 source = { editable = "packages/adopm_store" }
+dependencies = [
+    { name = "jsonschema" },
+    { name = "pyyaml" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "jsonschema", specifier = ">=4.25" },
+    { name = "pyyaml", specifier = ">=6" },
+]
 
 [[package]]
 name = "annotated-doc"

@@ -10,7 +10,7 @@ Borrador. Ninguna tarea es ejecutable hasta que la spec tenga `status: approved`
 
 ### T-STO-401 — ADR de dependencias de tiempo de ejecución y carga validada (E4-01)
 
-status: todo
+status: done
 type: architecture
 refs: REQ-STO-001
 depends_on:
