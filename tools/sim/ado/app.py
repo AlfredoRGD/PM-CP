@@ -1,6 +1,6 @@
 """Azure DevOps simulator: base server, health route and the feature routes (SPEC-SIM-1)."""
 
-from tools.sim.ado import items, metadata, query, update
+from tools.sim.ado import create, items, metadata, query, update
 from tools.sim.ado.state import AdoState
 from tools.sim.common import SimServer, health
 
@@ -13,4 +13,5 @@ def create_ado_server() -> SimServer:
     query.register(server, state)
     items.register(server, state)
     update.register(server, state)
+    create.register(server, state)
     return server
