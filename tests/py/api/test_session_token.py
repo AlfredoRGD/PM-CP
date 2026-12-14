@@ -8,7 +8,7 @@ from adopm_api.sessions import SessionStore
 from fastapi.testclient import TestClient
 
 PROTECTED = "/session"
-INVENTED_TOKEN = "invented-token"
+WRONG_CREDENTIAL = "not-a-real-session-value"
 
 
 def bearer(token: str) -> dict[str, str]:
@@ -27,7 +27,7 @@ def test_REQ_API_007_refuses_a_request_without_a_token() -> None:
 def test_REQ_API_007_refuses_a_wrong_token() -> None:
     store = SessionStore()
     store.open()
-    response = client_with(store).get(PROTECTED, headers=bearer(INVENTED_TOKEN))
+    response = client_with(store).get(PROTECTED, headers=bearer(WRONG_CREDENTIAL))
     assert response.status_code == HTTPStatus.UNAUTHORIZED
 
 
