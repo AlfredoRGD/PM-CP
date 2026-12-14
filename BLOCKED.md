@@ -48,9 +48,10 @@ Smallest human decision that unblocks: May T-API-004 also change apps/web/src/ac
 State left: branch=feat/F3-contrato-puertos last_commit=cde2d73 worktree_clean=no
 
 ## BLOCKED — T-API-105 — 2026-12-14T18:38:48Z
+
 Condition: conflict
 Attempting: List projects from the simulator
-Interpretations considered: 1) Add GET /{org}/_apis/projects to the simulator (outside files:) 2) Derive console fields from seed or extend the seed 
+Interpretations considered: 1) Add GET /{org}/_apis/projects to the simulator (outside files:) 2) Derive console fields from seed or extend the seed
 Evidence: tools/sim/ado/app.py has no project route; seed projects only have id and name (no organization description, current sprint, hours)
 Smallest human decision that unblocks: Allow T-API-105 to extend tools/sim/ado and tools/sim/seed with the projects route and fictitious fields? (proposed default: yes)
 State left: branch=claude/project-thread-xuv72y last_commit=317ce1c worktree_clean=no
