@@ -1,8 +1,8 @@
 # ADR-0007 — Runtime dependencies of `adopm_store` and the `adopm` command
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-14
-- Deciders: Alfred (pending)
+- Deciders: Alfred (decision card cmsg_01HU1tDAaYatWy1GX5HZC9Lb8qj2ra5V2oqiwZjeLWYJKp, 2026-12-14)
 
 ## Context
 

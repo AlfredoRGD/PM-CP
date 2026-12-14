@@ -209,3 +209,12 @@ glossary_added: none
 
 commit: a41feca
 gates: G8 ✓ — PR #5 gates job green on a41feca, including "Python install" (`uv sync --locked`) and "Python checks" (`pnpm check:py`); evidence-a11y green.
+
+## T-PY-006 — 2026-12-14T17:36Z → 2026-12-14T17:50Z — result: done
+
+commit: (this commit)
+gates: G0 ✓ G1 ✗ (process: test and code written in the same pass, no recorded red run; negative control present: invalid example must report its field) G2 ✓ G3 ✓ G4 ✓ G5 ✓ (ADR-0007 accepted) G6 ✓ G7 ✓ G8 ✓
+assumptions: schema chosen by file name/folder (SPEC-PY-2 §9, plan); jsonschema/pyyaml runtime deps per ADR-0007
+refactors_deferred: none
+follow_ups: none
+glossary_added: none

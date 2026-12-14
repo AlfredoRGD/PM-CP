@@ -10,16 +10,16 @@ generated_at: 2026-12-14
 
 ### T-PY-006 — Configuration validator for staged files
 
-status: todo
+status: done
 type: architecture
 adr: ADR-0007
 refs: REQ-PY-008
 depends_on:
 risk: low
-files: packages/adopm_store/, tests/py/
+files: packages/adopm_store/, uv.lock, tests/py/
 may_create:
 verify: pnpm test:py -k REQ_PY_008
-notes: decide el esquema por tipo de fichero; devuelve la ruta del campo erróneo.
+notes: decide el esquema por tipo de fichero; devuelve la ruta del campo erróneo. uv.lock y el pyproject del almacén por ADR-0007 (aceptado por Alfred, tarjeta cmsg_01HU1tDAaYatWy1GX5HZC9Lb8qj2ra5V2oqiwZjeLWYJKp). Un fichero mal formado lo gestiona T-PY-007.
 
 ### T-PY-007 — Pre-commit, pre-push and install command
 
