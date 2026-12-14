@@ -79,10 +79,10 @@ adr: ADR-0006
 refs: REQ-PY-002
 depends_on: T-PY-003, T-PY-004b
 risk: medium
-files: .github/workflows/gates.yml
+files: .github/workflows/gates.yml, eslint.config.js
 may_create:
 verify: CI gates job green with the Python step
-notes: protected path; needs Alfred's approval like the evidence job
+notes: protected path; needs Alfred's approval like the evidence job. eslint.config.js added to files: to ignore `.venv/**` only, by Alfred (decision card cmsg_01HU1tDAaYatWy1GX5HZC9Lb2gsii6xSfR63Mi8yDCxYVZ, "Sí, una línea en eslint").
 
 ## Analyze report
 
