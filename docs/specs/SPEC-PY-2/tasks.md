@@ -1,12 +1,12 @@
 ---
 spec: SPEC-PY-2
-plan_approved: false
+plan_approved: true
 generated_at: 2026-12-14
 ---
 
 # Tasks — Cierre de E0 (ganchos y `adopm init`)
 
-> Borrador: no ejecutables hasta que Alfred apruebe la spec (G0). `files:` provisionales; ampliarlos exige su aprobación.
+> Spec aprobada por Alfred el 2026-12-14. `package.json`, `pyproject.toml` y `uv.lock` incluidos en `files:` por su tarjeta cmsg_01HU1tDAaYatWy1GX5HZC9Lb2P58eTXRey3DvnMBR1wEdr; ampliar más exige nueva aprobación.
 
 ### T-PY-006 — Configuration validator for staged files
 

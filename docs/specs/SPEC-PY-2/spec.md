@@ -1,9 +1,9 @@
 ---
 id: SPEC-PY-2
 title: Cierre de E0 — ganchos de commit y envío, y adopm init
-status: draft
-approved_by:
-approved_at:
+status: approved
+approved_by: Alfred (decision card in the project thread, cmsg_01HU1tDAaYatWy1GX5HZC9Lb2P58eTXRey3DvnMBR1wEdr, option "Aprobar con ganchos nativos")
+approved_at: 2026-12-14T17:34:38Z
 bounded_context: core
 risk: low
 controls: []
@@ -85,7 +85,5 @@ Inventario del código previo de `adopm` (E0-01, necesita H-03). Cualquier regla
 
 ## 9. Open questions
 
-1. **Herramienta de ganchos.** El backlog nombra `.pre-commit-config.yaml` (herramienta `pre-commit`). Propuesta: ganchos nativos de Git en `scripts/githooks/` activados con `core.hooksPath`, sin dependencia nueva (HARNESS §4 exige ADR para cada una y ya hay `scripts/commit-msg` y `scripts/secret_scan.sh` reutilizables). Alternativa: añadir `pre-commit` con su ADR. _Necesita decisión de Alfred._
-2. **Dónde vive `adopm init`.** Propuesta: módulo `adopm_store.cli` con el comando `adopm` declarado en `packages/adopm_store/pyproject.toml` (el almacén ya es dueño de los esquemas y solo importa `adopm_core`, ADR-0006). Alternativa: `adopm_api`, descartada porque es de E2.
-3. **Alcance de ficheros.** Las tareas necesitan `pyproject.toml` y posiblemente `uv.lock` (comando `adopm`) y `package.json` (scripts `hooks:install`). Como en SPEC-PY-1, su inclusión en `files:` requiere aprobación de Alfred.
-4. **Contenido de la plantilla.** Propuesta: carpetas `tenants/`, `projects/`, `plans/`, `audit/` y ficheros vacíos válidos de diccionario, homologación, enlaces y pendientes, sin ejemplos reales. Si un esquema no admite el fichero vacío, es [NEEDS CLARIFICATION] de la tarea T-PY-008 (parar y preguntar, no adivinar).
+- Ninguna. Alfred aprobó la spec el 2026-12-14 con ganchos nativos de Git (sin dependencia nueva ni ADR), `adopm init` en `adopm_store` y la inclusión de `package.json`, `pyproject.toml` y `uv.lock` en `files:` solo de estas tareas (ver `approved_by`).
+- Si un esquema no admite el fichero vacío de la plantilla de `adopm init`, es [NEEDS CLARIFICATION] de T-PY-008: parar y preguntar.

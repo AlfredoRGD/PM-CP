@@ -1,7 +1,7 @@
 ---
 spec: SPEC-PY-2
-status: draft
-approved_by:
+status: approved
+approved_by: Alfred (decision card in the project thread, cmsg_01HU1tDAaYatWy1GX5HZC9Lb2P58eTXRey3DvnMBR1wEdr, option "Aprobar con ganchos nativos")
 adrs: []
 ---
 
