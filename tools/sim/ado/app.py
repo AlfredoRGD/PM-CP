@@ -1,9 +1,13 @@
-"""Azure DevOps simulator: base server with a health route (SPEC-SIM-1, REQ-SIM-001)."""
+"""Azure DevOps simulator: base server, health route and the feature routes (SPEC-SIM-1)."""
 
+from tools.sim.ado import metadata
+from tools.sim.ado.state import AdoState
 from tools.sim.common import SimServer, health
 
 
 def create_ado_server() -> SimServer:
     server = SimServer()
+    state = AdoState()
     server.route("GET", r"/health", health)
+    metadata.register(server, state)
     return server

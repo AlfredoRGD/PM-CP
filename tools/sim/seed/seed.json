@@ -9,7 +9,11 @@
           "name": "Proyecto 1 (ejemplo)",
           "teams": [{"id": "team-1", "name": "Equipo 1 (ejemplo)", "members": ["Persona A", "Persona B"]}],
           "iterations": [{"id": "it-1", "name": "Sprint 1 (ejemplo)"}],
-          "workItems": [{"id": 1, "rev": 1, "type": "User Story", "state": "New", "title": "R-12 (ejemplo)", "iteration": "it-1", "assignedTo": "Persona A"}]
+          "workItems": [
+            {"id": 1, "rev": 1, "type": "Product Backlog Item", "state": "New", "title": "R-12 (ejemplo)", "iteration": "it-1", "assignedTo": "Persona A"},
+            {"id": 2, "rev": 3, "type": "Bug", "state": "Committed", "title": "R-13 (ejemplo)", "iteration": "it-1", "assignedTo": "Persona B", "history": [{"state": "New"}, {"state": "Approved", "assignedTo": "Persona A"}]},
+            {"id": 3, "rev": 1, "type": "Delivery", "state": "Deployed", "title": "R-14 (ejemplo)", "iteration": "it-1", "assignedTo": "Persona A"}
+          ]
         },
         {
           "id": "proj-2",
