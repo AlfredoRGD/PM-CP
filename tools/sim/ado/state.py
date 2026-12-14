@@ -23,6 +23,8 @@ SEED_FIELDS = {
 class WorkItem:
     id: int
     revisions: list[Fields]
+    # Current relations only; they are not versioned per revision (supuesto documentado).
+    relations: list[dict[str, Any]] = field(default_factory=list)
 
     @property
     def rev(self) -> int:
@@ -75,3 +77,8 @@ class AdoState:
     def project(self, org: str, project: str) -> ProjectState | None:
         """Organisation and project may be given by id or by name."""
         return self._projects.get((org, project))
+
+    def next_id(self) -> int:
+        """Ids are unique across projects, like the organisation-wide ids of the real service."""
+        used = [i for p in self._projects.values() for i in p.items]
+        return max(used, default=0) + 1
