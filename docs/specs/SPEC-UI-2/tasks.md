@@ -1,0 +1,91 @@
+---
+spec: SPEC-UI-2
+plan_approved: false
+generated_at: 2026-12-14
+---
+
+# Tasks — Cierre del frontal (F2)
+
+### T-UI-011 — Acceptance tests for generate sprint and capacity
+
+status: done
+type: test
+refs: REQ-UI-020, REQ-UI-021, REQ-UI-022
+depends_on:
+risk: low
+files: apps/web/src/sprint/
+may_create: apps/web/src/sprint/ui/sprintScreens.test.tsx
+verify: pnpm test:req REQ-UI-02
+notes: The new test showed the carried-state checkboxes shared one id inside a Fluent Field (labels broken); GenerateSprintPage now uses a labelled group with aria-describedby. Behaviour existed before the tests, so G1 red applied only to the checkbox test.
+
+### T-UI-012 — Named example scenarios
+
+status: todo
+type: feature
+refs: REQ-UI-008
+depends_on:
+risk: low
+files: apps/web/src/app/, apps/web/src/sprint/infrastructure/, apps/web/src/jira-link/infrastructure/, apps/web/src/delivery/infrastructure/, apps/web/src/shared/ui/AppMode.tsx
+may_create:
+verify: pnpm test:req REQ-UI-008
+notes:
+
+### T-UI-013 — Connection setup assistants (demo)
+
+status: todo
+type: feature
+refs: REQ-ACC-001
+depends_on:
+risk: medium
+files: apps/web/src/access/, apps/web/src/app/
+may_create:
+verify: pnpm test:req REQ-ACC-001
+notes:
+
+### T-UI-014 — Inline session expiry
+
+status: todo
+type: feature
+refs: REQ-ACC-002
+depends_on: T-UI-012
+risk: low
+files: apps/web/src/access/, apps/web/src/app/, apps/web/src/shared/ui/
+may_create:
+verify: pnpm test:req REQ-ACC-002
+notes:
+
+### T-UI-015 — Evidence screenshots and accessibility check
+
+status: todo
+type: architecture
+adr: ADR-0005
+refs: REQ-UI-050, REQ-UI-051
+depends_on: T-UI-012
+risk: low
+files: apps/web/package.json, pnpm-lock.yaml, apps/web/e2e/, package.json, docs/evidence/
+may_create: apps/web/playwright.config.ts
+verify: pnpm evidence && pnpm a11y
+notes:
+
+### T-UI-016 — Differences report against the prototype
+
+status: todo
+type: docs
+refs: REQ-UI-050
+depends_on: T-UI-015
+risk: low
+files: docs/acceptance/
+may_create: docs/acceptance/F1.md
+verify: every screen listed with its differences or "sin diferencias"
+notes:
+
+## Analyze report
+
+| REQ                | Tasks              |
+| ------------------ | ------------------ |
+| REQ-UI-020/021/022 | T-UI-011           |
+| REQ-UI-008         | T-UI-012           |
+| REQ-ACC-001        | T-UI-013           |
+| REQ-ACC-002        | T-UI-014           |
+| REQ-UI-050         | T-UI-015, T-UI-016 |
+| REQ-UI-051         | T-UI-015           |
