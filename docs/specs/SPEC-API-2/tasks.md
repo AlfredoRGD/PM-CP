@@ -111,7 +111,7 @@ verify: pnpm test:req REQ-API-012
 
 ### T-API-110 — Adaptador HTTP del frontal: errores y reintento
 
-status: todo
+status: done
 type: feature
 refs: REQ-API-013
 depends_on: T-API-109, T-API-107
@@ -119,6 +119,7 @@ risk: medium
 files: apps/web/src/app/, apps/web/src/access/infrastructure/, apps/web/src/portfolio/infrastructure/
 may_create:
 verify: pnpm test:req REQ-API-013
+notes: files: widened by Alfred (decision card cmsg_01HU1tDAaYatWy1GX5HZC9Lb4EDkyJuxVNbVYaF4EbEfMa, "Sí, ampliar") to apps/web/src/shared/infrastructure/http.ts, apps/web/src/shared/ui/AppMode.tsx, apps/web/src/main.tsx, apps/web/vite.config.ts, apps/web/e2e/, apps/web/playwright*.ts, scripts/, package.json for T-API-110 to 112.
 
 ### T-API-111 — Modo demo-API: un comando y aviso visible
 

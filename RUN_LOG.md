@@ -317,3 +317,12 @@ assumptions: spec §9.4 location apps/web/src/app/api-client/; drift check is a 
 refactors_deferred: none
 follow_ups: the generator covers only the schema keywords used by the contract (object, array, oneOf, allOf, $ref, scalars).
 glossary_added: none
+
+## T-API-110 — 2026-12-14T20:20Z → 2026-12-14T20:40Z — result: done
+
+commit: see git log (feat(web): HTTP adapter sends the session token)
+gates: G1 ✓ G2 ✓ (146 web tests) G3 ✓ G4 ✓ G5 ✓ G6 ✓ (files widened by card cmsg_01HU1tDAaYatWy1GX5HZC9Lb4EDkyJuxVNbVYaF4EbEfMa) G7 ✓ G8 ✓
+assumptions: the session token lives only in the HTTP client's memory (a reload asks to sign in again); a 401 on GET /session means "no session" (null); a 501 shows «La API local aún no implementa esta operación (<operationId>).» through the existing error banner with Reintentar.
+refactors_deferred: none
+follow_ups: none
+glossary_added: none
