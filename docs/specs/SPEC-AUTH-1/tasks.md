@@ -12,6 +12,7 @@ Borrador: no ejecutable hasta `status: approved` con `approved_by`. Los ficheros
 
 status: done
 type: architecture
+adr: ADR-0009
 refs: REQ-AUT-001
 depends_on: SPEC-API-2
 risk: medium

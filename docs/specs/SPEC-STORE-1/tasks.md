@@ -12,6 +12,7 @@ Borrador. Ninguna tarea es ejecutable hasta que la spec tenga `status: approved`
 
 status: done
 type: architecture
+adr: ADR-0010
 refs: REQ-STO-001
 depends_on:
 risk: medium

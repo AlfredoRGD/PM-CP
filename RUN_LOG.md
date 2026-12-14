@@ -397,3 +397,12 @@ assumptions: five kinds exactly (REQ-WRI-001); minimal types (spec §9.2); paren
 refactors_deferred: none
 follow_ups: none
 glossary_added: none
+
+## T-AUT-101, T-STO-401 — 2026-12-14 — result: done (G5 fix)
+
+commit: see git log
+gates: G5 ✓ after adding `adr:` to both task blocks and accepting the `tests/py/test_workspace.py` change (seven packages), both authorised by Alfred's card cmsg_01HU1tDAaYatWy1GX5HZC9Lb2kMkWwP9rMjRyvA3cdUCEi
+assumptions: none new
+refactors_deferred: none
+follow_ups: T-STO-401 untested branches (empty YAML, missing schema/file, `(root)` label, custom schemas arg); SCHEMAS_DIR uses parents[4]; gate_scope.sh/gates.sh assume origin/main and task/<ID> branches
+glossary_added: none
