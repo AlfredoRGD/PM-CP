@@ -51,3 +51,11 @@ Forbidden synonyms:
 | ticket, tarea (for any item) | ítem / `WorkItem` (Task is a specific type) |
 | match, link (for confirmed)  | pareja / `Pair`                             |
 | sync (for writes)            | plan + apply                                |
+
+## Panel de estado funcional (app)
+
+| Term                     | Definition                                                                                 |
+| ------------------------ | ------------------------------------------------------------------------------------------ |
+| Estado funcional         | Completo, Parcial o Pendiente de una pantalla u operación, calculado según SPEC-STA-1 §4   |
+| Registro de validaciones | `docs/status/validaciones.json`: cada V-xx pendiente o validada; solo lo edita una persona |
+| Mapa de estado           | `docs/status/mapa.json`: por pantalla, sus operaciones, épica, V-xx, informes y REQ        |

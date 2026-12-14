@@ -1,38 +1,38 @@
 ---
 spec: SPEC-STA-1
-plan_approved: false
+plan_approved: true
 generated_at: 2026-12-14
 ---
 
 # Tasks — Panel de estado funcional
 
-Pendientes de aprobación de la spec. `package.json` es protegido: solo con permiso expreso de Alfred (spec §9.3).
+Spec aprobada el 2026-12-14. `package.json` es protegido: solo con permiso expreso de Alfred (spec §9.3).
 
 ### T-STA-001 — Mapa, registro y cálculo del estado
 
-status: todo
+status: done
 type: feature
 refs: REQ-STA-002, REQ-STA-003, REQ-STA-004, REQ-STA-008
 depends_on:
 risk: low
-files: scripts/status/build.mjs, scripts/status/build.test.mjs, docs/status/mapa.yaml, docs/status/validaciones.yaml
+files: scripts/status/build.mjs, scripts/status/status.test.mjs, docs/status/mapa.json, docs/status/validaciones.json
 may_create:
 verify: node --test scripts/status/
 
 ### T-STA-002 — Página HTML en español
 
-status: todo
+status: done
 type: feature
 refs: REQ-STA-001, REQ-STA-005, REQ-STA-007
 depends_on: T-STA-001
 risk: low
-files: scripts/status/render.mjs, scripts/status/render.test.mjs, docs/status/estado.html
+files: scripts/status/render.mjs, scripts/status/status.test.mjs, docs/status/estado.html
 may_create:
 verify: node --test scripts/status/
 
 ### T-STA-003 — Comandos y comprobación de deriva
 
-status: todo
+status: done
 type: feature
 refs: REQ-STA-006
 depends_on: T-STA-002
@@ -43,7 +43,7 @@ verify: pnpm status:check
 
 ### T-STA-004 — Informe y estado actual
 
-status: todo
+status: done
 type: feature
 refs: REQ-STA-001
 depends_on: T-STA-003

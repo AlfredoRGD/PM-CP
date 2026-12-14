@@ -1,0 +1,57 @@
+{
+  "_aviso": "Solo una persona cambia 'estado' a 'validada' (REQ-STA-008). Los agentes no lo tocan.",
+  "V-01": {
+    "estado": "pendiente",
+    "por": null,
+    "fecha": null,
+    "que": "Abrir la aplicación, entrar y ver los cuatro proyectos"
+  },
+  "V-02": {
+    "estado": "pendiente",
+    "por": null,
+    "fecha": null,
+    "que": "Acceso real: inicio de sesión y conexiones"
+  },
+  "V-03": {
+    "estado": "pendiente",
+    "por": null,
+    "fecha": null,
+    "que": "Descubrimiento de proyectos y campos"
+  },
+  "V-04": {
+    "estado": "pendiente",
+    "por": null,
+    "fecha": null,
+    "que": "Planes y primera escritura segura"
+  },
+  "V-05": {
+    "estado": "pendiente",
+    "por": null,
+    "fecha": null,
+    "que": "Generar sprint, capacidad y conformar sprint"
+  },
+  "V-06": {
+    "estado": "pendiente",
+    "por": null,
+    "fecha": null,
+    "que": "Igualación, diccionario, campos y coherencia con Jira"
+  },
+  "V-07": {
+    "estado": "pendiente",
+    "por": null,
+    "fecha": null,
+    "que": "Nuevos ítems y tareas con horas"
+  },
+  "V-08": {
+    "estado": "pendiente",
+    "por": null,
+    "fecha": null,
+    "que": "Delivery y aviso por correo"
+  },
+  "V-09": {
+    "estado": "pendiente",
+    "por": null,
+    "fecha": null,
+    "que": "Cierre: errores, sesión y arranque sin terminal"
+  }
+}

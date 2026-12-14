@@ -4,6 +4,8 @@ _Updated: 2026-12-14 · by: Claude (session https://claude.ai/code/session_01Xkw
 
 ## Facts
 
+- Status panel (SPEC-STA-1, approved 2026-12-14): `pnpm status` writes docs/status/estado.html (13 screens, 28 operations: 4 implemented, 24 not); `pnpm status:check` is in `pnpm check`. Only Alfred sets a V-xx to `validada` in docs/status/validaciones.json. Report: docs/acceptance/STA.md.
+
 - E2 API (SPEC-API-2, approved 2026-12-14; ADR-0008 accepted) done on branch claude/project-thread-xuv72y, PR #8 (stacked on PR #6): `pnpm demo:api` runs simulator + local API (127.0.0.1:8100) + console (/api proxy); only sign-in and the project list work, the other 22 operations answer 501 `not_implemented`; generated client types + drift check; `pnpm smoke:api` (Playwright, not in CI). Report: docs/acceptance/E2.md. Next: E3 (real access) onward.
 - E1 simulator (SPEC-SIM-1, approved 2026-12-14) done on branch claude/project-thread-kqneba, PR #6 (stacked on PR #5): `pnpm sim` starts ADO, Jira (read-only) and token servers on 8101-8103; 149 Python tests. ADO/Jira shapes marked "supuesto documentado" await real recordings (H-xx). Next: E2 API.
 - F1 and F2 merged into main (PR #1, #2). F3 (SPEC-API-1, approved 2026-12-14) done on branch feat/F3-contrato-puertos, PR #4: T-API-001 port contracts, T-API-002 golden cases (docs/golden), T-API-003 docs/api/openapi.json with drift and safety checks, T-API-004 HTTP adapters selected by VITE_API_URL.
@@ -15,6 +17,8 @@ _Updated: 2026-12-14 · by: Claude (session https://claude.ai/code/session_01Xkw
 - Next: E3 onward; every new API operation must pass the port contracts, docs/golden and docs/api/openapi.json. The Estado column in BACKLOG.md is out of date (F1–F3 done).
 
 ## Owner view (Alfred)
+
+- Estado de cada pantalla y operación: `pnpm status` y abrir docs/status/estado.html.
 
 - To see it: `pnpm install && pnpm dev` → http://127.0.0.1:5173/?sesion=1 (add `&escenario=token-caducado` to see an expired Jira token).
 - Decisions waiting on you: review/merge PR #8 (E2, stacked on #6, #5) and PR #5 (E0); ADR-0002..0004; Conformar accumulated-hours definition (docs/acceptance/F1.md); delete resolved BLOCKED entries.

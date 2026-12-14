@@ -1,9 +1,9 @@
 ---
 id: SPEC-STA-1
 title: Panel de estado funcional (qué está completo y qué no)
-status: draft
-approved_by:
-approved_at:
+status: approved
+approved_by: Alfred (decision card in the project thread, cmsg_01HU1tDAaYatWy1GX5HZC9LbDJeEkERqVsFs2JPF7KZHFE, option "Aprobar spec y package.json")
+approved_at: 2026-12-14T20:46:01Z
 bounded_context: app
 risk: low
 controls: []
@@ -97,8 +97,12 @@ Reglas de estado (definición única):
 
 ## 8. Clarifications
 
-| Date | Question | Answer | By  |
-| ---- | -------- | ------ | --- |
+| Date       | Question                                           | Answer                                                                                                                                                                                                                                                               | By                                        |
+| ---------- | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| 2026-12-14 | ¿Se puede tocar `package.json`?                    | Sí: scripts `status`, `status:check` y encadenarlos en `check`; además `test:status` para las pruebas del generador (§9.3).                                                                                                                                          | Alfred (tarjeta) / Claude (`test:status`) |
+| 2026-12-14 | ¿Formato del mapa y del registro?                  | JSON (`mapa.json`, `validaciones.json`) en lugar de YAML: no hay lector YAML en Node sin dependencia nueva (§6). Donde esta spec dice `.yaml`, léase `.json`.                                                                                                        | Claude                                    |
+| 2026-12-14 | ¿Se comprueba que exista la captura (REQ-STA-005)? | No: las capturas no se versionan (`docs/evidence/README.md`) y comprobarlas haría la página distinta por máquina (REQ-STA-006). La página cita el tablero (de `apps/web/e2e/screens.ts`) y `pnpm evidence`; «Pendiente» de una pantalla depende solo de las pruebas. | Claude                                    |
+| 2026-12-14 | ¿Cuándo «tiene pruebas de demo»?                   | Cuando **todos** los REQ del mapa de la pantalla aparecen en nombres de prueba (más estricto que «alguno»; hoy no cambia ningún estado).                                                                                                                             | Claude                                    |
 
 ## 9. Open questions
 
