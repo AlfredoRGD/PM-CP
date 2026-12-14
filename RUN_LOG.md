@@ -76,3 +76,12 @@ assumptions: screenshots at 1440×900 after loading finished; prototype boards r
 refactors_deferred: none
 follow_ups: truncated last column in Conformar sprint and Nuevos ítems (fallo); decisions listed in the report
 glossary_added: none
+
+## T-UI-015 — 2026-12-14T09:20Z — CI wiring
+
+commit: (this commit)
+gates: workflow YAML parses; job runs pnpm a11y and pnpm evidence with Playwright's Chromium and uploads docs/evidence/*.png
+assumptions: Alfred's "si" (2026-12-14 09:16, project chat) answers the question whether the CI job may be added; the BLOCKED entry can be deleted by him as resolution
+refactors_deferred: none
+follow_ups: none
+glossary_added: none

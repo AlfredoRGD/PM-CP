@@ -31,3 +31,25 @@ jobs:
         run: bash scripts/gate_spec_lint.sh
       - name: Build
         run: pnpm build
+
+  # Evidence screenshots and accessibility on the demo build (ADR-0005, REQ-UI-050/051).
+  # Added with Alfred's approval of 2026-12-14 (BLOCKED T-UI-015).
+  evidence-a11y:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @consola-pm/web exec playwright install --with-deps chromium
+      - name: REQ-UI-051 accessibility
+        run: pnpm a11y
+      - name: REQ-UI-050 evidence
+        run: pnpm evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidencia
+          path: docs/evidence/*.png
+          if-no-files-found: error
