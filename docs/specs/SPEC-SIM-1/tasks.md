@@ -109,7 +109,7 @@ verify: pnpm test:py -k REQ_SIM_009
 
 ### T-SIM-010 — Límite de peticiones y fallos provocados
 
-status: todo
+status: done
 type: feature
 refs: REQ-SIM-010, REQ-SIM-011
 depends_on: T-SIM-001
@@ -120,7 +120,7 @@ verify: pnpm test:py -k REQ_SIM_010
 
 ### T-SIM-011 — Servidor Jira: base, búsqueda e incidencias
 
-status: todo
+status: done
 type: feature
 refs: REQ-SIM-012
 depends_on: T-SIM-001
@@ -131,7 +131,7 @@ verify: pnpm test:py -k REQ_SIM_012
 
 ### T-SIM-012 — Metadatos de Jira
 
-status: todo
+status: done
 type: feature
 refs: REQ-SIM-012
 depends_on: T-SIM-011
@@ -142,7 +142,7 @@ verify: pnpm test:py -k REQ_SIM_012
 
 ### T-SIM-013 — Rechazo y recuento de escrituras en Jira
 
-status: todo
+status: done
 type: feature
 refs: REQ-SIM-013
 depends_on: T-SIM-011
@@ -186,7 +186,7 @@ verify: pnpm test:py -k REQ_SIM_016
 
 ### T-SIM-017 — Grabación anonimizada
 
-status: todo
+status: done
 type: feature
 refs: REQ-SIM-017
 depends_on: T-SIM-001
@@ -197,7 +197,7 @@ verify: pnpm test:py -k REQ_SIM_017
 
 ### T-SIM-018 — Comprobación de fidelidad (con muestras)
 
-status: todo
+status: done
 type: feature
 refs: REQ-SIM-018
 depends_on: T-SIM-017

@@ -218,3 +218,12 @@ assumptions: stdlib-only server, `tools/sim`, `pnpm sim` (SPEC-SIM-1 §9 default
 refactors_deferred: none
 follow_ups: `tools/` is not in coverage `source` (tests/py/test_check.py pins it to the six packages); the three `__init__.py` under `tools/` were not in `files:` (empty, needed to import). Loopback binding is tested through the bind address, not a foreign-address connection.
 glossary_added: none
+
+## T-SIM-010, 011, 012, 013, 017, 018 — 2026-12-14T17:50Z → 2026-12-14T18:10Z — result: done
+
+commits: 7accfea (010) 7414b21 (011) de59fa8 (012) 6c9cbb6 (013) 88d44de (017) 37831a1 (018)
+gates: G0 ✓ G2 ✓ (99 Python tests) G3 ✓ G4 ✓ (no suppressions) G5 ✓ (no new deps) G6 ✓ G7 ✓ G8 ✓; independent reviewer: no findings for these tasks.
+assumptions: SPEC-SIM-1 §9 defaults. Unverified points are marked "supuesto documentado" in module docstrings: Jira field-level shapes are from memory (Atlassian docs did not render; to check against real recordings, E1-23 with Alfred's H-xx); 403 for rejected Jira writes is our choice; Azure DevOps rate limit simulates request counts, not TSTUs.
+refactors_deferred: `Request` has no query field, so `SimServer.start` drops the query string and `JiraServer` overrides `start` (~25 duplicated lines); ADO history `$top/$skip` and WIQL parameters need it.
+follow_ups: `tools/` not in coverage `source`; T-SIM-002/003/004 pending Alfred's approval of the seed.json scope (below).
+glossary_added: none
