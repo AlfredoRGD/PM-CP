@@ -370,6 +370,7 @@ gates: G0 ✓ G1 ✓ (3 tests red, ModuleNotFoundError) G2 ✓ G3 ✓ (import-li
 assumptions: port `CredentialProvider` lives in adopm_core/credentials.py, no dependencies (plan line 9); adopm_auth implements it and only imports adopm_core (ADR-0009); no real credentials or network (Art. VIII, REQ-AUT-001 criterion uses doubles).
 refactors_deferred: none
 follow_ups: tests/py/test_workspace.py package list extended to seven (outside files:, required by the new package); adopm_auth not added to coverage source because test_check pins it to six packages; mypy_path extended.
+
 ## T-STO-401 — 2026-12-14 → 2026-12-14 — result: done
 
 commit: see git log (feat(store): validated config load)
@@ -378,6 +379,7 @@ assumptions: schema validation per spec §4 REQ-STO-001; directory by parameter 
 refactors_deferred: none
 follow_ups: ADR-0010 file listed in task files: but unchanged; SCHEMAS_DIR default assumes repo layout.
 glossary_added: none
+
 ## T-WRI-002 — 2026-12-14 → 2026-12-14 — result: done
 
 commit: see git log (feat(core): pasos patch_field y add_relation)
