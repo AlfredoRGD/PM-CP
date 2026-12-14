@@ -15,6 +15,7 @@ from typing import Any
 LOOPBACK = "127.0.0.1"
 HTTP_METHODS = ("GET", "POST", "PUT", "PATCH", "DELETE")
 HTTP_OK = 200
+HTTP_UNAUTHORIZED = 401
 HTTP_NOT_FOUND = 404
 HTTP_TOO_MANY_REQUESTS = 429
 HTTP_SERVER_ERROR = 500
@@ -41,6 +42,8 @@ class Response:
 
 
 Handler = Callable[[Request, re.Match[str]], Response]
+# Opt-in check before routing (REQ-SIM-014): a Response refuses the request, None lets it by.
+Guard = Callable[[Request], Response | None]
 
 
 class SimServer:
@@ -62,6 +65,11 @@ class SimServer:
         self._window_end = 0.0
         self._lock = threading.Lock()
         self.delay_seconds = DEFAULT_DELAY_SECONDS
+        self._guard: Guard | None = None
+
+    def set_guard(self, guard: Guard) -> None:
+        """Run `guard` on every request before routing; without it nothing is checked."""
+        self._guard = guard
 
     def enable_rate_limit(self, limit: int, retry_after: int = 1) -> None:
         """Allow `limit` requests per window; the next ones are 429 with Retry-After."""
@@ -106,6 +114,9 @@ class SimServer:
         self._routes.append((method, re.compile(pattern), handler))
 
     def dispatch(self, request: Request) -> Response:
+        refusal = self._guard(request) if self._guard else None
+        if refusal:
+            return refusal
         for method, pattern, handler in self._routes:
             match = pattern.fullmatch(request.path)
             if method == request.method and match:
