@@ -44,15 +44,15 @@ notes: Alfred allowed writes under /dictionaries (console settings only) in the 
 
 ### T-API-004 — HTTP adapters selectable by configuration
 
-status: blocked
+status: done
 type: feature
 refs: REQ-API-005
 depends_on: T-API-003
 risk: medium
-files: apps/web/src/access/infrastructure/, apps/web/src/portfolio/infrastructure/, apps/web/src/jira-link/infrastructure/, apps/web/src/sprint/infrastructure/, apps/web/src/delivery/infrastructure/, apps/web/src/change-plan/infrastructure/, apps/web/src/app/, apps/web/src/main.tsx, apps/web/src/shared/infrastructure/
+files: apps/web/src/access/infrastructure/, apps/web/src/portfolio/infrastructure/, apps/web/src/jira-link/infrastructure/, apps/web/src/sprint/infrastructure/, apps/web/src/delivery/infrastructure/, apps/web/src/change-plan/infrastructure/, apps/web/src/app/, apps/web/src/main.tsx, apps/web/src/shared/infrastructure/, apps/web/src/access/ui/
 may_create:
 verify: pnpm test:req REQ-API-005
-notes:
+notes: files: widened to apps/web/src/access/ui/ by Alfred (decision card cmsg_01HU1tDAaYatWy1GX5HZC9LbWb3NP9eALWJg5EpYY7XpZt, "Sí, ampliar a access/ui"); resolves the BLOCKED entry of T-API-004.
 
 ## Analyze report
 

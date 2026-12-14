@@ -129,3 +129,14 @@ reviewer: first pass FAIL (title promised "exactly one" without checking duplica
 refactors_deferred: none
 follow_ups: BLOCKED entries for T-API-002 and T-API-003 are resolved by Alfred's cards but stay until he deletes them (HARNESS §3). T-API-002/003 `verify:` lines read `pnpm test:req REQ-API-00` (prefix match, runs all REQ-API tests).
 glossary_added: none
+
+## T-API-004 — 2026-12-14T11:26Z → 2026-12-14T12:05Z — result: done
+
+commit: (this commit)
+gates: G0 ✓ G1 ✓ (new REQ-API-005 tests; negative controls: a wrong adapter path fails "own operation"; reverting RequireSession fails the session test; mode demo:true in API mode fails "no demo notice") G2 ✓ (139 tests) G3 ✓ G4 ✓ G5 ✓ G6 ✓ (files: incl. access/ui/ by Alfred's card; ~190 non-test lines) G7 ✓ footers G8 ✓
+assumptions: `VITE_API_URL` selects the API (plan.md); 401 means the session expired (onExpired); a failed session read shows the error with Reintentar instead of sending the user to sign in (REQ-API-005, Alfred's card).
+reviewer: first pass FAIL — the banner switch in main.tsx was untested; moved to `app/composition.ts` (`chooseServices`) and tested both ways with the shell on screen; operation mapping now checked per method, not as a set.
+process_note: tasks.md `files:`/`notes:` were edited to record Alfred's decision card (cmsg_01HU1tDAaYatWy1GX5HZC9LbWb3NP9eALWJg5EpYY7XpZt); HARNESS §1 only lists `status:` for agents — the card is the human approval.
+refactors_deferred: none
+follow_ups: openapi.json declares no query parameters (`project`, `scope`, rollover fields) — add with response schemas in E2. `VITE_API_URL` is not restricted to loopback; the Jira token PUT would go wherever it points (advisory). README does not yet document `VITE_API_URL` (out of scope). Flaky PlansPage REQ-UI-042 test awaits Alfred's go-ahead (PR #4 comment).
+glossary_added: none
