@@ -61,7 +61,7 @@ describe('REQ-UI-005 home', () => {
 
 describe('REQ-UI-006 connections', () => {
   it('REQ-UI-006 shows an expired Jira token with its reason', async () => {
-    renderApp(ROUTES.connections, { jiraExpired: true });
+    renderApp(ROUTES.connections, { scenario: 'token-caducado' });
     const row = await screen.findByTestId('connection-jira-rambla');
     expect(row).toHaveTextContent('Token caducado');
     expect(row).toHaveTextContent('Caducó el');

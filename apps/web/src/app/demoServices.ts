@@ -6,30 +6,50 @@ import { createDemoPortfolio } from '../portfolio/infrastructure/demoPortfolio';
 import { createDemoSprint } from '../sprint/infrastructure/demoSprint';
 import type { Services } from './services';
 
+/** Named example scenarios selectable with ?escenario=<name> (REQ-UI-008). */
+export const SCENARIOS = [
+  'token-caducado',
+  'sprint-a-medias',
+  'parejas-dudosas',
+  'delivery-incompleta',
+  'capacidad-excedida',
+] as const;
+export type ScenarioName = (typeof SCENARIOS)[number];
+
 export interface DemoScenario {
   /** Start with a session already open (skips the login screen). */
   readonly signedIn: boolean;
-  /** Jira token shown as expired in Conexiones. */
-  readonly jiraExpired: boolean;
+  /** Selected scenario; null means the default example data. */
+  readonly scenario: ScenarioName | null;
+  /** Name asked for in the URL that does not exist; the default data is loaded instead. */
+  readonly unknownScenario?: string;
 }
 
-/** Demo scenario from the URL: ?sesion=1&escenario=token-caducado */
+const isScenario = (name: string): name is ScenarioName =>
+  (SCENARIOS as readonly string[]).includes(name);
+
+/** Demo scenario from the URL: ?sesion=1&escenario=capacidad-excedida */
 export function scenarioFromUrl(search: string): DemoScenario {
   const params = new URLSearchParams(search);
-  return {
-    signedIn: params.get('sesion') === '1',
-    jiraExpired: params.get('escenario') === 'token-caducado',
-  };
+  const signedIn = params.get('sesion') === '1';
+  const name = params.get('escenario');
+  if (name === null || name === '') return { signedIn, scenario: null };
+  return isScenario(name)
+    ? { signedIn, scenario: name }
+    : { signedIn, scenario: null, unknownScenario: name };
 }
 
-export function createDemoServices(scenario: DemoScenario): Services {
+export function createDemoServices({ signedIn, scenario }: DemoScenario): Services {
   return {
-    session: createDemoSession(scenario.signedIn),
-    connections: createDemoConnections({ jiraExpired: scenario.jiraExpired }),
+    session: createDemoSession(signedIn),
+    connections: createDemoConnections({ jiraExpired: scenario === 'token-caducado' }),
     portfolio: createDemoPortfolio(),
-    jiraLink: createDemoJiraLink(),
-    sprint: createDemoSprint(),
-    delivery: createDemoDelivery(),
+    jiraLink: createDemoJiraLink({ doubtfulPairs: scenario === 'parejas-dudosas' }),
+    sprint: createDemoSprint({
+      overloaded: scenario === 'capacidad-excedida',
+      midSprint: scenario === 'sprint-a-medias',
+    }),
+    delivery: createDemoDelivery({ incomplete: scenario === 'delivery-incompleta' }),
     changePlan: createDemoChangePlan(),
   };
 }

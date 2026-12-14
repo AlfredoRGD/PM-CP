@@ -54,9 +54,15 @@ const ITEMS: readonly DeliveryItem[] = [
   },
 ];
 
-export function createDemoDelivery(): DeliveryPort {
+/** Scenario delivery-incompleta: a second PBI is still in progress. */
+const INCOMPLETE_ITEMS: readonly DeliveryItem[] = ITEMS.map((i) =>
+  i.adoId === 5140 ? { ...i, state: 'Committed', finished: false } : i,
+);
+
+export function createDemoDelivery({ incomplete = false } = {}): DeliveryPort {
+  const items = incomplete ? INCOMPLETE_ITEMS : ITEMS;
   return {
     deliveries: (project) => delay(clone(DELIVERIES.filter((d) => d.project === project))),
-    items: () => delay(clone(ITEMS)),
+    items: () => delay(clone(items)),
   };
 }

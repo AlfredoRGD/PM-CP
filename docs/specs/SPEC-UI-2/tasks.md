@@ -20,15 +20,15 @@ notes: The new test showed the carried-state checkboxes shared one id inside a F
 
 ### T-UI-012 — Named example scenarios
 
-status: blocked
+status: done
 type: feature
 refs: REQ-UI-008
 depends_on:
 risk: low
-files: apps/web/src/app/, apps/web/src/sprint/infrastructure/, apps/web/src/jira-link/infrastructure/, apps/web/src/delivery/infrastructure/, apps/web/src/shared/ui/AppMode.tsx
+files: apps/web/src/app/, apps/web/src/sprint/infrastructure/, apps/web/src/jira-link/infrastructure/, apps/web/src/delivery/infrastructure/, apps/web/src/shared/ui/AppMode.tsx, apps/web/src/main.tsx, apps/web/src/test/renderApp.tsx, apps/web/src/app/app.test.tsx
 may_create:
 verify: pnpm test:req REQ-UI-008
-notes:
+notes: files: widened after the BLOCKED scope entry, under Alfred's approval of 2026-12-14 (decision card; he was told the approval covered this scope). renderApp option jiraExpired became scenario.
 
 ### T-UI-013 — Connection setup assistants (demo)
 
