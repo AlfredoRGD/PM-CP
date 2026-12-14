@@ -33,6 +33,8 @@ Shared vocabulary for conversation (Spanish, as the user speaks), specs, tests a
 | Identificadores de Entra | Directory (tenant) and application (client) ids of the app registration per ADO org; not secret | access      | `EntraIds`                         | no          |
 | Recibo de guardado       | What the console keeps after saving a secret: only when it was saved                            | access      | `SecretReceipt`                    | no          |
 | Escenario de ejemplo     | Named set of example data chosen from the page address                                          | app         | `ScenarioName`                     | no          |
+| Contrato                 | Checks every adapter of a port must pass, example or real; returns what is wrong                | shared      | `Contract`                         | no          |
+| Etapa requerida          | Stage a plan must be in for the next step of the write rail (canary, rest)                      | change-plan | `RailStep`, `canRun`               | no          |
 
 Forbidden synonyms:
 

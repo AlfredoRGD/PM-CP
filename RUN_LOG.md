@@ -94,3 +94,56 @@ assumptions: login chip tones follow the prototype (success / warning / neutral)
 refactors_deferred: none
 follow_ups: none
 glossary_added: none
+
+## T-API-001 — 2026-12-14T09:20Z → 2026-12-14T10:10Z — result: done
+
+commit: (this commit)
+gates: G0 ✓ (after Alfred's approval; see note) G1 — G2 ✓ (104 tests) G3 ✓ G4 ✓ G5 ✓ (secrets clean, audit clean, no deps) G6 ✓ files within the widened files: (Alfred's card); non-test lines 300/300 per HARNESS §4 G7 ✓
+note: the contracts were written before SPEC-API-1 was approved, which G0 forbids. The reviewer caught it; nothing was committed until Alfred approved (card "Aprobar y ampliar alcance"). G1 red was not observed in order; instead each contract has a negative control that fails for the intended reason, and the demo change-plan adapter failed two checks before its fix.
+assumptions: contracts are data (`Contract`) in application/ and the Vitest runner lives in src/test/ — plan.md says `describe<Port>Contract` in application, which would put Vitest in application (layer purity); same intent, different shape. Stage rule "canary from computed, rest from canary-verified" from Constitution Art. VI.
+fixed_in_scope: demo change-plan allowed applyRest without canary and on discarded plans; rule now in change-plan/domain (`canRun`). Contract checks run sequentially (they share one stateful adapter; parallel runs raced on the audit count).
+refactors_deferred: none
+follow_ups: scripts/gate_scope.sh counts co-located *.test.ts and apps/web/src/test/ toward the 300-line budget (it only excludes root tests/), unlike HARNESS §4 "excl. tests"; with BASE_REF=HEAD it reports 482. The contract does not yet check plan expiry (60 min) at apply time nor the >100-item refusal; candidates for T-API-002 golden cases.
+glossary_added: Contrato, Etapa requerida
+
+## T-API-001 — correction — 2026-12-14T10:15Z
+
+gates: G7 — `scripts/gate_trace.sh` reports "no test references REQ-API-001" because it searches `src/` at the repo root, while the code is under `apps/web/src/`. The tests do carry the ID (`pnpm test:req REQ-API-001`: 37 passed). Commit footers are present. Same defect affects every earlier task; follow-up for a human (scripts are gate code).
+
+## T-API-002 — 2026-12-14T10:30Z → 2026-12-14T10:50Z — result: done
+
+commit: (this commit)
+gates: G0 ✓ G1 ✓ (no test carried REQ-API-004 before) G2 ✓ (127 tests) G3 ✓ G4 ✓ G5 ✓ G6 ✓ files within files: (src/test/ widened by Alfred's card) G7 ✓ footers; G8 ✓
+negative_control: compose.json margin 4 → 5 makes the compose golden test fail ("expected 4 to be 5"); restored.
+assumptions: five rules from REQ-API-004 (capacity, composition, estimates, state comparison, delivery checks); acceptance numbers 25 h, 136 h, 4 h (spec §5). Golden files hold only what each rule reads; display fields are filled by the test.
+refactors_deferred: none
+follow_ups: state-comparison.json keeps `unclassified` for completeness; compareStates blocks on any state missing from `meanings`, so the Python core must not rely on that list for blocking.
+glossary_added: none
+
+## T-API-003 — 2026-12-14T10:50Z → 2026-12-14T11:15Z — result: done
+
+commit: (this commit)
+gates: G0 ✓ G1 ✓ (new REQ-API-002/003 tests) G2 ✓ (134 tests) G3 ✓ G4 ✓ G5 ✓ G6 ✓ (files: docs/api/, app/; 237 non-test lines) G7 ✓ footers G8 ✓
+assumptions: one operation per port method, id `<context>.<method>` (plan.md); `SessionPort.onExpired` is client-only (a browser listener, not a request); writes allowed under /plans, /session, /connections and /dictionaries (spec §9, Alfred). Response schemas are left for E2 (the API), as the document says.
+reviewer: first pass FAIL (title promised "exactly one" without checking duplicates; unused parameter; redundant Jira clause) — all three fixed.
+refactors_deferred: none
+follow_ups: BLOCKED entries for T-API-002 and T-API-003 are resolved by Alfred's cards but stay until he deletes them (HARNESS §3). T-API-002/003 `verify:` lines read `pnpm test:req REQ-API-00` (prefix match, runs all REQ-API tests).
+glossary_added: none
+
+## T-API-004 — 2026-12-14T11:26Z → 2026-12-14T12:05Z — result: done
+
+commit: (this commit)
+gates: G0 ✓ G1 ✓ (new REQ-API-005 tests; negative controls: a wrong adapter path fails "own operation"; reverting RequireSession fails the session test; mode demo:true in API mode fails "no demo notice") G2 ✓ (139 tests) G3 ✓ G4 ✓ G5 ✓ G6 ✓ (files: incl. access/ui/ by Alfred's card; ~190 non-test lines) G7 ✓ footers G8 ✓
+assumptions: `VITE_API_URL` selects the API (plan.md); 401 means the session expired (onExpired); a failed session read shows the error with Reintentar instead of sending the user to sign in (REQ-API-005, Alfred's card).
+reviewer: first pass FAIL — the banner switch in main.tsx was untested; moved to `app/composition.ts` (`chooseServices`) and tested both ways with the shell on screen; operation mapping now checked per method, not as a set.
+process_note: tasks.md `files:`/`notes:` were edited to record Alfred's decision card (cmsg_01HU1tDAaYatWy1GX5HZC9LbWb3NP9eALWJg5EpYY7XpZt); HARNESS §1 only lists `status:` for agents — the card is the human approval.
+refactors_deferred: none
+follow_ups: openapi.json declares no query parameters (`project`, `scope`, rollover fields) — add with response schemas in E2. `VITE_API_URL` is not restricted to loopback; the Jira token PUT would go wherever it points (advisory). README does not yet document `VITE_API_URL` (out of scope). Flaky PlansPage REQ-UI-042 test awaits Alfred's go-ahead (PR #4 comment).
+glossary_added: none
+
+## T-UI-010 — fix — 2026-12-14T11:42Z → 2026-12-14T11:50Z — result: done
+
+commit: (this commit)
+gates: G2 ✓ (PlansPage tests 3/3 under --coverage) G4 ✓ G7 ✓
+cause: REQ-UI-042 test asserted the "No hay ningún plan pendiente" empty state right after the audit table appeared; it comes from a separate `latest()` query that could still be loading (failed once in CI on 87d8cbc, a BLOCKED.md-only commit). Now awaited with findByText; assertion unchanged. Fixed with Alfred's go-ahead ("procede", 2026-12-14).
+follow_ups: none

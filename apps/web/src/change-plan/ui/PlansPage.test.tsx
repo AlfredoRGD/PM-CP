@@ -40,6 +40,6 @@ describe('REQ-UI-042 audit log', () => {
     const audit = await screen.findByRole('table', { name: 'Registro' });
     expect(audit).toHaveTextContent('4 aplicados, 1 rechazado');
     expect(audit).toHaveTextContent('El ítem había cambiado desde el plan');
-    expect(screen.getByText(/No hay ningún plan pendiente/)).toBeInTheDocument();
+    expect(await screen.findByText(/No hay ningún plan pendiente/)).toBeInTheDocument();
   });
 });
