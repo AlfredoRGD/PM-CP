@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://consola-pm.local/schemas/plan.schema.json",
+  "title": "A computed plan; nothing is sent until it is applied (Art. VI)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "operation",
+    "project",
+    "createdAt",
+    "expiresAt",
+    "changes",
+    "manualJira",
+    "stage",
+    "verifiedCount"
+  ],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "operation": {
+      "type": "string",
+      "enum": [
+        "link-confirm",
+        "state-coherence",
+        "sprint-rollover",
+        "sprint-clone",
+        "capacity",
+        "sprint-compose",
+        "child-from-context",
+        "delivery-deployed",
+        "delivery-relation",
+        "undo"
+      ]
+    },
+    "project": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})$"
+    },
+    "expiresAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})$"
+    },
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["itemId", "itemTitle", "itemType", "field", "before", "after", "revision"],
+        "properties": {
+          "itemId": { "type": "integer", "minimum": 1 },
+          "itemTitle": { "type": "string" },
+          "itemType": { "type": "string", "minLength": 1 },
+          "field": { "type": "string", "minLength": 1 },
+          "before": { "type": "string" },
+          "after": { "type": "string" },
+          "revision": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "manualJira": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "stage": {
+      "type": "string",
+      "enum": ["computed", "reviewed", "canary-verified", "verified", "discarded"]
+    },
+    "verifiedCount": { "type": "integer", "minimum": 0 },
+    "force": { "type": "boolean", "description": "Required for more than 100 changes" }
+  }
+}

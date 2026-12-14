@@ -1,0 +1,10 @@
+# Fictitious project (ejemplo); writes stay off until earned.
+id: proyecto-a
+tenant: org-ejemplo
+name: Proyecto A (ejemplo)
+aliases: [Proyecto A, PA]
+adoProject: Proyecto A
+states: [New, Approved, Committed, Done, Deployed, Removed]
+capabilities: [sprint-rollover, capacity]
+write_enabled: false
+jiraProject: PRJ

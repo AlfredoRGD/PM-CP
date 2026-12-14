@@ -31,6 +31,12 @@ jobs:
         run: bash scripts/gate_spec_lint.sh
       - name: Build
         run: pnpm build
+      # Python core (ADR-0006, REQ-PY-002). Added with Alfred's approval of SPEC-PY-1 (T-PY-005).
+      - uses: astral-sh/setup-uv@v6
+      - name: Python install
+        run: uv sync --locked
+      - name: Python checks
+        run: pnpm check:py
 
   # Evidence screenshots and accessibility on the demo build (ADR-0005, REQ-UI-050/051).
   # Added with Alfred's approval of 2026-12-14 (BLOCKED T-UI-015).

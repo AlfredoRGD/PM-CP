@@ -1,0 +1,60 @@
+# Layer rules of the Python core (ADR-0006, REQ-PY-003). Protected: changes need an ADR.
+[importlinter]
+root_packages =
+    adopm_core
+    adopm_store
+    adopm_ado
+    adopm_jira
+    adopm_rail
+    adopm_api
+
+[importlinter:contract:core-is-pure]
+name = adopm_core imports no other core package
+type = forbidden
+source_modules = adopm_core
+forbidden_modules =
+    adopm_store
+    adopm_ado
+    adopm_jira
+    adopm_rail
+    adopm_api
+
+[importlinter:contract:store-only-core]
+name = adopm_store imports only adopm_core
+type = forbidden
+source_modules = adopm_store
+forbidden_modules =
+    adopm_ado
+    adopm_jira
+    adopm_rail
+    adopm_api
+
+[importlinter:contract:ado-only-core]
+name = adopm_ado imports only adopm_core
+type = forbidden
+source_modules = adopm_ado
+forbidden_modules =
+    adopm_store
+    adopm_jira
+    adopm_rail
+    adopm_api
+
+[importlinter:contract:jira-only-core]
+name = adopm_jira imports only adopm_core
+type = forbidden
+source_modules = adopm_jira
+forbidden_modules =
+    adopm_store
+    adopm_ado
+    adopm_rail
+    adopm_api
+
+[importlinter:contract:rail-only-core]
+name = adopm_rail imports only adopm_core; only adopm_api may use it
+type = forbidden
+source_modules = adopm_rail
+forbidden_modules =
+    adopm_store
+    adopm_ado
+    adopm_jira
+    adopm_api

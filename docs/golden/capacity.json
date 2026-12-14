@@ -1,0 +1,51 @@
+{
+  "rule": "capacity",
+  "cases": [
+    {
+      "name": "prototype example: the team has 25 h spare",
+      "input": {
+        "workingDays": 10,
+        "teamDaysOff": 0,
+        "people": [
+          { "person": "Persona A", "daysOff": 0, "hoursPerDay": 6, "assignedHours": 52 },
+          { "person": "Persona B", "daysOff": 2, "hoursPerDay": 6, "assignedHours": 55 },
+          { "person": "Persona C", "daysOff": 1, "hoursPerDay": 6, "assignedHours": 30 },
+          { "person": "Persona D", "daysOff": 0, "hoursPerDay": 4, "assignedHours": 40 }
+        ]
+      },
+      "expected": {
+        "balanceHours": [8, -7, 24, 0],
+        "totals": { "daysOff": 3, "capacityHours": 202, "assignedHours": 177, "balanceHours": 25 }
+      }
+    },
+    {
+      "name": "a team day off is subtracted from everyone",
+      "input": {
+        "workingDays": 10,
+        "teamDaysOff": 1,
+        "people": [
+          { "person": "Persona A", "daysOff": 0, "hoursPerDay": 6, "assignedHours": 52 },
+          { "person": "Persona B", "daysOff": 2, "hoursPerDay": 6, "assignedHours": 55 },
+          { "person": "Persona C", "daysOff": 1, "hoursPerDay": 6, "assignedHours": 30 },
+          { "person": "Persona D", "daysOff": 0, "hoursPerDay": 4, "assignedHours": 40 }
+        ]
+      },
+      "expected": {
+        "balanceHours": [2, -13, 18, -4],
+        "totals": { "daysOff": 3, "capacityHours": 180, "assignedHours": 177, "balanceHours": 3 }
+      }
+    },
+    {
+      "name": "more days off than working days gives zero capacity, never negative",
+      "input": {
+        "workingDays": 10,
+        "teamDaysOff": 0,
+        "people": [{ "person": "Persona A", "daysOff": 12, "hoursPerDay": 6, "assignedHours": 0 }]
+      },
+      "expected": {
+        "balanceHours": [0],
+        "totals": { "daysOff": 12, "capacityHours": 0, "assignedHours": 0, "balanceHours": 0 }
+      }
+    }
+  ]
+}

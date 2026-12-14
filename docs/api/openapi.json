@@ -1,0 +1,140 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Consola PM · API local",
+    "version": "0.1.0",
+    "description": "Contrato entre la consola y su API local (SPEC-API-1). Una operación por método de puerto (apps/web/src/app/contract.ts). Jira: solo GET. Escrituras solo en /plans, /session, /connections y /dictionaries. Los esquemas de datos se añaden con la API (E2)."
+  },
+  "servers": [{ "url": "http://127.0.0.1:8765" }],
+  "paths": {
+    "/session": {
+      "get": { "operationId": "access.current", "responses": { "200": { "description": "OK" } } },
+      "post": { "operationId": "access.signIn", "responses": { "200": { "description": "OK" } } },
+      "delete": { "operationId": "access.signOut", "responses": { "200": { "description": "OK" } } }
+    },
+    "/connections": {
+      "get": { "operationId": "access.list", "responses": { "200": { "description": "OK" } } }
+    },
+    "/connections/{connectionId}/check": {
+      "post": { "operationId": "access.check", "responses": { "200": { "description": "OK" } } }
+    },
+    "/connections/jira/token": {
+      "put": {
+        "operationId": "access.saveJiraToken",
+        "responses": { "200": { "description": "OK" } }
+      }
+    },
+    "/connections/{organization}/entra": {
+      "put": {
+        "operationId": "access.saveEntraIds",
+        "responses": { "200": { "description": "OK" } }
+      }
+    },
+    "/portfolio/projects": {
+      "get": {
+        "operationId": "portfolio.listProjects",
+        "responses": { "200": { "description": "OK" } }
+      }
+    },
+    "/jira/matching": {
+      "get": {
+        "operationId": "jira-link.matching",
+        "responses": { "200": { "description": "OK" } }
+      }
+    },
+    "/jira/pairs": {
+      "get": {
+        "operationId": "jira-link.linkedPairs",
+        "responses": { "200": { "description": "OK" } }
+      }
+    },
+    "/jira/field-map": {
+      "get": {
+        "operationId": "jira-link.fieldMap",
+        "responses": { "200": { "description": "OK" } }
+      }
+    },
+    "/dictionaries/{pairKind}": {
+      "get": {
+        "operationId": "jira-link.dictionary",
+        "responses": { "200": { "description": "OK" } }
+      },
+      "put": {
+        "operationId": "jira-link.saveDictionary",
+        "responses": { "200": { "description": "OK" } }
+      }
+    },
+    "/sprint/{project}/sprints": {
+      "get": { "operationId": "sprint.sprints", "responses": { "200": { "description": "OK" } } }
+    },
+    "/sprint/{project}/rollover-preview": {
+      "get": {
+        "operationId": "sprint.rolloverPreview",
+        "responses": { "200": { "description": "OK" } }
+      }
+    },
+    "/sprint/{project}/sprints/{sprintId}/capacity": {
+      "get": { "operationId": "sprint.capacity", "responses": { "200": { "description": "OK" } } }
+    },
+    "/sprint/{project}/compose-input": {
+      "get": {
+        "operationId": "sprint.composeInput",
+        "responses": { "200": { "description": "OK" } }
+      }
+    },
+    "/sprint/{project}/parents": {
+      "get": { "operationId": "sprint.parents", "responses": { "200": { "description": "OK" } } }
+    },
+    "/sprint/parents/{parentId}/task-proposals": {
+      "get": {
+        "operationId": "sprint.proposeTasks",
+        "responses": { "200": { "description": "OK" } }
+      }
+    },
+    "/deliveries": {
+      "get": {
+        "operationId": "delivery.deliveries",
+        "responses": { "200": { "description": "OK" } }
+      }
+    },
+    "/deliveries/{deliveryId}/items": {
+      "get": { "operationId": "delivery.items", "responses": { "200": { "description": "OK" } } }
+    },
+    "/plans": {
+      "post": {
+        "operationId": "change-plan.request",
+        "responses": { "200": { "description": "OK" } }
+      }
+    },
+    "/plans/latest": {
+      "get": {
+        "operationId": "change-plan.latest",
+        "responses": { "200": { "description": "OK" } }
+      }
+    },
+    "/plans/{planId}": {
+      "get": { "operationId": "change-plan.get", "responses": { "200": { "description": "OK" } } }
+    },
+    "/plans/{planId}/canary": {
+      "post": {
+        "operationId": "change-plan.runCanary",
+        "responses": { "200": { "description": "OK" } }
+      }
+    },
+    "/plans/{planId}/rest": {
+      "post": {
+        "operationId": "change-plan.applyRest",
+        "responses": { "200": { "description": "OK" } }
+      }
+    },
+    "/plans/{planId}/discard": {
+      "post": {
+        "operationId": "change-plan.discard",
+        "responses": { "200": { "description": "OK" } }
+      }
+    },
+    "/plans/audit": {
+      "get": { "operationId": "change-plan.audit", "responses": { "200": { "description": "OK" } } }
+    }
+  }
+}

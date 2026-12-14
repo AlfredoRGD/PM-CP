@@ -1,0 +1,4 @@
+project: proyecto-ejemplo
+pairs:
+  - jiraKey: PRJ-12
+    itemId: 0

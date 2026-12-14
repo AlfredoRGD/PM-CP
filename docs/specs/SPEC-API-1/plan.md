@@ -1,7 +1,7 @@
 ---
 spec: SPEC-API-1
-status: draft
-approved_by:
+status: approved
+approved_by: Alfred (decision card in the project thread, cmsg_01HU1tDAaYatWy1GX5HZC9LbP4o3Rvz22q6scgDVQaYqbo, option "Aprobar y ampliar alcance")
 adrs: [ADR-0002, ADR-0003]
 ---
 

@@ -1,0 +1,30 @@
+{
+  "rule": "delivery-check",
+  "cases": [
+    {
+      "name": "finished child",
+      "input": { "link": "child", "finished": true },
+      "expected": "ready"
+    },
+    {
+      "name": "finished related",
+      "input": { "link": "related", "finished": true },
+      "expected": "ready"
+    },
+    {
+      "name": "unfinished child",
+      "input": { "link": "child", "finished": false },
+      "expected": "in-progress"
+    },
+    {
+      "name": "finished but not related to the delivery",
+      "input": { "link": "missing", "finished": true },
+      "expected": "missing-relation"
+    },
+    {
+      "name": "unfinished and not related",
+      "input": { "link": "missing", "finished": false },
+      "expected": "missing-relation"
+    }
+  ]
+}

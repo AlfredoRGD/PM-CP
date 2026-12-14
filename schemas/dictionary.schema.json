@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://consola-pm.local/schemas/dictionary.schema.json",
+  "title": "State dictionary for one pair kind; an unclassified state blocks comparison",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["pairKind", "meanings", "unclassified"],
+  "properties": {
+    "pairKind": { "type": "string", "enum": ["pbi-story", "bug-bug", "task-subtask"] },
+    "meanings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label", "ado", "jira", "description", "doneFor"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+          "label": { "type": "string", "minLength": 1 },
+          "ado": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+          "jira": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+          "description": { "type": "string" },
+          "doneFor": { "type": "string", "enum": ["none", "team", "both", "not-applicable"] },
+          "terminalWithdrawn": { "type": "boolean" }
+        }
+      }
+    },
+    "unclassified": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["side", "state", "usedByLinkedItems"],
+        "properties": {
+          "side": { "type": "string", "enum": ["ado", "jira"] },
+          "state": { "type": "string", "minLength": 1 },
+          "usedByLinkedItems": { "type": "integer", "minimum": 0 }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+# Invalid: situation is not a known value.
+fields:
+  - { concept: Prioridad, ado: Priority, jira: Priority, conversion: tabla, situation: maybe }
+priority: []
+types: []

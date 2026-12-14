@@ -1,7 +1,17 @@
 import { clone, delay } from '../../shared/infrastructure/delay';
 import type { ChangePlanPort, PlanRequest } from '../application/ports';
 import type { AuditEntry } from '../domain/audit';
-import { PLAN_TTL_MINUTES, type OperationId, type Plan, type PlanChange } from '../domain/plan';
+import {
+  canRun,
+  PLAN_TTL_MINUTES,
+  type OperationId,
+  type Plan,
+  type PlanChange,
+  type RailStep,
+} from '../domain/plan';
+
+const CANARY_REFUSED = 'La prueba con un ítem solo se hace sobre un plan recién calculado.';
+const REST_REFUSED = 'El resto de cambios solo se aplica tras verificar la prueba con un ítem.';
 
 const CURRENT = 'Sprint 25 (ejemplo)';
 const NEXT = 'Sprint 26 (ejemplo)';
@@ -166,6 +176,11 @@ export function createDemoChangePlan(now: () => Date = () => new Date()): Change
     if (plan === undefined) throw new Error('El plan no existe o ya se descartó.');
     return plan;
   };
+  const ready = (id: string, step: RailStep, refusal: string): Plan => {
+    const plan = find(id);
+    if (!canRun(step, plan)) throw new Error(refusal);
+    return plan;
+  };
   const save = (plan: Plan) => {
     plans.set(plan.id, plan);
     return delay(clone(plan), 400);
@@ -189,9 +204,13 @@ export function createDemoChangePlan(now: () => Date = () => new Date()): Change
     },
     get: (id) => delay(clone(find(id))),
     latest: () => delay(clone([...plans.values()].at(-1) ?? null)),
-    runCanary: (id) => save({ ...find(id), stage: 'canary-verified', verifiedCount: 1 }),
-    applyRest: (id) => {
-      const plan = find(id);
+    // async so a refusal reaches the caller as a rejected promise, like a failed request.
+    runCanary: async (id) => {
+      const plan = ready(id, 'canary', CANARY_REFUSED);
+      return save({ ...plan, stage: 'canary-verified', verifiedCount: 1 });
+    },
+    applyRest: async (id) => {
+      const plan = ready(id, 'rest', REST_REFUSED);
       audit.unshift({
         id: `a${audit.length + 1}`,
         at: now().toISOString().slice(0, 19),

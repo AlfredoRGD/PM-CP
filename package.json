@@ -19,9 +19,11 @@
     "arch": "depcruise apps/web/src --config arch/dependency-cruiser.cjs",
     "audit": "pnpm audit --audit-level=high",
     "secrets": "bash scripts/secret_scan.sh",
-    "check": "pnpm format:check && pnpm lint && pnpm types && pnpm arch && pnpm test && bash scripts/gate_no_suppress.sh",
+    "check": "pnpm format:check && pnpm lint && pnpm types && pnpm arch && pnpm test && bash scripts/gate_no_suppress.sh && pnpm check:py",
     "evidence": "pnpm --filter @consola-pm/web evidence",
-    "a11y": "pnpm --filter @consola-pm/web a11y"
+    "a11y": "pnpm --filter @consola-pm/web a11y",
+    "test:py": "uv run pytest",
+    "check:py": "uv run ruff format --check . && uv run ruff check . && uv run mypy && uv run pytest && uv run coverage report --include='packages/adopm_core/*' --fail-under=90"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
