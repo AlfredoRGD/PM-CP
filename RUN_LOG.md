@@ -204,3 +204,8 @@ gates: G0 ✓ G1 ✓ (red state: `pnpm lint` failed with `.venv/` in the repo) G
 assumptions: CI installs uv with astral-sh/setup-uv and runs `uv sync --locked` then `pnpm check:py`, the same string as package.json (AGENTS §3); eslint ignores `.venv/**` only, per Alfred's card cmsg_01HU1tDAaYatWy1GX5HZC9Lb2gsii6xSfR63Mi8yDCxYVZ.
 follow_ups: AGENTS.md §3 does not list `check:py` (reached through `pnpm check`; ADR-0006 documents it). Outside this task's files:.
 glossary_added: none
+
+## T-PY-005 — 2026-12-14T17:16Z — result: done
+
+commit: a41feca
+gates: G8 ✓ — PR #5 gates job green on a41feca, including "Python install" (`uv sync --locked`) and "Python checks" (`pnpm check:py`); evidence-a11y green.
