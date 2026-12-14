@@ -1,9 +1,9 @@
 ---
 id: SPEC-API-1
 title: Contrato entre la consola y su API local (F3)
-status: draft # pendiente de aprobación humana
-approved_by:
-approved_at:
+status: approved
+approved_by: Alfred (decision card in the project thread, cmsg_01HU1tDAaYatWy1GX5HZC9LbP4o3Rvz22q6scgDVQaYqbo, option "Aprobar y ampliar alcance")
+approved_at: 2026-12-14T09:51:54Z
 bounded_context: access, portfolio, jira-link, sprint, delivery, change-plan, app
 risk: medium
 controls: []
@@ -80,4 +80,4 @@ The backend itself (E0 Python, E1 simulator, E2 API). Authentication of the loca
 
 ## 9. Open questions
 
-- [NEEDS CLARIFICATION] Aprobación de esta spec.
+- Ninguna. Aprobada por Alfred el 2026-12-14 (ver `approved_by`).

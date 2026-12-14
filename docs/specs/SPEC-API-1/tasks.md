@@ -1,6 +1,6 @@
 ---
 spec: SPEC-API-1
-plan_approved: false
+plan_approved: true
 generated_at: 2026-12-14
 ---
 
@@ -13,7 +13,7 @@ type: test
 refs: REQ-API-001
 depends_on:
 risk: low
-files: apps/web/src/access/, apps/web/src/portfolio/, apps/web/src/jira-link/, apps/web/src/sprint/, apps/web/src/delivery/, apps/web/src/change-plan/
+files: apps/web/src/access/, apps/web/src/portfolio/, apps/web/src/jira-link/, apps/web/src/sprint/, apps/web/src/delivery/, apps/web/src/change-plan/, apps/web/src/shared/application/, apps/web/src/test/
 may_create:
 verify: pnpm test:req REQ-API-001
 notes:
