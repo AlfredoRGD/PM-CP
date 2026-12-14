@@ -96,7 +96,7 @@ notes: avisa de V-08 a Alfred; no valida por él.
 
 status: blocked
 type: spec
-refs:
+refs: REQ-DEL-010 (provisional: el REQ propio se redactará tras H-10)
 depends_on: H-10
 risk: high
 files:

@@ -54,7 +54,7 @@ Se reutiliza «Conexión» (`docs/domain/ubiquitous-language.md`). Términos nue
 | REQ-AUT-012 | When the console lists or checks connections, the API shall answer `access.list` and `access.check` in the shape of the connections port; no token appears in any response or log.                                         |
 | REQ-AUT-013 | When the user saves the Jira token or the Entra identifiers, the API shall send the token to the keychain and the identifiers to the configuration, validated against its schema; the token shall never touch disk or log. |
 | REQ-AUT-014 | Where the console uses the API and a real sign-in is configured, sign-in shall open the browser and wait; success, cancellation and timeout shall each show their own message.                                             |
-| REQ-AUT-015 | When the session expires on a screen served by the API, the console shall ask to sign in again in place and return to the same screen (extends REQ-ACC-002 to a real expiry).                                              |
+| REQ-AUT-015 | When the session expires on a screen served by the API, the console shall ask to sign in again in place and return to the same screen (extends ACC-002 to a real expiry).                                                  |
 | REQ-AUT-016 | The epic report shall list the differences with the prototype, and `just smoke-auth` shall run the guided real sign-in checklist for Alfred (V-02, H-05, H-06) without any agent holding a credential.                     |
 
 ## 5. Acceptance criteria
@@ -151,9 +151,9 @@ Lectores de Azure DevOps y Jira más allá de la comprobación (E4). Aplicar pla
 
 ## 10. Backlog ya cubierto o fusionado
 
-- **E3-13** (pantalla `/conexiones`): existe desde F1 (`apps/web/src/access/ui/ConnectionsPage.tsx`, REQ-UI-006); solo se conecta a la API (T-AUT-112).
-- **E3-14 y E3-15** (asistentes de Entra y de Jira): existen en demo (`ConnectionSetup.tsx`, REQ-ACC-001); solo se conectan a la API (T-AUT-113).
-- **E3-17** (sesión caducada en línea): el diálogo existe (`SessionExpiredDialog.tsx`, REQ-ACC-002); queda la caducidad real (T-AUT-114).
+- **E3-13** (pantalla `/conexiones`): existe desde F1 (`apps/web/src/access/ui/ConnectionsPage.tsx`, UI-006); solo se conecta a la API (T-AUT-112).
+- **E3-14 y E3-15** (asistentes de Entra y de Jira): existen en demo (`ConnectionSetup.tsx`, ACC-001); solo se conectan a la API (T-AUT-113).
+- **E3-17** (sesión caducada en línea): el diálogo existe (`SessionExpiredDialog.tsx`, ACC-002); queda la caducidad real (T-AUT-114).
 - **E3-12** (rutas): las operaciones ya existen reservadas como «no implementado» (`packages/adopm_api/.../reserved_routes.py`); pasan a implementadas.
 - **E3-02+E3-03** se fusionan (T-AUT-103); **E3-06+E3-07** se fusionan (T-AUT-106); **E3-09** se fusiona con **E3-08** (T-AUT-108); **E3-18** se fusiona con el cierre (T-AUT-115).
 

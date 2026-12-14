@@ -40,7 +40,7 @@ Existentes y reutilizados: Estimación, `MIN_REFERENCES`, Plan, `PlanRequest` (`
 
 ## 4. Requirements (EARS)
 
-IDs verificados sin choque con las specs existentes (prefijos usados: ACC, API, DEL, JIR, PY, SIM, SPR, STA, UI). REQ-UI-023 (SPEC-UI-1) sigue vigente para la pantalla en modo demo.
+IDs verificados sin choque con las specs existentes (prefijos usados: ACC, API, DEL, JIR, PY, SIM, SPR, STA, UI). UI-023 (SPEC-UI-1) sigue vigente para la pantalla en modo demo.
 
 | ID          | Requirement                                                                                                                                                                                                                |
 | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -140,7 +140,7 @@ Probables colisiones con otras épicas (E3–E10, SPEC-JIRA-1 y demás): `pyproj
 ## 12. Tareas del backlog absorbidas o descartadas
 
 - E8-02 (regla): la mediana y la marca «sin apoyo» ya existen en TypeScript (`apps/web/src/sprint/domain/estimate.ts`, F1; casos en `docs/golden/estimate.json`). Queda solo el núcleo Python contra el mismo fichero.
-- E8-08 (pantalla): `NewTasksPage.tsx` existe desde F1 (REQ-UI-023); queda conectarla a la API (T-EST-108), no reescribirla.
-- E8-01: «Devuelve las referencias sembradas»: el simulador ya sirve consulta WIQL por iteración, estado, tipo y asignado (REQ-SIM-003); no se amplía.
+- E8-08 (pantalla): `NewTasksPage.tsx` existe desde F1 (UI-023); queda conectarla a la API (T-EST-108), no reescribirla.
+- E8-01: «Devuelve las referencias sembradas»: el simulador ya sirve consulta WIQL por iteración, estado, tipo y asignado (SIM-003); no se amplía.
 - E8-07: se fusiona con la operación `sprint.proposeTasks` del contrato de SPEC-API-1; no se crea `/tasks/propose`.
 - E2-01/E2-02: parcialmente cubiertos por SPEC-API-2 (puerto y modelo de proyectos solamente).

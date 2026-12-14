@@ -17,10 +17,10 @@ Las pantallas de Generar sprint, Capacidad y Conformar existen en modo demo (F1/
 
 Origen: backlog E6-01 a E6-24 (`docs/backlog/plan-original-215.md`, sección E6). Ya cubierto por F1/F2/E2 y por tanto **descartado o fusionado**:
 
-- E6-07, E6-08, E6-09 (formulario, vista previa y recorrido de Generar sprint): pantallas hechas en F1/F2 (REQ-UI-020/021, `GenerateSprintPage.tsx`) → se fusionan en T-SPR-116 «conectar y pasar el contrato».
-- E6-16, E6-17, E6-23 (pantallas de capacidad y conformar): hechas (REQ-UI-022, REQ-SPR-001/002, `CapacityPage.tsx`, `ComposeSprintPage.tsx`) → fusionadas en T-SPR-106 y T-SPR-124.
+- E6-07, E6-08, E6-09 (formulario, vista previa y recorrido de Generar sprint): pantallas hechas en F1/F2 (UI-020/021, `GenerateSprintPage.tsx`) → se fusionan en T-SPR-116 «conectar y pasar el contrato».
+- E6-16, E6-17, E6-23 (pantallas de capacidad y conformar): hechas (UI-022, SPR-001/002, `CapacityPage.tsx`, `ComposeSprintPage.tsx`) → fusionadas en T-SPR-106 y T-SPR-124.
 - E6-12 y E6-13 se fusionan (T-SPR-103); E6-19 y E6-20 se parten distinto (T-SPR-120/121).
-- Las rutas ya están reservadas como «no implementado» en E2 (REQ-API-010): `sprint.sprints`, `sprint.rolloverPreview`, `sprint.capacity`, `sprint.composeInput` (`docs/api/openapi.json`); se implementan, no se crean.
+- Las rutas ya están reservadas como «no implementado» en E2 (API-010): `sprint.sprints`, `sprint.rolloverPreview`, `sprint.capacity`, `sprint.composeInput` (`docs/api/openapi.json`); se implementan, no se crean.
 
 ## 2. Actors
 
@@ -45,7 +45,7 @@ Se reutilizan Capacidad, Margen, Conformar sprint (glosario). Propuestos:
 
 ## 4. Requirements (EARS)
 
-REQ-SPR-001/002 ya existen (SPEC-UI-1) y no se redefinen; aquí se continúa desde 003.
+SPR-001/002 ya existen (SPEC-UI-1) y no se redefinen; aquí se continúa desde 003.
 
 | ID          | Requirement                                                                                                                                                                                                     |
 | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -100,23 +100,39 @@ REQ-SPR-001/002 ya existen (SPEC-UI-1) y no se redefinen; aquí se continúa des
 
 - Given edited days off, Then the plan has `set_capacity` steps; applied and undone in the simulator, capacity returns to the initial values.
 
-### REQ-SPR-010 / 011
+### REQ-SPR-010
+
+### REQ-SPR-011
 
 - Given scenario «sprint a medias» and states [Active, To Do], Then exactly those items are selected. Given an exception id and a parent with open and closed children, Then open children are included and the exception is not.
 
-### REQ-SPR-012 / 013 / 014
+### REQ-SPR-012
+
+### REQ-SPR-013
+
+### REQ-SPR-014
 
 - Reference plans are stable (same input, same plan); a clone step carries the assignee; a missing target iteration yields a `create_iteration` first step, and applying in the simulator leaves the iteration with the items.
 
-### REQ-SPR-015 / 016
+### REQ-SPR-015
+
+### REQ-SPR-016
 
 - Preview equals the plan's moves/stays per type; the screen opens the plan; no Jira call occurs.
 
-### REQ-SPR-017 / 018 / 019
+### REQ-SPR-017
+
+### REQ-SPR-018
+
+### REQ-SPR-019
 
 - Given priorities, Then order and cumulative are as the golden `docs/golden/compose.json`; a sprint that fits in total and not for one person flags that person; internal items are never auto-selected.
 
-### REQ-SPR-020 / 021 / 022
+### REQ-SPR-020
+
+### REQ-SPR-021
+
+### REQ-SPR-022
 
 - Toggling an item changes the margin by its hours; the sprint contract (`SPRINT_CONTRACT`) passes for the HTTP adapter; the validator passes on `docs/acceptance/E6.md`.
 

@@ -53,7 +53,7 @@ Origen: backlog E4 (`docs/backlog/plan-original-215.md` E4-01 a E4-20); Alfred e
 | REQ-STO-011 | When a response from Azure DevOps or Jira is read, the reader shall return domain models; no raw response shall cross the port.                                                                                   |
 | REQ-STO-012 | When discovery runs on an Azure DevOps project, it shall propose `projects/<project>.yaml` as a difference that validates; it shall never overwrite an existing file.                                             |
 | REQ-STO-013 | When discovery runs on Jira, it shall report statuses, priorities, types and fields read; the report of the simulator shall match its seed.                                                                       |
-| REQ-STO-014 | The API shall expose the onboarding routes (organisation, discovery, acceptance); acceptance shall save the proposal through the store; a state not read shall never be guessed (REQ-JIR-002).                    |
+| REQ-STO-014 | The API shall expose the onboarding routes (organisation, discovery, acceptance); acceptance shall save the proposal through the store; a state not read shall never be guessed (JIR-002).                        |
 | REQ-STO-015 | The console shall offer a three-step project onboarding with the difference in view; accepting a fifth project shall make it appear in the project list.                                                          |
 | REQ-STO-016 | When the console asks for a project summary, the API shall return it with the current sprint, and the home screen shall use it; if the API fails, the screen shall show the error with retry and no example data. |
 | REQ-STO-017 | The epic report shall list differences with the prototype and warn that V-03 awaits Alfred; real discovery shall be left to Alfred (H-07) and never run by an agent.                                              |
@@ -90,7 +90,7 @@ Origen: backlog E4 (`docs/backlog/plan-original-215.md` E4-01 a E4-20); Alfred e
 
 ### REQ-STO-008
 
-- Given four reference filters, Then each text equals its expected text; Given a filter outside the subset allowed by REQ-SIM-003, Then it is rejected before sending.
+- Given four reference filters, Then each text equals its expected text; Given a filter outside the subset allowed by SIM-003, Then it is rejected before sending.
 
 ### REQ-STO-009
 
@@ -152,13 +152,13 @@ Real credentials, sign-in and the credential provider (E3). Write rail, plans an
 4. **450 ítems**: la semilla actual no los tiene (`tools/sim/seed/seed.json`). Propuesta: un generador en la prueba (fixture), sin ampliar la semilla; si se ampliase la semilla, es tarea de otra spec (SPEC-SIM-1).
 5. **Credenciales del transporte**: sin proveedor de credenciales (E3-01), el transporte recibe el token por parámetro (patrón de `AdoProjectReader`). Propuesta: así hasta E3.
 6. **`just smoke-discover`**: no se verificó que el repo use `just`; hoy hay `pnpm` y `scripts/`. Propuesta: `scripts/smoke_discover.sh` + alias `pnpm smoke:discover`.
-7. **Rutas nuevas** (`/onboarding/*`, `/projects/{id}/summary`) no están en `docs/api/openapi.json` (verificado: no constan). Propuesta: ampliar el contrato en T-STO-416/418 y regenerar el cliente (REQ-API-011/012).
+7. **Rutas nuevas** (`/onboarding/*`, `/projects/{id}/summary`) no están en `docs/api/openapi.json` (verificado: no constan). Propuesta: ampliar el contrato en T-STO-416/418 y regenerar el cliente (API-011/012).
 8. **Tamaño**: 20 tareas, una por fila del backlog.
 
 ## 10. Backlog tasks dropped, merged or reduced
 
 - E4-05 (transporte): `httpx` ya fue aceptado en ADR-0008 y el lector mínimo existe con `urllib`; se mantiene como tarea (timeouts, identificador, redacción) y reemplaza ese lector en T-STO-412.
-- E4-19 (inicio con datos leídos): F2/E2 ya llevan el inicio a `portfolio.listProjects` por la API (SPEC-API-2, REQ-API-009/013); queda reducida a consumir el resumen (T-STO-419).
+- E4-19 (inicio con datos leídos): F2/E2 ya llevan el inicio a `portfolio.listProjects` por la API (SPEC-API-2, API-009/013); queda reducida a consumir el resumen (T-STO-419).
 - E4-01 depende de E0-25 (`adopm init`), que SPEC-PY-1 dejó fuera (§7); se asume el directorio de configuración dado por parámetro y se anota en §9.
 - Resto de E4: sin cambios; ninguna fila queda suprimida.
 

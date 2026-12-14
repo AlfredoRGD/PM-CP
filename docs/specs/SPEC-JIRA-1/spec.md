@@ -39,7 +39,7 @@ Términos existentes reutilizados: Pareja, Candidato, Diccionario de estados, Si
 
 ## 4. Requirements (EARS)
 
-Continúan REQ-JIR-001/002 (SPEC-UI-1). IDs libres verificados: `grep REQ-JIR docs` solo da 001 y 002.
+Continúan JIR-001/002 (SPEC-UI-1). IDs libres verificados: `grep REQ-JIR docs` solo da 001 y 002.
 
 | ID          | Requirement                                                                                                                                                                                   |
 | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -101,11 +101,17 @@ Continúan REQ-JIR-001/002 (SPEC-UI-1). IDs libres verificados: `grep REQ-JIR do
 
 - Given a save, Then the API answers 200 and one history entry exists; an invalid dictionary answers 422 and persists nothing.
 
-### REQ-JIR-012 / 013 / 014
+### REQ-JIR-012
+
+### REQ-JIR-013
+
+### REQ-JIR-014
 
 - Given one case per converter, Then each converts or reports; given the simulator's custom field, Then it appears unmapped.
 
-### REQ-JIR-015 / 016
+### REQ-JIR-015
+
+### REQ-JIR-016
 
 - Given sembrados states and drifts, Then the reference plan is exact and Jira-behind cases yield instructions, never a Jira call.
 
@@ -156,7 +162,7 @@ Real dictionary and homologation content (H-09). Any real connection (H-05..H-07
 ## Tareas del backlog descartadas o fusionadas
 
 - E7-09 (`PairCard`) y la parte de interfaz de E7-10/15/20/25: ya hechas en F1/F2 (`MatchingPage`, `DictionaryPage`, `FieldMapPage`, `CoherencePage`); quedan solo como «conectar a la API» (T-JIR-108/112/116/120).
-- E7-11/12 (modelo y traducción): la lógica TS existe (`dictionary.ts`, REQ-JIR-001/002); aquí solo se porta a Python contra el JSON dorado.
+- E7-11/12 (modelo y traducción): la lógica TS existe (`dictionary.ts`, JIR-001/002); aquí solo se porta a Python contra el JSON dorado.
 - E7-23 usa la lista `manualJira` ya modelada en `schemas/pending.schema.json` (E0-22 hecho).
 - E0-20..22 (esquemas) ya existen en `schemas/`.
 

@@ -36,7 +36,7 @@ Origen: backlog E9 (`docs/backlog/plan-original-215.md` E9-01 a E9-08; E9-09 que
 
 ## 4. Requirements (EARS)
 
-REQ-DEL-001 vive en SPEC-UI-1 (correo cliente por clave Jira, sin trabajo interno; correo equipo por número ADO). Aquí se continúa la numeración.
+DEL-001 vive en SPEC-UI-1 (correo cliente por clave Jira, sin trabajo interno; correo equipo por número ADO). Aquí se continúa la numeración.
 
 | ID          | Requirement                                                                                                                                                                                                                              |
 | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -102,7 +102,7 @@ REQ-DEL-001 vive en SPEC-UI-1 (correo cliente por clave Jira, sin trabajo intern
 
 ### Backlog tasks dropped or merged
 
-- Done before by F1/F2/E2: the screen, marks, copy/open-in-mail and demo adapters (F1-12, `apps/web/src/delivery/`); the four-combination drafting in TypeScript (`domain/email.ts`); the scenario «delivery incompleta» in demo (F2-7) and in the simulator (REQ-SIM-015).
+- Done before by F1/F2/E2: the screen, marks, copy/open-in-mail and demo adapters (F1-12, `apps/web/src/delivery/`); the four-combination drafting in TypeScript (`domain/email.ts`); the scenario «delivery incompleta» in demo (F2-7) and in the simulator (SIM-015).
 - E9-04 and E9-05 merge into T-DEL-004: the wording already exists in TypeScript; the work is its Python port against shared golden cases.
 - E9-07 shrinks to wiring the existing page to the API (T-DEL-006).
 - E9-09: not planned here (HALT, H-10).
@@ -122,7 +122,7 @@ Probables conflictos con otras épicas (SPEC-STORE-1, SPEC-WRITE-1 y otras): `py
 
 ## 9. Open questions
 
-1. [NEEDS CLARIFICATION] ¿Cómo se identifica la «rama de SBX» y «fusionado»? Propuesta: nombre de rama configurable por proyecto en `projects/<proyecto>.yaml` (E4) y fusionado = enlace a pull request completado con esa rama destino (REQ-SIM-009).
+1. [NEEDS CLARIFICATION] ¿Cómo se identifica la «rama de SBX» y «fusionado»? Propuesta: nombre de rama configurable por proyecto en `projects/<proyecto>.yaml` (E4) y fusionado = enlace a pull request completado con esa rama destino (SIM-009).
 2. [NEEDS CLARIFICATION] ¿Plantillas por defecto en el paquete o copiadas a la carpeta de trabajo (`adopm init`, E0-25)? Propuesta: por defecto en el paquete, sustituibles por la copia de la carpeta si existe.
 3. [NEEDS CLARIFICATION] ¿Los ítems «en curso» se excluyen del plan o bloquean todo el plan? Propuesta: se excluyen con motivo (REQ-DEL-005).
 4. Firma del correo: propuesta, valor configurable en la carpeta de trabajo; vacío por defecto.
