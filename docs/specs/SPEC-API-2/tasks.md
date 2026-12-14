@@ -89,7 +89,7 @@ verify: pnpm test:py -k REQ_API_010
 
 ### T-API-108 — Esquemas de respuesta en el contrato y validación
 
-status: todo
+status: done
 type: feature
 refs: REQ-API-011
 depends_on: T-API-106

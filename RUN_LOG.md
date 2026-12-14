@@ -299,3 +299,12 @@ assumptions: HTTP 501 with {error: not_implemented, operation}; the reserved lis
 refactors_deferred: none
 follow_ups: the list is a copy of the contract (kept in step by test), not generated.
 glossary_added: none
+
+## T-API-108 — 2026-12-14T20:40Z → 2026-12-14T20:55Z — result: done
+
+commit: see git log (feat(api): response schemas in the contract)
+gates: G1 ✓ G2 ✓ (139 web + 180 Python) G3 ✓ G4 ✓ G5 ✓ G6 ✓ G7 ✓ G8 ✓
+assumptions: schemas only for the three implemented operations (Session, SessionOpened, Project); validated with jsonschema (dev dependency) in the test; error answers (401/501/502) are not yet in the contract.
+refactors_deferred: none
+follow_ups: add error-response schemas when the client is generated (T-API-109).
+glossary_added: none
