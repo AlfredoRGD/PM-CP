@@ -196,3 +196,11 @@ assumptions: fields follow the frontend contracts the backend must satisfy (ADR-
 reviewer: first pass FAIL — "links" property (forbidden synonym), fields without a source (audit planId/prevHash/hash, pending createdAt/resolvedAt, pair confirmedAt/confirmedBy), missing glossary term. All fixed: renamed to `pairs`, unsourced fields removed, glossary row added. Second pass FAIL — pending used `items` and a per-key shape the contract lacks; pair used `adoId`. Fixed: `manualJira: string[]`, `itemId`.
 follow_ups: the hash-chained audit (original backlog E5-18) is not in SPEC-PY-1; it enters the audit schema when its spec does.
 glossary_added: Acción manual Jira
+
+## T-PY-005 — 2026-12-14T17:12Z → 2026-12-14T17:35Z — result: pending CI (status stays todo until the PR #5 gates job is green)
+
+commit: (this commit)
+gates: G0 ✓ G1 ✓ (red state: `pnpm lint` failed with `.venv/` in the repo) G2 ✓ (139 web + 41 Python, `.venv/` in the repo) G3 ✓ G4 ✓ G5 ✓ (no new deps) G6 ✓ G7 ✓ G8 after CI
+assumptions: CI installs uv with astral-sh/setup-uv and runs `uv sync --locked` then `pnpm check:py`, the same string as package.json (AGENTS §3); eslint ignores `.venv/**` only, per Alfred's card cmsg_01HU1tDAaYatWy1GX5HZC9Lb2gsii6xSfR63Mi8yDCxYVZ.
+follow_ups: AGENTS.md §3 does not list `check:py` (reached through `pnpm check`; ADR-0006 documents it). Outside this task's files:.
+glossary_added: none
