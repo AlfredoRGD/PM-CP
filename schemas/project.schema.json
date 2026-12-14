@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://consola-pm.local/schemas/project.schema.json",
+  "title": "Project the console operates; writes stay off until earned",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "tenant", "name", "aliases", "adoProject", "capabilities", "write_enabled"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "tenant": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "name": { "type": "string", "minLength": 1 },
+    "aliases": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "adoProject": { "type": "string", "minLength": 1 },
+    "states": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "description": "Read from the project by discovery, never guessed"
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "link-confirm",
+          "state-coherence",
+          "sprint-rollover",
+          "sprint-clone",
+          "capacity",
+          "sprint-compose",
+          "child-from-context",
+          "delivery-deployed",
+          "delivery-relation",
+          "undo"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "write_enabled": { "type": "boolean", "default": false },
+    "jiraProject": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9]+$",
+      "description": "Set only for a project with a Jira counterpart"
+    }
+  }
+}

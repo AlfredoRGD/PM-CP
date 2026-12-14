@@ -1,0 +1,5 @@
+# Invalid: doneFor is not one of none, team, both, not-applicable.
+pairKind: bug-bug
+meanings:
+  - { id: pending, label: Pendiente, ado: [New], jira: [To Do], description: '', doneFor: done }
+unclassified: []

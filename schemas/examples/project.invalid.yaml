@@ -1,0 +1,8 @@
+# Invalid: write_enabled must be a boolean.
+id: proyecto-a
+tenant: org-ejemplo
+name: Proyecto A (ejemplo)
+aliases: [Proyecto A]
+adoProject: Proyecto A
+capabilities: [capacity]
+write_enabled: 'yes'

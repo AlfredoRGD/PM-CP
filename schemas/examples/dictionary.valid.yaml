@@ -1,0 +1,21 @@
+pairKind: bug-bug
+meanings:
+  - { id: pending, label: Pendiente, ado: [New], jira: [To Do], description: '', doneFor: none }
+  - {
+      id: review,
+      label: En validación,
+      ado: [Done],
+      jira: [In Review],
+      description: '',
+      doneFor: team,
+    }
+  - {
+      id: delivered,
+      label: Entregado,
+      ado: [Deployed],
+      jira: [Done],
+      description: '',
+      doneFor: both,
+    }
+unclassified:
+  - { side: jira, state: Blocked, usedByLinkedItems: 1 }

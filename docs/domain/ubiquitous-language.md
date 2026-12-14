@@ -35,6 +35,8 @@ Shared vocabulary for conversation (Spanish, as the user speaks), specs, tests a
 | Escenario de ejemplo     | Named set of example data chosen from the page address                                          | app         | `ScenarioName`                     | no          |
 | Contrato                 | Checks every adapter of a port must pass, example or real; returns what is wrong                | shared      | `Contract`                         | no          |
 | Etapa requerida          | Stage a plan must be in for the next step of the write rail (canary, rest)                      | change-plan | `RailStep`, `canRun`               | no          |
+| Núcleo                   | Python half that holds the rules, the readers and the write rail                                | core        | `adopm_core` … `adopm_api`         | no          |
+| Esquema                  | Definition of the valid shape of a configuration file                                           | core        | `schemas/<kind>.schema.json`       | no          |
 
 Forbidden synonyms:
 

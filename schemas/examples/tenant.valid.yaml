@@ -1,0 +1,6 @@
+# Fictitious organisation (ejemplo). Credentials are Keychain references, never values.
+id: org-ejemplo
+organization: org-ejemplo
+credentials:
+  read: keychain://consola-pm/org-ejemplo/read
+  write: keychain://consola-pm/org-ejemplo/write

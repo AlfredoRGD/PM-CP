@@ -178,3 +178,12 @@ glossary_added: none
 ## T-PY-001, T-PY-002, T-PY-003 — correction — 2026-12-14T15:35Z
 
 gates: G5 was recorded as ✓ but `scripts/gate_deps.sh` was not run. It fails for all three: they change pyproject.toml/uv.lock and their task blocks have no `adr:` line (T-PY-001..003 are `type: architecture`; ADR-0006 is accepted but not referenced in the block). Found by the reviewer on T-PY-004a. Needs a human to add `adr: ADR-0006` to the blocks (agents may only change `status:`); T-PY-004a is held until then.
+
+## T-PY-004a — 2026-12-14T15:20Z → 2026-12-14T16:05Z — result: done
+
+commit: (this commit)
+gates: G0 ✓ G1 ✓ (REQ-PY-005 tests red before schemas) G2 ✓ (33 Python tests) G4 ✓ G5 ✓ (gate_deps exit 0 after Alfred linked the tasks to ADR-0006, card cmsg_01HU1tDAaYatWy1GX5HZC9Lb78bgShgGHz3Af3mhB8GVE7; jsonschema, pyyaml and stubs named in ADR-0006) G6 ✓ (~246 non-test lines) G7 ✓
+assumptions: schemas per SPEC-PY-1 REQ-PY-005; credentials only as `keychain://` refs (constitution Art. VIII); capabilities enum = OperationIds; fictitious example data only.
+reviewer: FAIL on G5 only (now resolved); minor: example jiraProject changed to fictitious `PRJ`, client name removed from schema text.
+follow_ups: test_schemas WRONG_FIELD must grow with T-PY-004b schemas. `pnpm lint` fails when `.venv/` sits in the repo (eslint scans import-linter's bundled JS; eslint.config.js is protected and does not ignore `.venv/**`). Since T-PY-003; G4 there was run with check:py only. Verified this task with the venv outside the repo (UV_PROJECT_ENVIRONMENT). Needs a human decision before T-PY-005.
+glossary_added: Núcleo, Esquema

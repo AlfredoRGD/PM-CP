@@ -47,7 +47,7 @@ notes: protected config (arch rules) created once, under ADR-0006. uv.lock added
 
 ### T-PY-004a — Configuration schemas: organisations, projects, dictionary, field map
 
-status: todo
+status: done
 type: architecture
 adr: ADR-0006
 refs: REQ-PY-005

@@ -1,0 +1,5 @@
+# Invalid: the read credential is a literal value instead of a Keychain reference.
+id: org-ejemplo
+organization: org-ejemplo
+credentials:
+  read: plain-text-value

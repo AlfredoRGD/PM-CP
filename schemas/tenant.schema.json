@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://consola-pm.local/schemas/tenant.schema.json",
+  "title": "Azure DevOps organisation and where its credentials live",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "organization", "credentials"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "organization": { "type": "string", "minLength": 1 },
+    "credentials": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["read"],
+      "properties": {
+        "read": {
+          "type": "string",
+          "pattern": "^keychain://[^\\s]+$",
+          "description": "Reference to a macOS Keychain item; never the secret itself (Art. VIII)"
+        },
+        "write": {
+          "type": "string",
+          "pattern": "^keychain://[^\\s]+$",
+          "description": "Reference to a macOS Keychain item; never the secret itself (Art. VIII)"
+        }
+      }
+    }
+  }
+}

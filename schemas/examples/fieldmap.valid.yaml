@@ -1,0 +1,7 @@
+fields:
+  - { concept: Prioridad, ado: Priority, jira: Priority, conversion: tabla, situation: table }
+  - { concept: Título, ado: Title, jira: Summary, conversion: igual, situation: same }
+priority:
+  - { jira: Highest, ado: '1' }
+types:
+  - { jira: Story, ado: PBI }

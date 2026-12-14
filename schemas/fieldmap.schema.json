@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://consola-pm.local/schemas/fieldmap.schema.json",
+  "title": "Field homologation between Jira and Azure DevOps",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["fields", "priority", "types"],
+  "properties": {
+    "fields": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["concept", "ado", "jira", "conversion", "situation"],
+        "properties": {
+          "concept": { "type": "string", "minLength": 1 },
+          "ado": { "type": "string" },
+          "adoNote": { "type": "string" },
+          "jira": { "type": "string" },
+          "jiraNote": { "type": "string" },
+          "conversion": { "type": "string" },
+          "situation": {
+            "type": "string",
+            "enum": ["same", "converted", "table", "divergent", "no-equivalent", "undecided"]
+          }
+        }
+      }
+    },
+    "priority": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["jira", "ado"],
+        "properties": {
+          "jira": { "type": "string", "minLength": 1 },
+          "ado": { "type": "string", "minLength": 1 },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "types": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["jira", "ado"],
+        "properties": {
+          "jira": { "type": "string", "minLength": 1 },
+          "ado": { "type": "string", "minLength": 1 },
+          "note": { "type": "string" }
+        }
+      }
+    }
+  }
+}
