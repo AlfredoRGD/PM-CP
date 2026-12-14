@@ -140,3 +140,10 @@ process_note: tasks.md `files:`/`notes:` were edited to record Alfred's decision
 refactors_deferred: none
 follow_ups: openapi.json declares no query parameters (`project`, `scope`, rollover fields) — add with response schemas in E2. `VITE_API_URL` is not restricted to loopback; the Jira token PUT would go wherever it points (advisory). README does not yet document `VITE_API_URL` (out of scope). Flaky PlansPage REQ-UI-042 test awaits Alfred's go-ahead (PR #4 comment).
 glossary_added: none
+
+## T-UI-010 — fix — 2026-12-14T11:42Z → 2026-12-14T11:50Z — result: done
+
+commit: (this commit)
+gates: G2 ✓ (PlansPage tests 3/3 under --coverage) G4 ✓ G7 ✓
+cause: REQ-UI-042 test asserted the "No hay ningún plan pendiente" empty state right after the audit table appeared; it comes from a separate `latest()` query that could still be loading (failed once in CI on 87d8cbc, a BLOCKED.md-only commit). Now awaited with findByText; assertion unchanged. Fixed with Alfred's go-ahead ("procede", 2026-12-14).
+follow_ups: none
