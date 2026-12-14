@@ -245,3 +245,12 @@ assumptions: official 7.1 docs cited in docstrings; "supuesto documentado": 412 
 refactors_deferred: `Request.query` (blocks T-SIM-006 validateOnly: needs common.py, Alfred's approval requested).
 follow_ups: relation code arrived with T-SIM-005 (tested in 007); malformed bodies give 500 in iterations/capacity.
 glossary_added: none
+
+## T-SIM-006, 016 — 2026-12-14T18:30Z → 2026-12-14T18:50Z — result: done
+
+commits: 7dc5ea3 (006) 07bea2f (016); 05b6316 fixes the health route under T-SIM-014 so `/health` needs no token
+gates: G0 ✓ G2 ✓ (143 Python tests) G3 ✓ G4 ✓ G5 ✓ G6 ✓ (common.py for T-SIM-006 approved by card cmsg_01HU1tDAaYatWy1GX5HZC9LbAmKtVccUc1SRe2ZbxvPSq3) G7 ✓ G8 ✓
+assumptions: `pnpm sim` (ADR default); ports 8101/8102/8103; forbidden transition answers 400 (undocumented, "supuesto documentado"); validate-only returns the would-be item with rev unchanged.
+refactors_deferred: `JiraServer.start` override can use `Request.query` now (outside any task's files).
+follow_ups: `tools/` not in coverage `source`; T-SIM-014 and T-SIM-015 touched ado/app.py, seed/**init**.py and jira/app.py outside files: (approval requested).
+glossary_added: none

@@ -42,3 +42,9 @@ def test_REQ_SIM_016_a_scenario_can_be_chosen_at_start() -> None:
     finally:
         for server, _ in started.values():
             server.stop()
+
+
+def test_REQ_SIM_016_every_server_listens_only_on_the_local_machine(
+    servers: dict[str, tuple[SimServer, int]],
+) -> None:
+    assert {server.address for server, _ in servers.values()} == {"127.0.0.1"}

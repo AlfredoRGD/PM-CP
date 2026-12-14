@@ -69,7 +69,7 @@ notes: tools/sim/seed/ added to files: by Alfred (decision card cmsg_01HU1tDAaYa
 
 ### T-SIM-006 — Validación sin guardar y reglas de transición
 
-status: todo
+status: done
 type: feature
 refs: REQ-SIM-006
 depends_on: T-SIM-005
@@ -77,7 +77,7 @@ risk: low
 files: tools/sim/ado/, tests/py/sim/, tools/sim/seed/
 may_create:
 verify: pnpm test:py -k REQ_SIM_006
-notes: tools/sim/seed/ added to files: by Alfred (decision card cmsg_01HU1tDAaYatWy1GX5HZC9Lb281YfBswNgMrURCd8dih2c, "Sí, añadir seed a files:").
+notes: tools/sim/seed/ added to files: by Alfred (decision card cmsg_01HU1tDAaYatWy1GX5HZC9Lb281YfBswNgMrURCd8dih2c, "Sí, añadir seed a files:"). tools/sim/common.py added to files: for the `query` field only, by Alfred (decision card cmsg_01HU1tDAaYatWy1GX5HZC9LbAmKtVccUc1SRe2ZbxvPSq3, "Sí, solo en T-SIM-006").
 
 ### T-SIM-007 — Creación y relaciones
 
@@ -183,7 +183,7 @@ verify: pnpm test:py -k REQ_SIM_015
 
 ### T-SIM-016 — Arranque conjunto (pnpm sim)
 
-status: todo
+status: done
 type: feature
 refs: REQ-SIM-016
 depends_on: T-SIM-011, T-SIM-014
