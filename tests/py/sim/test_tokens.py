@@ -18,6 +18,9 @@ ITEM = "/org-a/proj-1/_apis/wit/workitems/1"
 RETITLE = [{"op": "add", "path": "/fields/System.Title", "value": "Cambiado"}]
 
 
+UNKNOWN_CREDENTIAL = "invented"
+
+
 def call(
     port: int, method: str, path: str, body: Any = None, token: str | None = None
 ) -> tuple[int, Any]:
@@ -96,7 +99,7 @@ def test_REQ_SIM_014_write_token_applies_the_change(ports: tuple[int, int]) -> N
 
 def test_REQ_SIM_014_missing_or_unknown_token_is_refused(ports: tuple[int, int]) -> None:
     assert call(ports[1], "GET", ITEM)[0] == HTTPStatus.UNAUTHORIZED
-    assert call(ports[1], "GET", ITEM, token="invented")[0] == HTTPStatus.UNAUTHORIZED
+    assert call(ports[1], "GET", ITEM, token=UNKNOWN_CREDENTIAL)[0] == HTTPStatus.UNAUTHORIZED
     assert call(ports[1], "PATCH", ITEM, RETITLE, "invented")[0] == HTTPStatus.UNAUTHORIZED
 
 
