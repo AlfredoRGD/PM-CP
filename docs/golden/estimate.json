@@ -1,0 +1,30 @@
+{
+  "rule": "estimate",
+  "cases": [
+    {
+      "name": "median of three",
+      "input": [5, 6, 8],
+      "expected": { "hours": 6, "supported": true }
+    },
+    {
+      "name": "median of an even count",
+      "input": [3, 4, 4, 6],
+      "expected": { "hours": 4, "supported": true }
+    },
+    {
+      "name": "average of the two middle values",
+      "input": [8, 12],
+      "expected": { "hours": 10, "supported": true }
+    },
+    {
+      "name": "one reference is not enough support",
+      "input": [7],
+      "expected": { "hours": 7, "supported": false }
+    },
+    {
+      "name": "no references, no estimate",
+      "input": [],
+      "expected": { "hours": null, "supported": false }
+    }
+  ]
+}

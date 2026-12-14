@@ -109,3 +109,13 @@ glossary_added: Contrato, Etapa requerida
 ## T-API-001 — correction — 2026-12-14T10:15Z
 
 gates: G7 — `scripts/gate_trace.sh` reports "no test references REQ-API-001" because it searches `src/` at the repo root, while the code is under `apps/web/src/`. The tests do carry the ID (`pnpm test:req REQ-API-001`: 37 passed). Commit footers are present. Same defect affects every earlier task; follow-up for a human (scripts are gate code).
+
+## T-API-002 — 2026-12-14T10:30Z → 2026-12-14T10:50Z — result: done
+
+commit: (this commit)
+gates: G0 ✓ G1 ✓ (no test carried REQ-API-004 before) G2 ✓ (127 tests) G3 ✓ G4 ✓ G5 ✓ G6 ✓ files within files: (src/test/ widened by Alfred's card) G7 ✓ footers; G8 ✓
+negative_control: compose.json margin 4 → 5 makes the compose golden test fail ("expected 4 to be 5"); restored.
+assumptions: five rules from REQ-API-004 (capacity, composition, estimates, state comparison, delivery checks); acceptance numbers 25 h, 136 h, 4 h (spec §5). Golden files hold only what each rule reads; display fields are filled by the test.
+refactors_deferred: none
+follow_ups: state-comparison.json keeps `unclassified` for completeness; compareStates blocks on any state missing from `meanings`, so the Python core must not rely on that list for blocking.
+glossary_added: none
