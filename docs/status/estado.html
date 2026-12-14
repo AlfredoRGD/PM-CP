@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Estado funcional — Consola PM</title>
+    <style>
+      body {
+        font:
+          15px/1.5 system-ui,
+          sans-serif;
+        margin: 2rem auto;
+        max-width: 72rem;
+        padding: 0 1rem;
+        color: #242424;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        margin: 0.5rem 0 2rem;
+      }
+      th,
+      td {
+        border: 1px solid #d1d1d1;
+        padding: 0.4rem 0.6rem;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        background: #f0f0f0;
+      }
+      .b {
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .completo {
+        color: #0b6a0b;
+      }
+      .parcial {
+        color: #8a5a00;
+      }
+      .pendiente {
+        color: #a4262c;
+      }
+      small {
+        color: #616161;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Estado funcional de la consola</h1>
+    <p>Generado desde el repositorio con <code>pnpm status</code>; no se edita a mano.</p>
+    <h2>Qué significa cada estado</h2>
+    <ul>
+      <li>
+        <span class="b completo">● Completo</span>: funciona contra la API y tú has validado su
+        V-xx.
+      </li>
+      <li>
+        <span class="b parcial">◐ Parcial</span>: funciona (en modo demo, o la API ya la atiende con
+        datos del simulador) pero falta validarla o completar operaciones.
+      </li>
+      <li>
+        <span class="b pendiente">○ Pendiente</span>: la operación responde «no implementado», o la
+        pantalla no tiene pruebas de demo.
+      </li>
+    </ul>
+    <h2>Resumen</h2>
+    <p>
+      <strong>Pantallas (13):</strong> <span class="b completo">● Completo</span> 0 ·
+      <span class="b parcial">◐ Parcial</span> 13 · <span class="b pendiente">○ Pendiente</span> 0
+    </p>
+    <p>
+      <strong>Operaciones de la API (28):</strong> <span class="b completo">● Completo</span> 0 ·
+      <span class="b parcial">◐ Parcial</span> 4 · <span class="b pendiente">○ Pendiente</span> 24
+    </p>
+    <h2>Pantallas</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Pantalla</th>
+          <th>Estado</th>
+          <th>Modo demo</th>
+          <th>Validación · épica</th>
+          <th>Informe</th>
+          <th>Detalle técnico</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-pantalla="login">
+          <td>Entrar<br /><small>/login</small></td>
+          <td><span class="b parcial">◐ Parcial</span></td>
+          <td>con pruebas (2/2)</td>
+          <td>V-01 · E2</td>
+          <td><a href="../acceptance/E2.md">E2.md</a></td>
+          <td>
+            <small
+              >REQ-UI-003, REQ-ACC-002<br />Captura: <code>pnpm evidence</code> →
+              Main.app.png</small
+            >
+          </td>
+        </tr>
+        <tr data-pantalla="home">
+          <td>Inicio<br /><small>/</small></td>
+          <td><span class="b parcial">◐ Parcial</span></td>
+          <td>con pruebas (1/1)</td>
+          <td>V-01 · E2</td>
+          <td><a href="../acceptance/E2.md">E2.md</a></td>
+          <td>
+            <small>REQ-UI-005<br />Captura: <code>pnpm evidence</code> → Panel.app.png</small>
+          </td>
+        </tr>
+        <tr data-pantalla="connections">
+          <td>Conexiones<br /><small>/conexiones</small></td>
+          <td><span class="b parcial">◐ Parcial</span></td>
+          <td>con pruebas (2/2)</td>
+          <td>V-02 · E3</td>
+          <td><a href="../acceptance/F1.md">F1.md</a></td>
+          <td>
+            <small
+              >REQ-UI-006, REQ-ACC-001<br />Captura: <code>pnpm evidence</code> →
+              Conexiones.app.png</small
+            >
+          </td>
+        </tr>
+        <tr data-pantalla="matching">
+          <td>Igualación de ítems<br /><small>/jira/igualacion</small></td>
+          <td><span class="b parcial">◐ Parcial</span></td>
+          <td>con pruebas (1/1)</td>
+          <td>V-06 · E7</td>
+          <td><a href="../acceptance/F1.md">F1.md</a></td>
+          <td>
+            <small>REQ-UI-010<br />Captura: <code>pnpm evidence</code> → Igualacion.app.png</small>
+          </td>
+        </tr>
+        <tr data-pantalla="stateCoherence">
+          <td>Coherencia de estados<br /><small>/jira/coherencia</small></td>
+          <td><span class="b parcial">◐ Parcial</span></td>
+          <td>con pruebas (3/3)</td>
+          <td>V-06 · E7</td>
+          <td><a href="../acceptance/F1.md">F1.md</a></td>
+          <td>
+            <small
+              >REQ-UI-011, REQ-JIR-001, REQ-JIR-002<br />Captura: <code>pnpm evidence</code> →
+              Estados.app.png</small
+            >
+          </td>
+        </tr>
+        <tr data-pantalla="stateDictionary">
+          <td>Diccionario de estados<br /><small>/jira/diccionario</small></td>
+          <td><span class="b parcial">◐ Parcial</span></td>
+          <td>con pruebas (1/1)</td>
+          <td>V-06 · E7</td>
+          <td><a href="../acceptance/F1.md">F1.md</a></td>
+          <td>
+            <small>REQ-UI-012<br />Captura: <code>pnpm evidence</code> → Diccionario.app.png</small>
+          </td>
+        </tr>
+        <tr data-pantalla="fieldMap">
+          <td>Homologación de campos<br /><small>/jira/campos</small></td>
+          <td><span class="b parcial">◐ Parcial</span></td>
+          <td>con pruebas (1/1)</td>
+          <td>V-06 · E7</td>
+          <td><a href="../acceptance/F1.md">F1.md</a></td>
+          <td>
+            <small>REQ-UI-013<br />Captura: <code>pnpm evidence</code> → Campos.app.png</small>
+          </td>
+        </tr>
+        <tr data-pantalla="sprintGenerate">
+          <td>Generar sprint<br /><small>/sprint/generar</small></td>
+          <td><span class="b parcial">◐ Parcial</span></td>
+          <td>con pruebas (2/2)</td>
+          <td>V-05 · E6</td>
+          <td><a href="../acceptance/F1.md">F1.md</a></td>
+          <td>
+            <small
+              >REQ-UI-020, REQ-UI-021<br />Captura: <code>pnpm evidence</code> →
+              Sprints.app.png</small
+            >
+          </td>
+        </tr>
+        <tr data-pantalla="capacity">
+          <td>Capacidad<br /><small>/sprint/capacidad</small></td>
+          <td><span class="b parcial">◐ Parcial</span></td>
+          <td>con pruebas (2/2)</td>
+          <td>V-05 · E6</td>
+          <td><a href="../acceptance/F1.md">F1.md</a></td>
+          <td>
+            <small
+              >REQ-UI-022, REQ-SPR-001<br />Captura: <code>pnpm evidence</code> →
+              Capacidad.app.png</small
+            >
+          </td>
+        </tr>
+        <tr data-pantalla="sprintCompose">
+          <td>Conformar sprint<br /><small>/sprint/conformar</small></td>
+          <td><span class="b parcial">◐ Parcial</span></td>
+          <td>con pruebas (1/1)</td>
+          <td>V-05 · E6</td>
+          <td><a href="../acceptance/F1.md">F1.md</a></td>
+          <td>
+            <small>REQ-SPR-002<br />Captura: <code>pnpm evidence</code> → Conformar.app.png</small>
+          </td>
+        </tr>
+        <tr data-pantalla="newTasks">
+          <td>Nuevos ítems y tareas<br /><small>/sprint/nuevos</small></td>
+          <td><span class="b parcial">◐ Parcial</span></td>
+          <td>con pruebas (1/1)</td>
+          <td>V-07 · E8</td>
+          <td><a href="../acceptance/F1.md">F1.md</a></td>
+          <td>
+            <small>REQ-UI-023<br />Captura: <code>pnpm evidence</code> → NuevosItems.app.png</small>
+          </td>
+        </tr>
+        <tr data-pantalla="delivery">
+          <td>Delivery y aviso<br /><small>/delivery</small></td>
+          <td><span class="b parcial">◐ Parcial</span></td>
+          <td>con pruebas (2/2)</td>
+          <td>V-08 · E9</td>
+          <td><a href="../acceptance/F1.md">F1.md</a></td>
+          <td>
+            <small
+              >REQ-UI-030, REQ-DEL-001<br />Captura: <code>pnpm evidence</code> →
+              Delivery.app.png</small
+            >
+          </td>
+        </tr>
+        <tr data-pantalla="plans">
+          <td>Planes y registro<br /><small>/planes</small></td>
+          <td><span class="b parcial">◐ Parcial</span></td>
+          <td>con pruebas (3/3)</td>
+          <td>V-04 · E5</td>
+          <td><a href="../acceptance/F1.md">F1.md</a></td>
+          <td>
+            <small
+              >REQ-UI-040, REQ-UI-041, REQ-UI-042<br />Captura: <code>pnpm evidence</code> →
+              Plan.app.png</small
+            >
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <h2>Operaciones de la API</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Operación</th>
+          <th>Estado</th>
+          <th>Situación</th>
+          <th>Pantalla</th>
+          <th>Validación</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-operacion="access.current">
+          <td><code>GET /session</code><br /><small>access.current</small></td>
+          <td><span class="b parcial">◐ Parcial</span></td>
+          <td>implementada (datos del simulador)</td>
+          <td>login</td>
+          <td>V-01</td>
+        </tr>
+        <tr data-operacion="access.signIn">
+          <td><code>POST /session</code><br /><small>access.signIn</small></td>
+          <td><span class="b parcial">◐ Parcial</span></td>
+          <td>implementada (datos del simulador)</td>
+          <td>login</td>
+          <td>V-01</td>
+        </tr>
+        <tr data-operacion="access.signOut">
+          <td><code>DELETE /session</code><br /><small>access.signOut</small></td>
+          <td><span class="b parcial">◐ Parcial</span></td>
+          <td>implementada (datos del simulador)</td>
+          <td>login</td>
+          <td>V-01</td>
+        </tr>
+        <tr data-operacion="access.list">
+          <td><code>GET /connections</code><br /><small>access.list</small></td>
+          <td><span class="b pendiente">○ Pendiente</span></td>
+          <td>responde «no implementado»</td>
+          <td>connections</td>
+          <td>V-02</td>
+        </tr>
+        <tr data-operacion="access.check">
+          <td>
+            <code>POST /connections/{connectionId}/check</code><br /><small>access.check</small>
+          </td>
+          <td><span class="b pendiente">○ Pendiente</span></td>
+          <td>responde «no implementado»</td>
+          <td>connections</td>
+          <td>V-02</td>
+        </tr>
+        <tr data-operacion="access.saveJiraToken">
+          <td><code>PUT /connections/jira/token</code><br /><small>access.saveJiraToken</small></td>
+          <td><span class="b pendiente">○ Pendiente</span></td>
+          <td>responde «no implementado»</td>
+          <td>connections</td>
+          <td>V-02</td>
+        </tr>
+        <tr data-operacion="access.saveEntraIds">
+          <td>
+            <code>PUT /connections/{organization}/entra</code><br /><small
+              >access.saveEntraIds</small
+            >
+          </td>
+          <td><span class="b pendiente">○ Pendiente</span></td>
+          <td>responde «no implementado»</td>
+          <td>connections</td>
+          <td>V-02</td>
+        </tr>
+        <tr data-operacion="portfolio.listProjects">
+          <td><code>GET /portfolio/projects</code><br /><small>portfolio.listProjects</small></td>
+          <td><span class="b parcial">◐ Parcial</span></td>
+          <td>implementada (datos del simulador)</td>
+          <td>home</td>
+          <td>V-01</td>
+        </tr>
+        <tr data-operacion="jira-link.matching">
+          <td><code>GET /jira/matching</code><br /><small>jira-link.matching</small></td>
+          <td><span class="b pendiente">○ Pendiente</span></td>
+          <td>responde «no implementado»</td>
+          <td>matching</td>
+          <td>V-06</td>
+        </tr>
+        <tr data-operacion="jira-link.linkedPairs">
+          <td><code>GET /jira/pairs</code><br /><small>jira-link.linkedPairs</small></td>
+          <td><span class="b pendiente">○ Pendiente</span></td>
+          <td>responde «no implementado»</td>
+          <td>stateCoherence</td>
+          <td>V-06</td>
+        </tr>
+        <tr data-operacion="jira-link.fieldMap">
+          <td><code>GET /jira/field-map</code><br /><small>jira-link.fieldMap</small></td>
+          <td><span class="b pendiente">○ Pendiente</span></td>
+          <td>responde «no implementado»</td>
+          <td>fieldMap</td>
+          <td>V-06</td>
+        </tr>
+        <tr data-operacion="jira-link.dictionary">
+          <td>
+            <code>GET /dictionaries/{pairKind}</code><br /><small>jira-link.dictionary</small>
+          </td>
+          <td><span class="b pendiente">○ Pendiente</span></td>
+          <td>responde «no implementado»</td>
+          <td>stateDictionary</td>
+          <td>V-06</td>
+        </tr>
+        <tr data-operacion="jira-link.saveDictionary">
+          <td>
+            <code>PUT /dictionaries/{pairKind}</code><br /><small>jira-link.saveDictionary</small>
+          </td>
+          <td><span class="b pendiente">○ Pendiente</span></td>
+          <td>responde «no implementado»</td>
+          <td>stateDictionary</td>
+          <td>V-06</td>
+        </tr>
+        <tr data-operacion="sprint.sprints">
+          <td><code>GET /sprint/{project}/sprints</code><br /><small>sprint.sprints</small></td>
+          <td><span class="b pendiente">○ Pendiente</span></td>
+          <td>responde «no implementado»</td>
+          <td>sprintGenerate</td>
+          <td>V-05</td>
+        </tr>
+        <tr data-operacion="sprint.rolloverPreview">
+          <td>
+            <code>GET /sprint/{project}/rollover-preview</code><br /><small
+              >sprint.rolloverPreview</small
+            >
+          </td>
+          <td><span class="b pendiente">○ Pendiente</span></td>
+          <td>responde «no implementado»</td>
+          <td>sprintGenerate</td>
+          <td>V-05</td>
+        </tr>
+        <tr data-operacion="sprint.capacity">
+          <td>
+            <code>GET /sprint/{project}/sprints/{sprintId}/capacity</code><br /><small
+              >sprint.capacity</small
+            >
+          </td>
+          <td><span class="b pendiente">○ Pendiente</span></td>
+          <td>responde «no implementado»</td>
+          <td>capacity</td>
+          <td>V-05</td>
+        </tr>
+        <tr data-operacion="sprint.composeInput">
+          <td>
+            <code>GET /sprint/{project}/compose-input</code><br /><small>sprint.composeInput</small>
+          </td>
+          <td><span class="b pendiente">○ Pendiente</span></td>
+          <td>responde «no implementado»</td>
+          <td>sprintCompose</td>
+          <td>V-05</td>
+        </tr>
+        <tr data-operacion="sprint.parents">
+          <td><code>GET /sprint/{project}/parents</code><br /><small>sprint.parents</small></td>
+          <td><span class="b pendiente">○ Pendiente</span></td>
+          <td>responde «no implementado»</td>
+          <td>newTasks</td>
+          <td>V-07</td>
+        </tr>
+        <tr data-operacion="sprint.proposeTasks">
+          <td>
+            <code>GET /sprint/parents/{parentId}/task-proposals</code><br /><small
+              >sprint.proposeTasks</small
+            >
+          </td>
+          <td><span class="b pendiente">○ Pendiente</span></td>
+          <td>responde «no implementado»</td>
+          <td>newTasks</td>
+          <td>V-07</td>
+        </tr>
+        <tr data-operacion="delivery.deliveries">
+          <td><code>GET /deliveries</code><br /><small>delivery.deliveries</small></td>
+          <td><span class="b pendiente">○ Pendiente</span></td>
+          <td>responde «no implementado»</td>
+          <td>delivery</td>
+          <td>V-08</td>
+        </tr>
+        <tr data-operacion="delivery.items">
+          <td>
+            <code>GET /deliveries/{deliveryId}/items</code><br /><small>delivery.items</small>
+          </td>
+          <td><span class="b pendiente">○ Pendiente</span></td>
+          <td>responde «no implementado»</td>
+          <td>delivery</td>
+          <td>V-08</td>
+        </tr>
+        <tr data-operacion="change-plan.request">
+          <td><code>POST /plans</code><br /><small>change-plan.request</small></td>
+          <td><span class="b pendiente">○ Pendiente</span></td>
+          <td>responde «no implementado»</td>
+          <td>plans</td>
+          <td>V-04</td>
+        </tr>
+        <tr data-operacion="change-plan.latest">
+          <td><code>GET /plans/latest</code><br /><small>change-plan.latest</small></td>
+          <td><span class="b pendiente">○ Pendiente</span></td>
+          <td>responde «no implementado»</td>
+          <td>plans</td>
+          <td>V-04</td>
+        </tr>
+        <tr data-operacion="change-plan.get">
+          <td><code>GET /plans/{planId}</code><br /><small>change-plan.get</small></td>
+          <td><span class="b pendiente">○ Pendiente</span></td>
+          <td>responde «no implementado»</td>
+          <td>plans</td>
+          <td>V-04</td>
+        </tr>
+        <tr data-operacion="change-plan.runCanary">
+          <td>
+            <code>POST /plans/{planId}/canary</code><br /><small>change-plan.runCanary</small>
+          </td>
+          <td><span class="b pendiente">○ Pendiente</span></td>
+          <td>responde «no implementado»</td>
+          <td>plans</td>
+          <td>V-04</td>
+        </tr>
+        <tr data-operacion="change-plan.applyRest">
+          <td><code>POST /plans/{planId}/rest</code><br /><small>change-plan.applyRest</small></td>
+          <td><span class="b pendiente">○ Pendiente</span></td>
+          <td>responde «no implementado»</td>
+          <td>plans</td>
+          <td>V-04</td>
+        </tr>
+        <tr data-operacion="change-plan.discard">
+          <td><code>POST /plans/{planId}/discard</code><br /><small>change-plan.discard</small></td>
+          <td><span class="b pendiente">○ Pendiente</span></td>
+          <td>responde «no implementado»</td>
+          <td>plans</td>
+          <td>V-04</td>
+        </tr>
+        <tr data-operacion="change-plan.audit">
+          <td><code>GET /plans/audit</code><br /><small>change-plan.audit</small></td>
+          <td><span class="b pendiente">○ Pendiente</span></td>
+          <td>responde «no implementado»</td>
+          <td>plans</td>
+          <td>V-04</td>
+        </tr>
+      </tbody>
+    </table>
+    <h2>Validaciones tuyas</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Id</th>
+          <th>Qué se valida</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>V-01</td>
+          <td>Abrir la aplicación, entrar y ver los cuatro proyectos</td>
+          <td>pendiente</td>
+        </tr>
+        <tr>
+          <td>V-02</td>
+          <td>Acceso real: inicio de sesión y conexiones</td>
+          <td>pendiente</td>
+        </tr>
+        <tr>
+          <td>V-03</td>
+          <td>Descubrimiento de proyectos y campos</td>
+          <td>pendiente</td>
+        </tr>
+        <tr>
+          <td>V-04</td>
+          <td>Planes y primera escritura segura</td>
+          <td>pendiente</td>
+        </tr>
+        <tr>
+          <td>V-05</td>
+          <td>Generar sprint, capacidad y conformar sprint</td>
+          <td>pendiente</td>
+        </tr>
+        <tr>
+          <td>V-06</td>
+          <td>Igualación, diccionario, campos y coherencia con Jira</td>
+          <td>pendiente</td>
+        </tr>
+        <tr>
+          <td>V-07</td>
+          <td>Nuevos ítems y tareas con horas</td>
+          <td>pendiente</td>
+        </tr>
+        <tr>
+          <td>V-08</td>
+          <td>Delivery y aviso por correo</td>
+          <td>pendiente</td>
+        </tr>
+        <tr>
+          <td>V-09</td>
+          <td>Cierre: errores, sesión y arranque sin terminal</td>
+          <td>pendiente</td>
+        </tr>
+      </tbody>
+    </table>
+  </body>
+</html>

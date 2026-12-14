@@ -353,3 +353,12 @@ assumptions: the report lists what does not work as plainly as what does; V-01 s
 refactors_deferred: none
 follow_ups: smoke:api not in CI (protected workflow); T-API-112 verify is `pnpm smoke:api`, not `pnpm test:req`; evidence images are not versioned.
 glossary_added: none
+
+## T-STA-001..004 — 2026-12-14 → 2026-12-14 — result: done
+
+commit: see git log (feat(status))
+gates: G0 ✓ G1 ~ G2 ✓ (node --test 13/13) G3 ✓ G4 ✓ (lint, format) G5 ✓ G6 ~ G7 ✓ G8 ✓
+assumptions: JSON instead of YAML (spec §8); capture not checked, board cited (spec §8); reserved list read by regex from reserved_routes.py (plan).
+refactors_deferred: none
+follow_ups: four tasks landed in one commit (tests share a file); `pnpm check:py` not run here (no uv).
+glossary_added: Estado funcional, Registro de validaciones, Mapa de estado

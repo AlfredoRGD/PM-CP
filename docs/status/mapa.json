@@ -1,0 +1,102 @@
+{
+  "login": {
+    "titulo": "Entrar",
+    "epica": "E2",
+    "v": "V-01",
+    "informes": ["docs/acceptance/E2.md"],
+    "req": ["REQ-UI-003", "REQ-ACC-002"],
+    "operaciones": ["access.current", "access.signIn", "access.signOut"]
+  },
+  "home": {
+    "epica": "E2",
+    "v": "V-01",
+    "informes": ["docs/acceptance/E2.md"],
+    "req": ["REQ-UI-005"],
+    "operaciones": ["portfolio.listProjects"]
+  },
+  "connections": {
+    "epica": "E3",
+    "v": "V-02",
+    "informes": ["docs/acceptance/F1.md"],
+    "req": ["REQ-UI-006", "REQ-ACC-001"],
+    "operaciones": ["access.list", "access.check", "access.saveJiraToken", "access.saveEntraIds"]
+  },
+  "matching": {
+    "epica": "E7",
+    "v": "V-06",
+    "informes": ["docs/acceptance/F1.md"],
+    "req": ["REQ-UI-010"],
+    "operaciones": ["jira-link.matching"]
+  },
+  "stateCoherence": {
+    "epica": "E7",
+    "v": "V-06",
+    "informes": ["docs/acceptance/F1.md"],
+    "req": ["REQ-UI-011", "REQ-JIR-001", "REQ-JIR-002"],
+    "operaciones": ["jira-link.linkedPairs"]
+  },
+  "stateDictionary": {
+    "epica": "E7",
+    "v": "V-06",
+    "informes": ["docs/acceptance/F1.md"],
+    "req": ["REQ-UI-012"],
+    "operaciones": ["jira-link.dictionary", "jira-link.saveDictionary"]
+  },
+  "fieldMap": {
+    "epica": "E7",
+    "v": "V-06",
+    "informes": ["docs/acceptance/F1.md"],
+    "req": ["REQ-UI-013"],
+    "operaciones": ["jira-link.fieldMap"]
+  },
+  "sprintGenerate": {
+    "epica": "E6",
+    "v": "V-05",
+    "informes": ["docs/acceptance/F1.md"],
+    "req": ["REQ-UI-020", "REQ-UI-021"],
+    "operaciones": ["sprint.sprints", "sprint.rolloverPreview"]
+  },
+  "capacity": {
+    "epica": "E6",
+    "v": "V-05",
+    "informes": ["docs/acceptance/F1.md"],
+    "req": ["REQ-UI-022", "REQ-SPR-001"],
+    "operaciones": ["sprint.capacity"]
+  },
+  "sprintCompose": {
+    "epica": "E6",
+    "v": "V-05",
+    "informes": ["docs/acceptance/F1.md"],
+    "req": ["REQ-SPR-002"],
+    "operaciones": ["sprint.composeInput"]
+  },
+  "newTasks": {
+    "epica": "E8",
+    "v": "V-07",
+    "informes": ["docs/acceptance/F1.md"],
+    "req": ["REQ-UI-023"],
+    "operaciones": ["sprint.parents", "sprint.proposeTasks"]
+  },
+  "delivery": {
+    "epica": "E9",
+    "v": "V-08",
+    "informes": ["docs/acceptance/F1.md"],
+    "req": ["REQ-UI-030", "REQ-DEL-001"],
+    "operaciones": ["delivery.deliveries", "delivery.items"]
+  },
+  "plans": {
+    "epica": "E5",
+    "v": "V-04",
+    "informes": ["docs/acceptance/F1.md"],
+    "req": ["REQ-UI-040", "REQ-UI-041", "REQ-UI-042"],
+    "operaciones": [
+      "change-plan.request",
+      "change-plan.latest",
+      "change-plan.get",
+      "change-plan.runCanary",
+      "change-plan.applyRest",
+      "change-plan.discard",
+      "change-plan.audit"
+    ]
+  }
+}
