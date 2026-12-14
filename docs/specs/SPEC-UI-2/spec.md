@@ -1,9 +1,9 @@
 ---
 id: SPEC-UI-2
 title: Cierre del frontal en modo demostración (F2)
-status: draft # pendiente de aprobación humana; los agentes no pueden aprobar
-approved_by:
-approved_at:
+status: approved
+approved_by: Alfred (decision card in the project thread, cmsg_01HU1tDAaYatWy1GX5HZC9LbUdbEzaNH9zioajuMG1TFLv, option "Aprobar ambas y seguir")
+approved_at: 2026-12-14T08:42:37Z
 bounded_context: sprint, access, app
 risk: low
 controls: []
@@ -93,10 +93,9 @@ Real sign-in, keychain integration and real token validation (E3, human actions 
 
 ## 8. Clarifications
 
-| Date       | Question    | Answer                     | By     |
-| ---------- | ----------- | -------------------------- | ------ |
-| 2026-12-14 | ¿Qué sigue? | Implementación del frontal | Alfred |
+| Date       | Question                                            | Answer                                                              | By     |
+| ---------- | --------------------------------------------------- | ------------------------------------------------------------------- | ------ |
+| 2026-12-14 | ¿Qué sigue?                                         | Implementación del frontal                                          | Alfred |
+| 2026-12-14 | ¿Apruebas SPEC-UI-1 y SPEC-UI-2 para seguir con F2? | Aprobar ambas y seguir (incluye capturas y accesibilidad, ADR-0005) | Alfred |
 
 ## 9. Open questions
-
-- [NEEDS CLARIFICATION] Aprobación de esta spec y de ADR-0005 (herramientas de evidencia y accesibilidad).

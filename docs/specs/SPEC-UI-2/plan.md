@@ -1,7 +1,7 @@
 ---
 spec: SPEC-UI-2
-status: draft
-approved_by:
+status: approved
+approved_by: Alfred (decision card in the project thread, cmsg_01HU1tDAaYatWy1GX5HZC9LbUdbEzaNH9zioajuMG1TFLv, option "Aprobar ambas y seguir")
 adrs: [ADR-0002, ADR-0005]
 ---
 

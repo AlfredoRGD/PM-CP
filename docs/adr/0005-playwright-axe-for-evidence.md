@@ -1,8 +1,8 @@
 # ADR-0005 — Playwright and axe for evidence and accessibility
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-14
-- Deciders: Alfred (pending)
+- Deciders: Alfred (decision card, 2026-12-14)
 
 ## Context
 
