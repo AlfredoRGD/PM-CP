@@ -1,0 +1,30 @@
+# Python core workspace (ADR-0006). The console (apps/web) is the TypeScript half.
+[project]
+name = "consola-pm-core"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+  "adopm-core",
+  "adopm-store",
+  "adopm-ado",
+  "adopm-jira",
+  "adopm-rail",
+  "adopm-api",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["packages/*"]
+
+[tool.uv.sources]
+adopm-core = { workspace = true }
+adopm-store = { workspace = true }
+adopm-ado = { workspace = true }
+adopm-jira = { workspace = true }
+adopm-rail = { workspace = true }
+adopm-api = { workspace = true }
+
+[dependency-groups]
+dev = ["pytest>=9"]

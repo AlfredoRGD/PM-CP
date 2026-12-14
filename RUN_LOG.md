@@ -147,3 +147,12 @@ commit: (this commit)
 gates: G2 ✓ (PlansPage tests 3/3 under --coverage) G4 ✓ G7 ✓
 cause: REQ-UI-042 test asserted the "No hay ningún plan pendiente" empty state right after the audit table appeared; it comes from a separate `latest()` query that could still be loading (failed once in CI on 87d8cbc, a BLOCKED.md-only commit). Now awaited with findByText; assertion unchanged. Fixed with Alfred's go-ahead ("procede", 2026-12-14).
 follow_ups: none
+
+## T-PY-001 — 2026-12-14T12:55Z → 2026-12-14T13:05Z — result: done
+
+commit: (this commit)
+gates: G0 ✓ G1 ✓ (packages did not exist) G2 ✓ (`uv run pytest tests/py`: 8 passed; JS suite untouched) G5 ✓ (secrets clean; new deps under ADR-0006: pytest, uv_build) G6 ✓ G7 ✓
+assumptions: six packages and uv workspace per ADR-0006 (accepted); root is a non-packaged workspace project depending on the six members.
+note: the task's `verify:` (`pnpm test:py`) needs the package.json script that T-PY-002 adds; verified with `uv run pytest tests/py` meanwhile.
+follow_ups: none
+glossary_added: Núcleo, Esquema (in spec §3; added to the glossary with T-PY-004)

@@ -8,7 +8,7 @@ generated_at: 2026-12-14
 
 ### T-PY-001 — Workspace and six empty packages
 
-status: todo
+status: done
 type: architecture
 refs: REQ-PY-001
 depends_on:
