@@ -11,6 +11,15 @@
             { "id": "team-1", "name": "Equipo 1 (ejemplo)", "members": ["Persona A", "Persona B"] }
           ],
           "iterations": [{ "id": "it-1", "name": "Sprint 1 (ejemplo)" }],
+          "teamIterations": { "team-1": ["it-1"] },
+          "capacities": [
+            {
+              "team": "team-1",
+              "iteration": "it-1",
+              "member": "Persona A",
+              "activities": [{ "name": "Development", "capacityPerDay": 6 }]
+            }
+          ],
           "workItems": [
             {
               "id": 1,
