@@ -105,3 +105,7 @@ fixed_in_scope: demo change-plan allowed applyRest without canary and on discard
 refactors_deferred: none
 follow_ups: scripts/gate_scope.sh counts co-located *.test.ts and apps/web/src/test/ toward the 300-line budget (it only excludes root tests/), unlike HARNESS §4 "excl. tests"; with BASE_REF=HEAD it reports 482. The contract does not yet check plan expiry (60 min) at apply time nor the >100-item refusal; candidates for T-API-002 golden cases.
 glossary_added: Contrato, Etapa requerida
+
+## T-API-001 — correction — 2026-12-14T10:15Z
+
+gates: G7 — `scripts/gate_trace.sh` reports "no test references REQ-API-001" because it searches `src/` at the repo root, while the code is under `apps/web/src/`. The tests do carry the ID (`pnpm test:req REQ-API-001`: 37 passed). Commit footers are present. Same defect affects every earlier task; follow-up for a human (scripts are gate code).
