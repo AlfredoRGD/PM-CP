@@ -16,6 +16,8 @@ for (const screen of SCREENS) {
     await page.goto(urlOf(screen));
     await expect(page.getByRole('heading', { name: screen.heading, level: 1 })).toBeVisible();
     await page.waitForLoadState('networkidle');
+    // Demo adapters answer after a short delay; wait until no screen part is still loading.
+    await expect(page.locator('[aria-busy="true"]')).toHaveCount(0);
     const { violations } = await new AxeBuilder({ page }).exclude(FOCUS_SENTINELS).analyze();
     const blocking = violations
       .filter((v) => BLOCKING.has(v.impact ?? ''))
