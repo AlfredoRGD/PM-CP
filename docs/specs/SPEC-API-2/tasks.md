@@ -1,12 +1,12 @@
 ---
 spec: SPEC-API-2
-plan_approved: false
+plan_approved: true
 generated_at: 2026-12-14
 ---
 
 # Tasks — API local (E2)
 
-Borrador: no ejecutable hasta que la spec tenga `status: approved` (G0). Los ficheros protegidos fuera de `files:` requieren la aprobación expresa de Alfred (spec §9.5). Tareas con ADR: `type: architecture`.
+Spec aprobada el 2026-12-14. Los ficheros protegidos fuera de `files:` requieren la aprobación expresa de Alfred (spec §9.5). Tareas con ADR: `type: architecture`.
 
 ### T-API-101 — ADR del marco web y esqueleto de la API
 

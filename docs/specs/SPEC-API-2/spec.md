@@ -1,9 +1,9 @@
 ---
 id: SPEC-API-2
 title: API local y conexión de la consola con el simulador (E2)
-status: draft
-approved_by:
-approved_at:
+status: approved
+approved_by: Alfred (decision card in the project thread, cmsg_01HU1tDAaYatWy1GX5HZC9LbGzQWVQR7AZJRRBkdWmL5ga, option "Aprobar con valores por defecto")
+approved_at: 2026-12-14T18:30:01Z
 bounded_context: app
 risk: medium
 controls: []
@@ -115,3 +115,7 @@ Real credentials and real sign-in (E3). The reader beyond «list projects» (E4)
 5. **Ficheros protegidos**: `pyproject.toml`, `uv.lock`, `.importlinter` (autorizar a `adopm_api` a importar el lector y el emisor por HTTP, no `tools/`), `package.json`, y CI para el modo demo-API/evidencia. Cada ampliación necesita la aprobación expresa de Alfred (HARNESS §0; precedente SPEC-SIM-1 §9.2).
 6. **Token de sesión**: propuesta de valor aleatorio en memoria enviado por cabecera `Authorization`, regenerado en cada arranque. La forma exacta de la cabecera del emisor del simulador se toma de `tools/sim/tokens` (no se asume aquí).
 7. **Tamaño**: ~14 tareas (ver `tasks.md`).
+
+### Resolución (2026-12-14, Alfred)
+
+Aprobados los valores por defecto de §9. ADR-0008 se redacta como propuesta en T-API-101 y Alfred lo acepta aparte; los ficheros protegidos siguen requiriendo su aprobación expresa por tarea.

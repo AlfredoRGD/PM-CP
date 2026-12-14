@@ -1,6 +1,6 @@
 ---
 spec: SPEC-API-2
-status: draft
+status: approved
 adrs: [ADR-0008 (propuesto, FastAPI)]
 ---
 
