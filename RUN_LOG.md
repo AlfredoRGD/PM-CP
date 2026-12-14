@@ -236,3 +236,12 @@ assumptions: Azure DevOps shapes from learn.microsoft.com 7.1; points the docs d
 refactors_deferred: history `$top/$skip` and WIQL parameters need a query field on `Request` (common.py).
 follow_ups: none new
 glossary_added: none
+
+## T-SIM-005, 007, 008, 009 — 2026-12-14T18:10Z → 2026-12-14T18:30Z — result: done
+
+commits: 12f03e5 (005) 49f38c6 (007) 8d1a8b2 (008) 319f966 (009)
+gates: G0 ✓ G2 ✓ (126 Python tests) G3 ✓ G4 ✓ G5 ✓ G6 ✓ (seed scope by Alfred's card) G7 ✓ G8 ✓; reviewer PASS.
+assumptions: official 7.1 docs cited in docstrings; "supuesto documentado": 412 for a failed `/rev` test, 400/404 errors, 409 duplicates, 200 for adding a team iteration, relation `rel` names from memory, own route `/wit/workItems/{id}/pullrequests` because the query string is dropped.
+refactors_deferred: `Request.query` (blocks T-SIM-006 validateOnly: needs common.py, Alfred's approval requested).
+follow_ups: relation code arrived with T-SIM-005 (tested in 007); malformed bodies give 500 in iterations/capacity.
+glossary_added: none

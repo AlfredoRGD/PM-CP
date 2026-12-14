@@ -57,7 +57,7 @@ notes: tools/sim/seed/ added to files: by Alfred (decision card cmsg_01HU1tDAaYa
 
 ### T-SIM-005 — Actualización con JSON Patch y revisión
 
-status: todo
+status: done
 type: feature
 refs: REQ-SIM-005
 depends_on: T-SIM-004
@@ -81,7 +81,7 @@ notes: tools/sim/seed/ added to files: by Alfred (decision card cmsg_01HU1tDAaYa
 
 ### T-SIM-007 — Creación y relaciones
 
-status: todo
+status: done
 type: feature
 refs: REQ-SIM-007
 depends_on: T-SIM-005
@@ -93,7 +93,7 @@ notes: tools/sim/seed/ added to files: by Alfred (decision card cmsg_01HU1tDAaYa
 
 ### T-SIM-008 — Iteraciones y capacidad
 
-status: todo
+status: done
 type: feature
 refs: REQ-SIM-008
 depends_on: T-SIM-001
@@ -105,7 +105,7 @@ notes: tools/sim/seed/ added to files: by Alfred (decision card cmsg_01HU1tDAaYa
 
 ### T-SIM-009 — Pull requests
 
-status: todo
+status: done
 type: feature
 refs: REQ-SIM-009
 depends_on: T-SIM-001
