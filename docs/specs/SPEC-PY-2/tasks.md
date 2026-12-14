@@ -23,7 +23,7 @@ notes: decide el esquema por tipo de fichero; devuelve la ruta del campo erróne
 
 ### T-PY-007 — Pre-commit, pre-push and install command
 
-status: todo
+status: done
 type: architecture
 adr: ADR-0007
 refs: REQ-PY-007, REQ-PY-009, REQ-PY-010

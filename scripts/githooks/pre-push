@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# REQ-PY-009: the full check must pass before anything is pushed.
+set -euo pipefail
+tools=$(cd "$(dirname "$(readlink -f "$0")")/../.." && pwd)
+pnpm --dir "$tools" check || { echo "pre-push: pnpm check failed"; exit 1; }

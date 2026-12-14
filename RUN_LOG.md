@@ -218,3 +218,12 @@ assumptions: schema chosen by file name/folder (SPEC-PY-2 §9, plan); jsonschema
 refactors_deferred: none
 follow_ups: none
 glossary_added: none
+
+## T-PY-007 — 2026-12-14T17:52Z → 2026-12-14T18:10Z — result: done
+
+commit: (this commit)
+gates: G0 ✓ G1 ✓ (8 of 10 tests failed before the hooks existed; the 2 acceptance cases passed trivially) G2 ✓ G3 ✓ G4 ✓ G5 ✓ (ADR-0007) G6 ✓ G7 ✓ G8 ✓
+assumptions: native hooks under scripts/githooks (SPEC-PY-2 §9, approved); pre-push runs `pnpm check` (REQ-PY-009); suppression scan uses BASE_REF=HEAD so only the commit's changes count; tests stand in a fake `pnpm` for the push so the full check does not recurse.
+refactors_deferred: none
+follow_ups: pre-commit scans (secrets, suppression) look at the whole working tree, not only staged files, and the validator reads the working copy of partially staged files; the prettier path has no seeded test; a malformed YAML/JSON file raises a traceback in the pre-commit validator instead of a clean message (REQ-PY-008 does not ask); scripts/gate_no_suppress.sh would flag any test string containing a marker, so tests build it in two parts.
+glossary_added: none
