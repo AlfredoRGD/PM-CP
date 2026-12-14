@@ -21,36 +21,39 @@ verify: pnpm test:py -k REQ_SIM_001
 
 ### T-SIM-002 — Metadatos de Azure DevOps
 
-status: todo
+status: done
 type: feature
 refs: REQ-SIM-002
 depends_on: T-SIM-001
 risk: low
-files: tools/sim/ado/, tests/py/sim/
+files: tools/sim/ado/, tests/py/sim/, tools/sim/seed/
 may_create:
 verify: pnpm test:py -k REQ_SIM_002
+notes: tools/sim/seed/ added to files: by Alfred (decision card cmsg_01HU1tDAaYatWy1GX5HZC9Lb281YfBswNgMrURCd8dih2c, "Sí, añadir seed a files:").
 
 ### T-SIM-003 — Consultas (subconjunto WIQL)
 
-status: todo
+status: done
 type: feature
 refs: REQ-SIM-003
 depends_on: T-SIM-001
 risk: low
-files: tools/sim/ado/, tests/py/sim/
+files: tools/sim/ado/, tests/py/sim/, tools/sim/seed/
 may_create:
 verify: pnpm test:py -k REQ_SIM_003
+notes: tools/sim/seed/ added to files: by Alfred (decision card cmsg_01HU1tDAaYatWy1GX5HZC9Lb281YfBswNgMrURCd8dih2c, "Sí, añadir seed a files:").
 
 ### T-SIM-004 — Lectura por lotes e historial
 
-status: todo
+status: done
 type: feature
 refs: REQ-SIM-004
 depends_on: T-SIM-001
 risk: low
-files: tools/sim/ado/, tests/py/sim/
+files: tools/sim/ado/, tests/py/sim/, tools/sim/seed/
 may_create:
 verify: pnpm test:py -k REQ_SIM_004
+notes: tools/sim/seed/ added to files: by Alfred (decision card cmsg_01HU1tDAaYatWy1GX5HZC9Lb281YfBswNgMrURCd8dih2c, "Sí, añadir seed a files:").
 
 ### T-SIM-005 — Actualización con JSON Patch y revisión
 
@@ -59,9 +62,10 @@ type: feature
 refs: REQ-SIM-005
 depends_on: T-SIM-004
 risk: low
-files: tools/sim/ado/, tests/py/sim/
+files: tools/sim/ado/, tests/py/sim/, tools/sim/seed/
 may_create:
 verify: pnpm test:py -k REQ_SIM_005
+notes: tools/sim/seed/ added to files: by Alfred (decision card cmsg_01HU1tDAaYatWy1GX5HZC9Lb281YfBswNgMrURCd8dih2c, "Sí, añadir seed a files:").
 
 ### T-SIM-006 — Validación sin guardar y reglas de transición
 
@@ -70,9 +74,10 @@ type: feature
 refs: REQ-SIM-006
 depends_on: T-SIM-005
 risk: low
-files: tools/sim/ado/, tests/py/sim/
+files: tools/sim/ado/, tests/py/sim/, tools/sim/seed/
 may_create:
 verify: pnpm test:py -k REQ_SIM_006
+notes: tools/sim/seed/ added to files: by Alfred (decision card cmsg_01HU1tDAaYatWy1GX5HZC9Lb281YfBswNgMrURCd8dih2c, "Sí, añadir seed a files:").
 
 ### T-SIM-007 — Creación y relaciones
 
@@ -81,9 +86,10 @@ type: feature
 refs: REQ-SIM-007
 depends_on: T-SIM-005
 risk: low
-files: tools/sim/ado/, tests/py/sim/
+files: tools/sim/ado/, tests/py/sim/, tools/sim/seed/
 may_create:
 verify: pnpm test:py -k REQ_SIM_007
+notes: tools/sim/seed/ added to files: by Alfred (decision card cmsg_01HU1tDAaYatWy1GX5HZC9Lb281YfBswNgMrURCd8dih2c, "Sí, añadir seed a files:").
 
 ### T-SIM-008 — Iteraciones y capacidad
 
@@ -92,9 +98,10 @@ type: feature
 refs: REQ-SIM-008
 depends_on: T-SIM-001
 risk: low
-files: tools/sim/ado/, tests/py/sim/
+files: tools/sim/ado/, tests/py/sim/, tools/sim/seed/
 may_create:
 verify: pnpm test:py -k REQ_SIM_008
+notes: tools/sim/seed/ added to files: by Alfred (decision card cmsg_01HU1tDAaYatWy1GX5HZC9Lb281YfBswNgMrURCd8dih2c, "Sí, añadir seed a files:").
 
 ### T-SIM-009 — Pull requests
 
@@ -103,9 +110,10 @@ type: feature
 refs: REQ-SIM-009
 depends_on: T-SIM-001
 risk: low
-files: tools/sim/ado/, tests/py/sim/
+files: tools/sim/ado/, tests/py/sim/, tools/sim/seed/
 may_create:
 verify: pnpm test:py -k REQ_SIM_009
+notes: tools/sim/seed/ added to files: by Alfred (decision card cmsg_01HU1tDAaYatWy1GX5HZC9Lb281YfBswNgMrURCd8dih2c, "Sí, añadir seed a files:").
 
 ### T-SIM-010 — Límite de peticiones y fallos provocados
 

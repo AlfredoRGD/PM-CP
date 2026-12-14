@@ -227,3 +227,12 @@ assumptions: SPEC-SIM-1 §9 defaults. Unverified points are marked "supuesto doc
 refactors_deferred: `Request` has no query field, so `SimServer.start` drops the query string and `JiraServer` overrides `start` (~25 duplicated lines); ADO history `$top/$skip` and WIQL parameters need it.
 follow_ups: `tools/` not in coverage `source`; T-SIM-002/003/004 pending Alfred's approval of the seed.json scope (below).
 glossary_added: none
+
+## T-SIM-002, 003, 004 — 2026-12-14T17:50Z → 2026-12-14T18:10Z — result: done
+
+commits: c19174d (002) c8263d4 (003) b7a7dbd (004)
+gates: G0 ✓ G2 ✓ G3 ✓ G4 ✓ G5 ✓ G6 ✓ (seed.json scope approved by Alfred, card cmsg_01HU1tDAaYatWy1GX5HZC9Lb281YfBswNgMrURCd8dih2c) G7 ✓ G8 ✓
+assumptions: Azure DevOps shapes from learn.microsoft.com 7.1; points the docs do not give are marked "supuesto documentado" (states from `transitions` keys, WIQL limited to `[Field] = 'value'` joined by AND, batch envelope `{count, value}`, errorPolicy default fail).
+refactors_deferred: history `$top/$skip` and WIQL parameters need a query field on `Request` (common.py).
+follow_ups: none new
+glossary_added: none
