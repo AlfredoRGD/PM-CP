@@ -67,3 +67,12 @@ assumptions: prototype boards link ds/teams/*.css; the flat copies are served to
 refactors_deferred: none
 follow_ups: e2e/ is not in tsconfig include (typecheck only via Playwright's transpile); CI job needs a human (BLOCKED)
 glossary_added: none
+
+## T-UI-016 — 2026-12-14T10:00Z → 2026-12-14T10:20Z — result: done
+
+commit: (this commit)
+gates: G0 ✓ G6 ✓ (docs only)
+assumptions: screenshots at 1440×900 after loading finished; prototype boards rendered with their design-system CSS
+refactors_deferred: none
+follow_ups: truncated last column in Conformar sprint and Nuevos ítems (fallo); decisions listed in the report
+glossary_added: none

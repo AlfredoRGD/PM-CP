@@ -69,7 +69,7 @@ notes: e2e files are *.e2e.ts so Vitest ignores them. axe excludes only Fluent f
 
 ### T-UI-016 — Differences report against the prototype
 
-status: todo
+status: done
 type: docs
 refs: REQ-UI-050
 depends_on: T-UI-015
@@ -77,7 +77,7 @@ risk: low
 files: docs/acceptance/
 may_create: docs/acceptance/F1.md
 verify: every screen listed with its differences or "sin diferencias"
-notes:
+notes: Items marked ✔ were checked one by one on the screenshots; the rest come from a second reviewer comparing them.
 
 ## Analyze report
 
