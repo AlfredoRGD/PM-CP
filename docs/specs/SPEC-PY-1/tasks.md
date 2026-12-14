@@ -37,10 +37,10 @@ type: architecture
 refs: REQ-PY-003, REQ-PY-006
 depends_on: T-PY-002
 risk: low
-files: uv.lock, .importlinter, packages/, tests/py/
+files: uv.lock, pyproject.toml, .importlinter, packages/, tests/py/
 may_create:
 verify: pnpm check:py
-notes: protected config (arch rules) created once, under ADR-0006. uv.lock added to files: by Alfred (decision card cmsg_01HU1tDAaYatWy1GX5HZC9LbK7FD9H3r2ga7cYfkMWxsAs, "Sí, en las tres tareas").
+notes: protected config (arch rules) created once, under ADR-0006. uv.lock added to files: by Alfred (decision card cmsg_01HU1tDAaYatWy1GX5HZC9LbK7FD9H3r2ga7cYfkMWxsAs, "Sí, en las tres tareas"). pyproject.toml added to files: to declare its tools only, by Alfred (decision card cmsg_01HU1tDAaYatWy1GX5HZC9Lb3GYEhsD5jnzKxKCJmDMAx7, "Sí, solo para declararlas").
 
 ### T-PY-004 — Configuration schemas with examples
 
@@ -49,10 +49,10 @@ type: feature
 refs: REQ-PY-005
 depends_on: T-PY-002
 risk: low
-files: uv.lock, schemas/, tests/py/
+files: uv.lock, pyproject.toml, schemas/, tests/py/
 may_create:
 verify: pnpm check:py
-notes: uv.lock added to files: by Alfred (decision card cmsg_01HU1tDAaYatWy1GX5HZC9LbK7FD9H3r2ga7cYfkMWxsAs, "Sí, en las tres tareas").
+notes: uv.lock added to files: by Alfred (decision card cmsg_01HU1tDAaYatWy1GX5HZC9LbK7FD9H3r2ga7cYfkMWxsAs, "Sí, en las tres tareas"). pyproject.toml added to files: to declare its tools only, by Alfred (decision card cmsg_01HU1tDAaYatWy1GX5HZC9Lb3GYEhsD5jnzKxKCJmDMAx7, "Sí, solo para declararlas").
 
 ### T-PY-005 — CI runs the Python checks
 
