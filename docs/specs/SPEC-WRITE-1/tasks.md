@@ -34,7 +34,7 @@ notes: blocked_by: analisis-sdk-mcp (solape parcial). Tipos mínimos, §9.2.
 
 ### T-WRI-003 — Pasos `create_item`, `create_iteration` y `set_capacity`
 
-status: todo
+status: done
 type: feature
 refs: REQ-WRI-001
 depends_on: T-WRI-002

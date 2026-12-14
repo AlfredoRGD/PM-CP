@@ -2,6 +2,7 @@
 invalid step cannot be constructed. Minimal types: SPEC-WRITE-1 §9.2 (E4 may replace them)."""
 
 from dataclasses import dataclass
+from datetime import date
 from typing import Any, ClassVar
 
 
@@ -51,9 +52,61 @@ class AddRelation:
             raise StepError("an item cannot be related to itself")
 
 
-Step = PatchField | AddRelation
+@dataclass(frozen=True)
+class CreateItem:
+    kind: ClassVar[str] = "create_item"
+    item_type: str
+    title: str
+    # Parent is referenced by id only (aggregate-by-ID).
+    parent_id: int | None = None
 
-_KINDS: dict[str, type[Step]] = {cls.kind: cls for cls in (PatchField, AddRelation)}
+    def __post_init__(self) -> None:
+        _require_text("item_type", self.item_type)
+        _require_text("title", self.title)
+        if self.parent_id is not None:
+            _require_id("parent_id", self.parent_id)
+
+
+@dataclass(frozen=True)
+class CreateIteration:
+    kind: ClassVar[str] = "create_iteration"
+    name: str
+    start: str  # ISO date, YYYY-MM-DD
+    finish: str
+
+    def __post_init__(self) -> None:
+        _require_text("name", self.name)
+        try:
+            first, last = date.fromisoformat(self.start), date.fromisoformat(self.finish)
+        except ValueError as error:
+            raise StepError("start and finish must be ISO dates") from error
+        if last < first:
+            raise StepError("finish must not be before start")
+
+
+# An ADO capacity entry cannot exceed a day.
+MAX_HOURS_PER_DAY = 24
+
+
+@dataclass(frozen=True)
+class SetCapacity:
+    kind: ClassVar[str] = "set_capacity"
+    iteration: str
+    member: str
+    hours_per_day: int
+
+    def __post_init__(self) -> None:
+        _require_text("iteration", self.iteration)
+        _require_text("member", self.member)
+        if not 0 <= self.hours_per_day <= MAX_HOURS_PER_DAY:
+            raise StepError("hours_per_day must be between 0 and 24")
+
+
+Step = PatchField | AddRelation | CreateItem | CreateIteration | SetCapacity
+
+_KINDS: dict[str, type[Step]] = {
+    cls.kind: cls for cls in (PatchField, AddRelation, CreateItem, CreateIteration, SetCapacity)
+}
 
 
 def build_step(kind: str, **data: Any) -> Step:

@@ -386,3 +386,12 @@ assumptions: five kinds, invalid step refused at construction (spec REQ-WRI-001,
 refactors_deferred: none
 follow_ups: scripts/gates.sh G0 needs branch/clean tree; ran on wt/wri with gates run individually.
 glossary_added: none (Paso already defined in spec §3; to be appended with the glossary task)
+
+## T-WRI-003 — 2026-12-14 → 2026-12-14 — result: done
+
+commit: see git log (feat(core): pasos create_item, create_iteration y set_capacity)
+gates: G0 ✓ G1 ✓ (collection ImportError before code) G2 ✓ (`pnpm check:py`, 231 passed, coverage 100 %) G3 ~ (no TS change) G4 ✓ G5 ✓ G6 ✓ G7 ✓ G8 ✓
+assumptions: five kinds exactly (REQ-WRI-001); minimal types (spec §9.2); parent by id only (HARNESS §5 DDD); ISO dates and finish >= start, hours_per_day 0..24 are judgements (no spec line).
+refactors_deferred: none
+follow_ups: none
+glossary_added: none
