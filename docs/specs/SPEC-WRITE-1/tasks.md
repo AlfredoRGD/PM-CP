@@ -232,7 +232,7 @@ risk: medium
 files: packages/adopm_rail/, packages/adopm_store/, tests/py/rail/
 may_create: packages/adopm_rail/src/adopm_rail/ratchet.py, tests/py/rail/test_ratchet.py
 verify: pnpm test:py -k REQ_WRI_017
-notes: HALT `ambiguity` hasta resolver §9.1 (REQ marcado [NEEDS CLARIFICATION]).
+notes: Ambigüedad resuelta por Alfred (spec §8, lectura (a)).
 
 ### T-WRI-020 — Rutas de planes
 
