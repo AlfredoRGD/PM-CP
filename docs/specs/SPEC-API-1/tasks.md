@@ -32,7 +32,7 @@ notes: files: widened to apps/web/src/test/ by Alfred (decision card cmsg_01HU1t
 
 ### T-API-003 — Contract document with drift and safety checks
 
-status: todo
+status: done
 type: feature
 refs: REQ-API-002, REQ-API-003
 depends_on: T-API-001

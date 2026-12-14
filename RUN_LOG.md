@@ -119,3 +119,13 @@ assumptions: five rules from REQ-API-004 (capacity, composition, estimates, stat
 refactors_deferred: none
 follow_ups: state-comparison.json keeps `unclassified` for completeness; compareStates blocks on any state missing from `meanings`, so the Python core must not rely on that list for blocking.
 glossary_added: none
+
+## T-API-003 — 2026-12-14T10:50Z → 2026-12-14T11:15Z — result: done
+
+commit: (this commit)
+gates: G0 ✓ G1 ✓ (new REQ-API-002/003 tests) G2 ✓ (134 tests) G3 ✓ G4 ✓ G5 ✓ G6 ✓ (files: docs/api/, app/; 237 non-test lines) G7 ✓ footers G8 ✓
+assumptions: one operation per port method, id `<context>.<method>` (plan.md); `SessionPort.onExpired` is client-only (a browser listener, not a request); writes allowed under /plans, /session, /connections and /dictionaries (spec §9, Alfred). Response schemas are left for E2 (the API), as the document says.
+reviewer: first pass FAIL (title promised "exactly one" without checking duplicates; unused parameter; redundant Jira clause) — all three fixed.
+refactors_deferred: none
+follow_ups: BLOCKED entries for T-API-002 and T-API-003 are resolved by Alfred's cards but stay until he deletes them (HARNESS §3). T-API-002/003 `verify:` lines read `pnpm test:req REQ-API-00` (prefix match, runs all REQ-API tests).
+glossary_added: none
