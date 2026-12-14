@@ -10,6 +10,7 @@ from fastapi import FastAPI, Request, Response
 from fastapi.responses import JSONResponse
 
 from adopm_api.projects_routes import projects_router
+from adopm_api.reserved_routes import reserved_router
 from adopm_api.session_routes import session_router
 from adopm_api.sessions import SessionStore, bearer_token
 
@@ -43,6 +44,7 @@ def create_app(
     app.include_router(session_router(store, issuer_url))
     reader = projects or AdoProjectReader(DEFAULT_ADO_URL, SEED_ORGANISATIONS)
     app.include_router(projects_router(reader))
+    app.include_router(reserved_router())
 
     @app.middleware("http")
     async def require_session(

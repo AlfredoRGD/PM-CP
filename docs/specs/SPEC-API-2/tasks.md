@@ -78,7 +78,7 @@ verify: pnpm test:py -k REQ_API_009
 
 ### T-API-107 — Operaciones reservadas «no implementado»
 
-status: todo
+status: done
 type: feature
 refs: REQ-API-010
 depends_on: T-API-106

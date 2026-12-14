@@ -290,3 +290,12 @@ assumptions: GET {org}/_apis/projects shape from the official 7.1 docs; sprint, 
 refactors_deferred: none
 follow_ups: the reader ignores the official id/name (proj-1) in favour of x-console (cs-level): E4/E6 must compute the summary from real data; BLOCKED T-API-105 resolved by Alfred's card, awaiting his deletion.
 glossary_added: none
+
+## T-API-107 — 2026-12-14T20:25Z → 2026-12-14T20:35Z — result: done
+
+commit: see git log (feat(api): reserved operations)
+gates: G1 ✓ G2 ✓ G3 ✓ G4 ✓ G5 ✓ G6 ✓ G7 ✓ G8 ✓ (reviewer not run separately: mechanical change covered by the contract-in-step test)
+assumptions: HTTP 501 with {error: not_implemented, operation}; the reserved list is checked against docs/api/openapi.json by a test; fixed paths are registered before parameterised ones.
+refactors_deferred: none
+follow_ups: the list is a copy of the contract (kept in step by test), not generated.
+glossary_added: none
