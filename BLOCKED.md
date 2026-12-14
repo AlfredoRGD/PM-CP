@@ -19,3 +19,11 @@ Interpretations considered: 1) add a job to .github/workflows/gates.yml 2) leave
 Evidence: HARNESS §0.2: .github/workflows is protected. Proposed job: steps checkout, pnpm/action-setup, setup-node 22, pnpm install --frozen-lockfile, pnpm --filter @consola-pm/web exec playwright install --with-deps chromium, pnpm a11y, pnpm evidence, actions/upload-artifact docs/evidence/*.png
 Smallest human decision that unblocks: Add that job to the workflow yourself or allow me to edit gates.yml once (proposed default: allow)
 State left: branch=feat/F2-cierre-frontal last_commit=c3c4dcd worktree_clean=no
+
+## BLOCKED — T-API-002 — 2026-12-14T09:56:29Z
+Condition: conflict
+Attempting: Load golden cases from docs/golden/*.json in domain tests, as plan.md says
+Interpretations considered: 1) Keep JSON in docs/golden and run the golden tests from apps/web/src/test/golden/ (outside domain/), which needs src/test/ added to files: 2) Move the JSON into each context's domain/ folder (in scope, passes arch) and leave docs/golden as a pointer; deviates from plan and the Python core would read files under apps/web 
+Evidence: pnpm arch: error domain-is-pure: apps/web/src/sprint/domain/probe.test.ts → docs/golden/probe.json (arch/dependency-cruiser.cjs:12-17, protected)
+Smallest human decision that unblocks: May T-API-002 also use apps/web/src/test/ for the golden tests? (proposed default: yes, JSON stays in docs/golden)
+State left: branch=feat/F3-contrato-puertos last_commit=a36c1f4 worktree_clean=no

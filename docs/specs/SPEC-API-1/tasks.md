@@ -20,7 +20,7 @@ notes:
 
 ### T-API-002 — Golden cases for the rules
 
-status: todo
+status: blocked
 type: test
 refs: REQ-API-004
 depends_on:
