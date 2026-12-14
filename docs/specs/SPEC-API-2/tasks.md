@@ -134,12 +134,12 @@ verify: pnpm test:req REQ-API-014
 
 ### T-API-112 — Evidencia y accesibilidad contra la API
 
-status: todo
+status: done
 type: feature
 refs: REQ-API-015
 depends_on: T-API-111
 risk: low
-files: scripts/, docs/evidence/
+files: apps/web/e2e/, docs/evidence/, scripts/
 may_create:
 verify: pnpm test:req REQ-API-015
 

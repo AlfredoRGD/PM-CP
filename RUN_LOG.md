@@ -335,3 +335,12 @@ assumptions: `pnpm demo:api` runs the simulator, the API (uvicorn on 127.0.0.1:8
 refactors_deferred: none
 follow_ups: the smoke test found a design gap in T-API-103: the simulator's guarded Azure DevOps needs a read token to answer, so the API now keeps the issuer's read token in memory per session (never returned or logged) and the reader sends it as Basic. Also touched packages/adopm_api, packages/adopm_ado and tests/py/api (T-API-103/105 areas) for that fix; reviewer to confirm. The smoke test is not in CI (needs a workflow change, protected).
 glossary_added: none
+
+## T-API-112 — 2026-12-14T21:35Z → 2026-12-14T21:45Z — result: done
+
+commit: see git log (test(web): evidence and accessibility against the API)
+gates: G1 ✓ G2 ✓ G3 ✓ G4 ✓ G5 ✓ G6 ✓ (e2e under apps/web/e2e covered by the widening card) G7 ✓ G8 ✓; `pnpm smoke:api` 3/3 in Chrome (axe: no serious or critical violation on /login and /)
+assumptions: only the two routes the API serves in E2 are captured (docs/evidence/api/Login.png, Inicio.png); the e2e files are named *.api.e2e.ts and run with `pnpm smoke:api`, separate from the demo-mode `pnpm evidence`/`pnpm a11y`.
+refactors_deferred: none
+follow_ups: not in CI (a workflow change is protected); the "Comprobando conexiones…" pill stays pending because access.list is not implemented yet.
+glossary_added: none
