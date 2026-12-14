@@ -58,3 +58,12 @@ gates: G2 ✓ G3 ✓ G4 ✓ G5 ✓
 findings fixed: token was kept as TanStack mutation variables (now only in a closure); password-manager opt-out (new-password); organisations read from the connections port instead of hardcoded; unused now() parameter removed; Enter submits; status region always rendered; demo hint says the token is discarded
 not fixed: no automated test of the mutation cache (needs the QueryClient exposed to tests, outside scope); EntraIds/SecretReceipt stay primitives (existing style)
 note: Prettier inserted a blank line in the earlier T-UI-012 entry; entries are now written in Prettier's form
+
+## T-UI-015 — 2026-12-14T09:25Z → 2026-12-14T09:55Z — result: done (CI wiring blocked)
+
+commit: (this commit)
+gates: G0 ✓ G2 ✓ G3 ✓ G4 ✓ G5 ✓ (deps under ADR-0005, audit clean) G6 ✓ G7 ✓; pnpm evidence 13/13, pnpm a11y 13/13
+assumptions: prototype boards link ds/teams/*.css; the flat copies are served to them by request routing, without editing docs/prototype
+refactors_deferred: none
+follow_ups: e2e/ is not in tsconfig include (typecheck only via Playwright's transpile); CI job needs a human (BLOCKED)
+glossary_added: none

@@ -19,7 +19,9 @@
     "arch": "depcruise apps/web/src --config arch/dependency-cruiser.cjs",
     "audit": "pnpm audit --audit-level=high",
     "secrets": "bash scripts/secret_scan.sh",
-    "check": "pnpm format:check && pnpm lint && pnpm types && pnpm arch && pnpm test && bash scripts/gate_no_suppress.sh"
+    "check": "pnpm format:check && pnpm lint && pnpm types && pnpm arch && pnpm test && bash scripts/gate_no_suppress.sh",
+    "evidence": "pnpm --filter @consola-pm/web evidence",
+    "a11y": "pnpm --filter @consola-pm/web a11y"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

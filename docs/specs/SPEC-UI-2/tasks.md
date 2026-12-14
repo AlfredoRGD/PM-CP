@@ -56,7 +56,7 @@ notes: SessionPort.onExpired added; demo scenario sesion-caduca expires the sess
 
 ### T-UI-015 — Evidence screenshots and accessibility check
 
-status: todo
+status: done
 type: architecture
 adr: ADR-0005
 refs: REQ-UI-050, REQ-UI-051
@@ -65,7 +65,7 @@ risk: low
 files: apps/web/package.json, pnpm-lock.yaml, apps/web/e2e/, package.json, docs/evidence/
 may_create: apps/web/playwright.config.ts
 verify: pnpm evidence && pnpm a11y
-notes:
+notes: e2e files are *.e2e.ts so Vitest ignores them. axe excludes only Fluent focus sentinels ([data-tabster-dummy]); a negative control (empty button) is still reported. PNGs are not versioned. CI wiring needs .github/workflows (protected) — see BLOCKED.
 
 ### T-UI-016 — Differences report against the prototype
 
