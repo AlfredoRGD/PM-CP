@@ -378,3 +378,11 @@ assumptions: schema validation per spec §4 REQ-STO-001; directory by parameter 
 refactors_deferred: none
 follow_ups: ADR-0010 file listed in task files: but unchanged; SCHEMAS_DIR default assumes repo layout.
 glossary_added: none
+## T-WRI-002 — 2026-12-14 → 2026-12-14 — result: done
+
+commit: see git log (feat(core): pasos patch_field y add_relation)
+gates: G0 ✓ G1 ✓ (10 failed on collection before code) G2 ✓ (`pnpm check:py`, coverage 100 %) G3 ~ (no TS change) G4 ✓ (ruff, mypy --strict, eslint, no-suppress) G5 ✓ (secrets) G6 ✓ G7 ✓ G8 ✓
+assumptions: five kinds, invalid step refused at construction (spec REQ-WRI-001, AC §5); minimal types in `adopm_core/rail_steps.py` (spec §9.2); `patch_field` carries before/after/revision as in plan.schema.json changes; a relation to itself is invalid (judgement, no spec line).
+refactors_deferred: none
+follow_ups: scripts/gates.sh G0 needs branch/clean tree; ran on wt/wri with gates run individually.
+glossary_added: none (Paso already defined in spec §3; to be appended with the glossary task)

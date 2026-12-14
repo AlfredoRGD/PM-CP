@@ -22,7 +22,7 @@ notes: ADR `status: proposed`; Alfred lo acepta. HALT hasta entonces para T-WRI-
 
 ### T-WRI-002 — Pasos `patch_field` y `add_relation`
 
-status: todo
+status: done
 type: feature
 refs: REQ-WRI-001
 depends_on:
