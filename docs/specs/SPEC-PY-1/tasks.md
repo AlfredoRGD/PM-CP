@@ -42,7 +42,7 @@ may_create:
 verify: pnpm check:py
 notes: protected config (arch rules) created once, under ADR-0006. uv.lock added to files: by Alfred (decision card cmsg_01HU1tDAaYatWy1GX5HZC9LbK7FD9H3r2ga7cYfkMWxsAs, "Sí, en las tres tareas"). pyproject.toml added to files: to declare its tools only, by Alfred (decision card cmsg_01HU1tDAaYatWy1GX5HZC9Lb3GYEhsD5jnzKxKCJmDMAx7, "Sí, solo para declararlas").
 
-### T-PY-004 — Configuration schemas with examples
+### T-PY-004a — Configuration schemas: organisations, projects, dictionary, field map
 
 status: todo
 type: feature
@@ -52,14 +52,26 @@ risk: low
 files: uv.lock, pyproject.toml, schemas/, tests/py/
 may_create:
 verify: pnpm check:py
-notes: uv.lock added to files: by Alfred (decision card cmsg_01HU1tDAaYatWy1GX5HZC9LbK7FD9H3r2ga7cYfkMWxsAs, "Sí, en las tres tareas"). pyproject.toml added to files: to declare its tools only, by Alfred (decision card cmsg_01HU1tDAaYatWy1GX5HZC9Lb3GYEhsD5jnzKxKCJmDMAx7, "Sí, solo para declararlas").
+notes: uv.lock added to files: by Alfred (decision card cmsg_01HU1tDAaYatWy1GX5HZC9LbK7FD9H3r2ga7cYfkMWxsAs, "Sí, en las tres tareas"). pyproject.toml added to files: to declare its tools only, by Alfred (decision card cmsg_01HU1tDAaYatWy1GX5HZC9Lb3GYEhsD5jnzKxKCJmDMAx7, "Sí, solo para declararlas"). Split by Alfred to stay within the 300-line budget (decision card cmsg_01HU1tDAaYatWy1GX5HZC9LbHYCuNUKH5tQzF7gUdpWVvx, "Dividir en dos").
+
+### T-PY-004b — Configuration schemas: links, pending Jira actions, plan, audit
+
+status: todo
+type: feature
+refs: REQ-PY-005
+depends_on: T-PY-004a
+risk: low
+files: uv.lock, pyproject.toml, schemas/, tests/py/
+may_create:
+verify: pnpm check:py
+notes: uv.lock added to files: by Alfred (decision card cmsg_01HU1tDAaYatWy1GX5HZC9LbK7FD9H3r2ga7cYfkMWxsAs, "Sí, en las tres tareas"). pyproject.toml added to files: to declare its tools only, by Alfred (decision card cmsg_01HU1tDAaYatWy1GX5HZC9Lb3GYEhsD5jnzKxKCJmDMAx7, "Sí, solo para declararlas"). Split by Alfred to stay within the 300-line budget (decision card cmsg_01HU1tDAaYatWy1GX5HZC9LbHYCuNUKH5tQzF7gUdpWVvx, "Dividir en dos").
 
 ### T-PY-005 — CI runs the Python checks
 
 status: todo
 type: architecture
 refs: REQ-PY-002
-depends_on: T-PY-003, T-PY-004
+depends_on: T-PY-003, T-PY-004b
 risk: medium
 files: .github/workflows/gates.yml
 may_create:
@@ -68,9 +80,9 @@ notes: protected path; needs Alfred's approval like the evidence job
 
 ## Analyze report
 
-| REQ                    | Tasks              |
-| ---------------------- | ------------------ |
-| REQ-PY-001             | T-PY-001           |
-| REQ-PY-002, REQ-PY-004 | T-PY-002, T-PY-005 |
-| REQ-PY-003, REQ-PY-006 | T-PY-003           |
-| REQ-PY-005             | T-PY-004           |
+| REQ                    | Tasks                |
+| ---------------------- | -------------------- |
+| REQ-PY-001             | T-PY-001             |
+| REQ-PY-002, REQ-PY-004 | T-PY-002, T-PY-005   |
+| REQ-PY-003, REQ-PY-006 | T-PY-003             |
+| REQ-PY-005             | T-PY-004a, T-PY-004b |
