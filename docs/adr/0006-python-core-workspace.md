@@ -1,14 +1,14 @@
 # ADR-0006 — Python core workspace and tooling
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-14
-- Deciders: Alfred (pending)
+- Deciders: Alfred (decision card, 2026-12-14)
 
 ## Context
 
 The agreed architecture puts the rules, the Azure DevOps and Jira readers and the write rail in a deterministic Python core (`adopm`), behind the local API the console now talks to (SPEC-API-1, ADR-0002). E0 of the original plan asks for "eight Python packages" but does not name them, and for a `justfile` entry point. None of this exists yet; adding it brings new tools and new lint/format configuration, which HARNESS §0 protects.
 
-## Decision (proposed)
+## Decision
 
 - Workspace: `uv` workspace at the repo root (`pyproject.toml`, `uv.lock`), Python 3.13, packages under `packages/`.
 - Six packages, one per responsibility, instead of an unnamed eight:

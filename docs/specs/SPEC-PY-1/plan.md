@@ -1,7 +1,7 @@
 ---
 spec: SPEC-PY-1
-status: draft
-approved_by:
+status: approved
+approved_by: Alfred (decision card in the project thread, cmsg_01HU1tDAaYatWy1GX5HZC9LbR7zV45H7gfd8kn1x5VcBR7, option "Aprobar y seguir")
 adrs: [ADR-0006]
 ---
 

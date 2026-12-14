@@ -1,6 +1,6 @@
 ---
 spec: SPEC-PY-1
-plan_approved: false
+plan_approved: true
 generated_at: 2026-12-14
 ---
 

@@ -1,9 +1,9 @@
 ---
 id: SPEC-PY-1
 title: Cimientos del núcleo Python (E0, parte Python)
-status: draft # pendiente de aprobación humana
-approved_by:
-approved_at:
+status: approved
+approved_by: Alfred (decision card in the project thread, cmsg_01HU1tDAaYatWy1GX5HZC9LbR7zV45H7gfd8kn1x5VcBR7, option "Aprobar y seguir")
+approved_at: 2026-12-14T12:53:59Z
 bounded_context: core
 risk: medium
 controls: []
@@ -83,4 +83,4 @@ Inventory of earlier `adopm` code (E0-01, needs Alfred's H-03). Pre-commit and p
 
 ## 9. Open questions
 
-- [NEEDS CLARIFICATION] Aprobación de esta spec y de ADR-0006 (paquetes, herramientas, configuraciones protegidas y CI).
+- Ninguna. Spec y ADR-0006 aprobados por Alfred el 2026-12-14 (ver `approved_by`), incluido el paso de CI.
