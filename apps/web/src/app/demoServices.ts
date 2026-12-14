@@ -13,7 +13,11 @@ export const SCENARIOS = [
   'parejas-dudosas',
   'delivery-incompleta',
   'capacidad-excedida',
+  'sesion-caduca',
 ] as const;
+
+/** In scenario sesion-caduca the session expires this long after the page opens. */
+const DEMO_SESSION_EXPIRY_MS = 20_000;
 export type ScenarioName = (typeof SCENARIOS)[number];
 
 export interface DemoScenario {
@@ -41,7 +45,10 @@ export function scenarioFromUrl(search: string): DemoScenario {
 
 export function createDemoServices({ signedIn, scenario }: DemoScenario): Services {
   return {
-    session: createDemoSession(signedIn),
+    session: createDemoSession(
+      signedIn,
+      scenario === 'sesion-caduca' ? { expireAfterMs: DEMO_SESSION_EXPIRY_MS } : {},
+    ),
     connections: createDemoConnections({ jiraExpired: scenario === 'token-caducado' }),
     portfolio: createDemoPortfolio(),
     jiraLink: createDemoJiraLink({ doubtfulPairs: scenario === 'parejas-dudosas' }),

@@ -10,9 +10,24 @@ const DEMO_SESSION: Session = {
   secondFactorDone: true,
 };
 
-export function createDemoSession(startSignedIn: boolean): SessionPort {
+/**
+ * Demo session. With expireAfterMs, the session expires once that long after it is created
+ * (scenario sesion-caduca), so the inline sign-in can be tried.
+ */
+export function createDemoSession(
+  startSignedIn: boolean,
+  { expireAfterMs }: { expireAfterMs?: number } = {},
+): SessionPort {
   let session: Session | null = startSignedIn ? DEMO_SESSION : null;
+  const listeners = new Set<() => void>();
+  if (expireAfterMs !== undefined) {
+    setTimeout(() => listeners.forEach((notify) => notify()), expireAfterMs);
+  }
   return {
+    onExpired: (listener) => {
+      listeners.add(listener);
+      return () => listeners.delete(listener);
+    },
     current: () => delay(session, 50),
     signIn: async () => {
       session = DEMO_SESSION;

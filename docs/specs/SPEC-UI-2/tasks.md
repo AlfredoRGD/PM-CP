@@ -44,7 +44,7 @@ notes: Setup methods added to ConnectionsPort (no new port). The test value is n
 
 ### T-UI-014 — Inline session expiry
 
-status: todo
+status: done
 type: feature
 refs: REQ-ACC-002
 depends_on: T-UI-012
@@ -52,7 +52,7 @@ risk: low
 files: apps/web/src/access/, apps/web/src/app/, apps/web/src/shared/ui/
 may_create:
 verify: pnpm test:req REQ-ACC-002
-notes:
+notes: SessionPort.onExpired added; demo scenario sesion-caduca expires the session 20 s after opening.
 
 ### T-UI-015 — Evidence screenshots and accessibility check
 

@@ -37,3 +37,12 @@ assumptions: Entra ids are not secret and may be shown (SPEC-UI-2 REQ-ACC-001 on
 refactors_deferred: none
 follow_ups: "Renovar" on an expired Jira row could focus the token form
 glossary_added: Identificadores de Entra, Recibo de guardado, Escenario de ejemplo
+
+## T-UI-014 — 2026-12-14T09:00Z → 2026-12-14T09:08Z — result: done
+
+commit: (this commit)
+gates: G0 ✓ G2 ✓ G3 ✓ G4 ✓ G5 ✓ G6 ✓ G7 ✓
+assumptions: expiry is signalled by the session port (REQ-ACC-002); the demo signals it once
+refactors_deferred: none
+follow_ups: none
+glossary_added: none

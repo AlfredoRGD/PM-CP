@@ -7,6 +7,8 @@ export interface SessionPort {
   current(): Promise<Session | null>;
   signIn(): Promise<Session>;
   signOut(): Promise<void>;
+  /** Notifies when the session expires while a screen is open (REQ-ACC-002). Returns unsubscribe. */
+  onExpired(listener: () => void): () => void;
 }
 
 /** Accesses hanging from the session: one per Azure DevOps organisation plus Jira (read-only). */
