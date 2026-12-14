@@ -46,3 +46,6 @@ assumptions: expiry is signalled by the session port (REQ-ACC-002); the demo sig
 refactors_deferred: none
 follow_ups: none
 glossary_added: none
+
+## T-UI-014 — 2026-12-14T09:10Z — correction
+commit e7fc784 was made with G3 red (test imported the demo adapter from ui/). Fixed in the next commit with an inline fake port; gates re-run green. Cause: check exit code not inspected before committing.

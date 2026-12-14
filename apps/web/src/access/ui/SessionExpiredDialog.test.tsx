@@ -3,16 +3,23 @@ import userEvent from '@testing-library/user-event';
 import { act } from 'react';
 import { renderApp } from '../../test/renderApp';
 import { ROUTES } from '../../shared/ui/routes';
-import { createDemoSession } from '../infrastructure/demoAccess';
+import type { SessionPort } from '../application/ports';
 
 describe('REQ-ACC-002 inline session expiry', () => {
   it('REQ-ACC-002 asks to sign in over the screen and keeps the screen and its inputs', async () => {
     const user = userEvent.setup();
-    const session = createDemoSession(true);
+    const session = {
+      displayName: 'Persona',
+      initials: 'P',
+      organization: 'Org',
+      secondFactorDone: true,
+    };
     let expire = () => {};
-    const port = {
-      ...session,
-      onExpired: (listener: () => void) => {
+    const port: SessionPort = {
+      current: () => Promise.resolve(session),
+      signIn: () => Promise.resolve(session),
+      signOut: () => Promise.resolve(),
+      onExpired: (listener) => {
         expire = listener;
         return () => {};
       },
