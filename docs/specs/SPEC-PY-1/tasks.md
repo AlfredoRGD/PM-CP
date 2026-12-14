@@ -25,10 +25,10 @@ type: architecture
 refs: REQ-PY-002, REQ-PY-004
 depends_on: T-PY-001
 risk: low
-files: pyproject.toml, package.json, packages/, tests/py/
+files: uv.lock, pyproject.toml, package.json, packages/, tests/py/
 may_create:
 verify: pnpm check:py
-notes: creates protected lint/type configuration once, under ADR-0006
+notes: creates protected lint/type configuration once, under ADR-0006. uv.lock added to files: by Alfred (decision card cmsg_01HU1tDAaYatWy1GX5HZC9LbK7FD9H3r2ga7cYfkMWxsAs, "Sí, en las tres tareas").
 
 ### T-PY-003 — Layer contracts and Jira read-only check
 
@@ -37,10 +37,10 @@ type: architecture
 refs: REQ-PY-003, REQ-PY-006
 depends_on: T-PY-002
 risk: low
-files: .importlinter, packages/, tests/py/
+files: uv.lock, .importlinter, packages/, tests/py/
 may_create:
 verify: pnpm check:py
-notes: protected config (arch rules) created once, under ADR-0006
+notes: protected config (arch rules) created once, under ADR-0006. uv.lock added to files: by Alfred (decision card cmsg_01HU1tDAaYatWy1GX5HZC9LbK7FD9H3r2ga7cYfkMWxsAs, "Sí, en las tres tareas").
 
 ### T-PY-004 — Configuration schemas with examples
 
@@ -49,9 +49,10 @@ type: feature
 refs: REQ-PY-005
 depends_on: T-PY-002
 risk: low
-files: schemas/, tests/py/
+files: uv.lock, schemas/, tests/py/
 may_create:
 verify: pnpm check:py
+notes: uv.lock added to files: by Alfred (decision card cmsg_01HU1tDAaYatWy1GX5HZC9LbK7FD9H3r2ga7cYfkMWxsAs, "Sí, en las tres tareas").
 
 ### T-PY-005 — CI runs the Python checks
 
