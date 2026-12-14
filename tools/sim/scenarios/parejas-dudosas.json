@@ -7,9 +7,30 @@
           {
             "id": "proj-1",
             "workItems": [
-              { "id": 20, "type": "Product Backlog Item", "state": "New", "title": "Revisar tarifas de la ruta Madrid (ejemplo)", "iteration": "it-1", "assignedTo": "Persona A" },
-              { "id": 21, "type": "Product Backlog Item", "state": "New", "title": "Revisar tarifas de ruta Madrid, parte 2 (ejemplo)", "iteration": "it-1", "assignedTo": "Persona B" },
-              { "id": 22, "type": "Product Backlog Item", "state": "New", "title": "Revisar las tarifas de rutas de Madrid (ejemplo)", "iteration": "it-1", "assignedTo": "Persona A" }
+              {
+                "id": 20,
+                "type": "Product Backlog Item",
+                "state": "New",
+                "title": "Revisar tarifas de la ruta Madrid (ejemplo)",
+                "iteration": "it-1",
+                "assignedTo": "Persona A"
+              },
+              {
+                "id": 21,
+                "type": "Product Backlog Item",
+                "state": "New",
+                "title": "Revisar tarifas de ruta Madrid, parte 2 (ejemplo)",
+                "iteration": "it-1",
+                "assignedTo": "Persona B"
+              },
+              {
+                "id": 22,
+                "type": "Product Backlog Item",
+                "state": "New",
+                "title": "Revisar las tarifas de rutas de Madrid (ejemplo)",
+                "iteration": "it-1",
+                "assignedTo": "Persona A"
+              }
             ]
           }
         ]
@@ -18,7 +39,16 @@
   },
   "jira": {
     "issues": [
-      { "id": "10120", "key": "R-20", "summary": "Revisar tarifas de ruta Madrid (ejemplo)", "status": "Por hacer", "priority": "Media", "issuetype": "Story", "assignee": "Persona A", "sprint": 2 }
+      {
+        "id": "10120",
+        "key": "R-20",
+        "summary": "Revisar tarifas de ruta Madrid (ejemplo)",
+        "status": "Por hacer",
+        "priority": "Media",
+        "issuetype": "Story",
+        "assignee": "Persona A",
+        "sprint": 2
+      }
     ]
   }
 }

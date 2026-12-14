@@ -7,9 +7,30 @@
           {
             "id": "proj-1",
             "workItems": [
-              { "id": 30, "type": "Product Backlog Item", "state": "Deployed", "title": "Alta de aerolíneas (ejemplo)", "iteration": "it-1", "assignedTo": "Persona A" },
-              { "id": 31, "type": "Product Backlog Item", "state": "Committed", "title": "Baja de aerolíneas (ejemplo)", "iteration": "it-1", "assignedTo": "Persona B" },
-              { "id": 32, "type": "Bug", "state": "Done", "title": "Fallo en el alta (ejemplo)", "iteration": "it-1", "assignedTo": "Persona A" }
+              {
+                "id": 30,
+                "type": "Product Backlog Item",
+                "state": "Deployed",
+                "title": "Alta de aerolíneas (ejemplo)",
+                "iteration": "it-1",
+                "assignedTo": "Persona A"
+              },
+              {
+                "id": 31,
+                "type": "Product Backlog Item",
+                "state": "Committed",
+                "title": "Baja de aerolíneas (ejemplo)",
+                "iteration": "it-1",
+                "assignedTo": "Persona B"
+              },
+              {
+                "id": 32,
+                "type": "Bug",
+                "state": "Done",
+                "title": "Fallo en el alta (ejemplo)",
+                "iteration": "it-1",
+                "assignedTo": "Persona A"
+              }
             ],
             "pullRequests": [
               {

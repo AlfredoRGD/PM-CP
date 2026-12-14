@@ -7,15 +7,60 @@
           {
             "id": "proj-1",
             "capacities": [
-              { "team": "team-1", "iteration": "it-1", "member": "Persona A", "activities": [{ "name": "Development", "capacityPerDay": 2 }] },
-              { "team": "team-1", "iteration": "it-1", "member": "Persona B", "activities": [{ "name": "Development", "capacityPerDay": 2 }] }
+              {
+                "team": "team-1",
+                "iteration": "it-1",
+                "member": "Persona A",
+                "activities": [{ "name": "Development", "capacityPerDay": 2 }]
+              },
+              {
+                "team": "team-1",
+                "iteration": "it-1",
+                "member": "Persona B",
+                "activities": [{ "name": "Development", "capacityPerDay": 2 }]
+              }
             ],
             "workItems": [
-              { "id": 40, "type": "Product Backlog Item", "state": "Committed", "title": "Carga 1 (ejemplo)", "iteration": "it-1", "assignedTo": "Persona A" },
-              { "id": 41, "type": "Product Backlog Item", "state": "Committed", "title": "Carga 2 (ejemplo)", "iteration": "it-1", "assignedTo": "Persona A" },
-              { "id": 42, "type": "Product Backlog Item", "state": "Committed", "title": "Carga 3 (ejemplo)", "iteration": "it-1", "assignedTo": "Persona A" },
-              { "id": 43, "type": "Product Backlog Item", "state": "Committed", "title": "Carga 4 (ejemplo)", "iteration": "it-1", "assignedTo": "Persona B" },
-              { "id": 44, "type": "Product Backlog Item", "state": "Committed", "title": "Carga 5 (ejemplo)", "iteration": "it-1", "assignedTo": "Persona B" }
+              {
+                "id": 40,
+                "type": "Product Backlog Item",
+                "state": "Committed",
+                "title": "Carga 1 (ejemplo)",
+                "iteration": "it-1",
+                "assignedTo": "Persona A"
+              },
+              {
+                "id": 41,
+                "type": "Product Backlog Item",
+                "state": "Committed",
+                "title": "Carga 2 (ejemplo)",
+                "iteration": "it-1",
+                "assignedTo": "Persona A"
+              },
+              {
+                "id": 42,
+                "type": "Product Backlog Item",
+                "state": "Committed",
+                "title": "Carga 3 (ejemplo)",
+                "iteration": "it-1",
+                "assignedTo": "Persona A"
+              },
+              {
+                "id": 43,
+                "type": "Product Backlog Item",
+                "state": "Committed",
+                "title": "Carga 4 (ejemplo)",
+                "iteration": "it-1",
+                "assignedTo": "Persona B"
+              },
+              {
+                "id": 44,
+                "type": "Product Backlog Item",
+                "state": "Committed",
+                "title": "Carga 5 (ejemplo)",
+                "iteration": "it-1",
+                "assignedTo": "Persona B"
+              }
             ]
           }
         ]
