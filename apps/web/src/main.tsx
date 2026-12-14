@@ -8,7 +8,9 @@ import './shared/ui/tokens.css';
 import './shared/ui/app.css';
 
 // Composition root: VITE_API_URL selects the local API; without it, demo adapters.
-const { services, mode } = chooseServices(import.meta.env.VITE_API_URL, window.location.search);
+const { services, mode } = chooseServices(import.meta.env.VITE_API_URL, window.location.search, {
+  simulator: import.meta.env.VITE_SIMULATOR === '1',
+});
 const router = createBrowserRouter(routes);
 const root = document.getElementById('root');
 if (root === null) throw new Error('Missing #root element');

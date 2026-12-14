@@ -94,7 +94,7 @@ describe('REQ-API-005 HTTP adapters use the documented operations', () => {
 });
 
 function renderChosen(apiUrl: string | undefined, fetchFn: typeof fetch) {
-  const { services, mode } = chooseServices(apiUrl, '?sesion=1', fetchFn);
+  const { services, mode } = chooseServices(apiUrl, '?sesion=1', { fetchFn });
   const router = createMemoryRouter(routes, { initialEntries: [ROUTES.home] });
   render(
     <Providers services={services} mode={mode}>

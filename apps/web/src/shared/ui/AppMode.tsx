@@ -5,6 +5,8 @@ export interface AppMode {
   readonly demo: boolean;
   /** Named example scenario in use, if any. */
   readonly scenario?: string | null;
+  /** True when the local API runs against the simulator (demo-API mode, REQ-API-014). */
+  readonly simulator?: boolean;
   /** Scenario asked for in the URL that does not exist. */
   readonly unknownScenario?: string | undefined;
 }
@@ -20,7 +22,17 @@ export function useAppMode(): AppMode {
 }
 
 export function DemoBanner() {
-  const { demo, scenario, unknownScenario } = useAppMode();
+  const { demo, simulator, scenario, unknownScenario } = useAppMode();
+  if (simulator === true) {
+    return (
+      <div className="demo-banner" role="status" data-testid="demo-banner">
+        <span className="strong">Modo demostración</span>
+        <span>
+          API local conectada al simulador: datos ficticios. Nada llega a Azure DevOps ni a Jira.
+        </span>
+      </div>
+    );
+  }
   if (!demo) return null;
   return (
     <div className="demo-banner" role="status" data-testid="demo-banner">

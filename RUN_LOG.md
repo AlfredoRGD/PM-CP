@@ -263,3 +263,93 @@ assumptions: tokens are fake `secrets.token_urlsafe` values valid only inside th
 refactors_deferred: none
 follow_ups: none new
 glossary_added: Simulador, Semilla, Escenario, Fallo provocado, Grabación anonimizada (proposed in SPEC-SIM-1 §3; not yet appended to the glossary)
+
+## T-API-101 — 2026-12-14T18:33Z → 2026-12-14T18:45Z — result: done
+
+commit: see git log (feat(api): local-only API skeleton)
+gates: G0 (branch is the session's, not task/…) G1 ✓ (collection error before app.py) G2 ✓ G3 ✓ (6 contracts kept) G4 ✓ G5 ✓ (uv.lock change authorised by ADR-0008 card cmsg_01HU1tDAaYatWy1GX5HZC9LbWd6SNayqo1dFFnsdycnMs5) G6 ✓ (`.importlinter` needed no change) G7 ✓ G8 ✓
+assumptions: refusal of a foreign Host is 403 (backlog E2-03); local names are `127.0.0.1` and `localhost`; port 8100 as default (plan; ports 8101-8103 are the simulator's).
+refactors_deferred: none
+follow_ups: Python dependency audit is not part of `pnpm audit` (ADR-0008).
+glossary_added: none
+
+## T-API-102, 103, 104 — 2026-12-14T18:50Z → 2026-12-14T19:05Z — result: done
+
+commits: see git log (feat(api) sessions; feat(core) projects port)
+gates: G1 ✓ (ImportError before code) G2 ✓ (172 Python tests) G3 ✓ (6 contracts kept) G4 ✓ G5 ✓ G6 ✓ G7 ✓ G8 ✓; reviewer: PASS
+assumptions: POST /token with {"scope":"read"} on the issuer (read from tools/sim/tokens); the issuer token is discarded, only the API's own session token is kept; `/session` returns a fixed demo identity (Art. VIII) until E3; unreachable issuer → 502 `issuer_unavailable`; `Project` mirrors the console's ProjectSummary.
+refactors_deferred: none
+follow_ups: no test for an unknown route without token (404 vs 401); JiraCounterpart and ProjectsUnavailableError not in the glossary; HTTP adapter must treat 401 on GET /session as "no session".
+glossary_added: none
+
+## T-API-105, 106 — 2026-12-14T19:58Z → 2026-12-14T20:20Z — result: done
+
+commits: see git log (feat(sim)+feat(ado) projects reader; feat(api) projects route)
+gates: G1 ✓ G2 ✓ (178 Python tests) G3 ✓ G4 ✓ G5 ✓ G6 ✓ (sim files added by card cmsg_01HU1tDAaYatWy1GX5HZC9Lb9oEy14M7urQsydVFHXvBrB) G7 ✓ G8 ✓; reviewer: one finding (seed churn) fixed
+assumptions: GET {org}/_apis/projects shape from the official 7.1 docs; sprint, hours and Jira counterpart come from a simulator-only `x-console` property (documented in tools/sim/ado/projects.py); a source that cannot be reached is 502 `projects_unavailable`.
+refactors_deferred: none
+follow_ups: the reader ignores the official id/name (proj-1) in favour of x-console (cs-level): E4/E6 must compute the summary from real data; BLOCKED T-API-105 resolved by Alfred's card, awaiting his deletion.
+glossary_added: none
+
+## T-API-107 — 2026-12-14T20:25Z → 2026-12-14T20:35Z — result: done
+
+commit: see git log (feat(api): reserved operations)
+gates: G1 ✓ G2 ✓ G3 ✓ G4 ✓ G5 ✓ G6 ✓ G7 ✓ G8 ✓ (reviewer not run separately: mechanical change covered by the contract-in-step test)
+assumptions: HTTP 501 with {error: not_implemented, operation}; the reserved list is checked against docs/api/openapi.json by a test; fixed paths are registered before parameterised ones.
+refactors_deferred: none
+follow_ups: the list is a copy of the contract (kept in step by test), not generated.
+glossary_added: none
+
+## T-API-108 — 2026-12-14T20:40Z → 2026-12-14T20:55Z — result: done
+
+commit: see git log (feat(api): response schemas in the contract)
+gates: G1 ✓ G2 ✓ (139 web + 180 Python) G3 ✓ G4 ✓ G5 ✓ G6 ✓ G7 ✓ G8 ✓
+assumptions: schemas only for the three implemented operations (Session, SessionOpened, Project); validated with jsonschema (dev dependency) in the test; error answers (401/501/502) are not yet in the contract.
+refactors_deferred: none
+follow_ups: add error-response schemas when the client is generated (T-API-109).
+glossary_added: none
+
+## T-API-109 — 2026-12-14T21:00Z → 2026-12-14T21:15Z — result: done
+
+commit: see git log (feat(web): client types generated from the contract)
+gates: G1 ✓ (empty generated file fails the drift test) G2 ✓ (142 web tests) G3 ✓ G4 ✓ G5 ✓ (no new dependency: own generator, no openapi-typescript) G6 ✓ G7 ✓ G8 ✓
+assumptions: spec §9.4 location apps/web/src/app/api-client/; drift check is a test inside `pnpm test` (hence `pnpm check`), regenerate with `pnpm api:client`; generated declarations carry `// prettier-ignore` (not a lint/type suppression).
+refactors_deferred: none
+follow_ups: the generator covers only the schema keywords used by the contract (object, array, oneOf, allOf, $ref, scalars).
+glossary_added: none
+
+## T-API-110 — 2026-12-14T20:20Z → 2026-12-14T20:40Z — result: done
+
+commit: see git log (feat(web): HTTP adapter sends the session token)
+gates: G1 ✓ G2 ✓ (146 web tests) G3 ✓ G4 ✓ G5 ✓ G6 ✓ (files widened by card cmsg_01HU1tDAaYatWy1GX5HZC9Lb4EDkyJuxVNbVYaF4EbEfMa) G7 ✓ G8 ✓
+assumptions: the session token lives only in the HTTP client's memory (a reload asks to sign in again); a 401 on GET /session means "no session" (null); a 501 shows «La API local aún no implementa esta operación (<operationId>).» through the existing error banner with Reintentar.
+refactors_deferred: none
+follow_ups: none
+glossary_added: none
+
+## T-API-111 — 2026-12-14T20:45Z → 2026-12-14T21:30Z — result: done
+
+commit: see git log (feat: demo-API mode in one command)
+gates: G1 ✓ G2 ✓ (147 web, 181 Python; `pnpm smoke:api` 1/1 in Chrome) G3 ✓ G4 ✓ G5 ✓ G6 ✓ (files widened by card) G7 ✓ G8 ✓
+assumptions: `pnpm demo:api` runs the simulator, the API (uvicorn on 127.0.0.1:8100) and Vite with VITE_API_URL=/api and VITE_SIMULATOR=1; Vite proxies /api to the API (no CORS opened on the API); the notice for a simulator-fed API is its own text.
+refactors_deferred: none
+follow_ups: the smoke test found a design gap in T-API-103: the simulator's guarded Azure DevOps needs a read token to answer, so the API now keeps the issuer's read token in memory per session (never returned or logged) and the reader sends it as Basic. Also touched packages/adopm_api, packages/adopm_ado and tests/py/api (T-API-103/105 areas) for that fix; reviewer to confirm. The smoke test is not in CI (needs a workflow change, protected).
+glossary_added: none
+
+## T-API-112 — 2026-12-14T21:35Z → 2026-12-14T21:45Z — result: done
+
+commit: see git log (test(web): evidence and accessibility against the API)
+gates: G1 ✓ G2 ✓ G3 ✓ G4 ✓ G5 ✓ G6 ✓ (e2e under apps/web/e2e covered by the widening card) G7 ✓ G8 ✓; `pnpm smoke:api` 3/3 in Chrome (axe: no serious or critical violation on /login and /)
+assumptions: only the two routes the API serves in E2 are captured (docs/evidence/api/Login.png, Inicio.png); the e2e files are named *.api.e2e.ts and run with `pnpm smoke:api`, separate from the demo-mode `pnpm evidence`/`pnpm a11y`.
+refactors_deferred: none
+follow_ups: not in CI (a workflow change is protected); the "Comprobando conexiones…" pill stays pending because access.list is not implemented yet.
+glossary_added: none
+
+## T-API-113 — 2026-12-14T21:55Z → 2026-12-14T22:05Z — result: done
+
+commit: see git log (docs(acceptance): E2 report)
+gates: G2 ✓ G4 ✓ G5 ✓ G7 ✓ G8 ✓ (`scripts/gate_spec_lint.sh` ✓); reviewer on T-API-108..112: FAIL on T-111 scope (Python files outside files:) and weak coverage of the token on the projects path; coverage test added, clarification added to the spec §9, scope confirmation requested from Alfred.
+assumptions: the report lists what does not work as plainly as what does; V-01 stays with Alfred.
+refactors_deferred: none
+follow_ups: smoke:api not in CI (protected workflow); T-API-112 verify is `pnpm smoke:api`, not `pnpm test:req`; evidence images are not versioned.
+glossary_added: none

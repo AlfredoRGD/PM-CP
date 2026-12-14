@@ -7,6 +7,16 @@
         {
           "id": "proj-1",
           "name": "Proyecto 1 (ejemplo)",
+          "console": {
+            "id": "cs-level",
+            "name": "CS Level",
+            "description": "Rambla · cliente LEVEL",
+            "organization": "airpricing",
+            "currentSprint": "Sprint 25 (ejemplo)",
+            "capacityHours": 202,
+            "estimatedHours": 177,
+            "jira": { "name": "Rambla", "unpairedItems": 4 }
+          },
           "teams": [
             { "id": "team-1", "name": "Equipo 1 (ejemplo)", "members": ["Persona A", "Persona B"] }
           ],
@@ -74,6 +84,16 @@
         {
           "id": "proj-2",
           "name": "Proyecto 2 (ejemplo)",
+          "console": {
+            "id": "operations",
+            "name": "Operations",
+            "description": "Equipo de operaciones",
+            "organization": "airpricing",
+            "currentSprint": "Sprint 25 (ejemplo)",
+            "capacityHours": 120,
+            "estimatedHours": 126,
+            "jira": null
+          },
           "teams": [{ "id": "team-2", "name": "Equipo 2 (ejemplo)", "members": ["Persona C"] }],
           "iterations": [{ "id": "it-2", "name": "Sprint 1 (ejemplo)" }],
           "workItems": []
@@ -87,6 +107,16 @@
         {
           "id": "proj-3",
           "name": "Proyecto 3 (ejemplo)",
+          "console": {
+            "id": "i2",
+            "name": "I2",
+            "description": "Iberia Express",
+            "organization": "Iberia Express",
+            "currentSprint": "Sprint 2026-25 (ejemplo)",
+            "capacityHours": 240,
+            "estimatedHours": 210,
+            "jira": null
+          },
           "teams": [{ "id": "team-3", "name": "Equipo 3 (ejemplo)", "members": ["Persona D"] }],
           "iterations": [{ "id": "it-3", "name": "Sprint 1 (ejemplo)" }],
           "workItems": []
@@ -94,6 +124,16 @@
         {
           "id": "proj-4",
           "name": "Proyecto 4 (ejemplo)",
+          "console": {
+            "id": "airlines",
+            "name": "Airlines",
+            "description": "Iberia Express",
+            "organization": "Iberia Express",
+            "currentSprint": "Sprint 2026-25 (ejemplo)",
+            "capacityHours": 96,
+            "estimatedHours": 96,
+            "jira": null
+          },
           "teams": [{ "id": "team-4", "name": "Equipo 4 (ejemplo)", "members": ["Persona E"] }],
           "iterations": [{ "id": "it-4", "name": "Sprint 1 (ejemplo)" }],
           "workItems": []
