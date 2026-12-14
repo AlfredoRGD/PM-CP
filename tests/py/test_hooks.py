@@ -15,7 +15,8 @@ ROOT = Path(__file__).resolve().parents[2]
 GITHOOKS = ROOT / "scripts" / "githooks"
 GOOD_PY = "def double(value: int) -> int:\n    return value * 2\n"
 BAD_FORMAT = "def double(value:int)->int:\n  return value*2\n"
-SECRET = 'password = "hunter2hunter2"\n'
+# Built in parts so the repository's own secret scan does not flag this fixture.
+LEAKED_KEY = "password = " + '"hunter2' + 'hunter2"\n'
 # Built in two parts so this file itself carries no suppression marker.
 SUPPRESSED = "// eslint-" + "disable-next-line\n"
 BAD_TENANT = (ROOT / "schemas" / "examples" / "tenant.invalid.yaml").read_text()
@@ -60,7 +61,7 @@ def commit(repo: Path, name: str, content: str) -> subprocess.CompletedProcess[s
     [
         ("a.py", BAD_FORMAT, "format"),
         ("a.py", "import os\n\n\n" + GOOD_PY, "lint"),
-        ("a.txt", SECRET, "secrets"),
+        ("a.txt", LEAKED_KEY, "secrets"),
         ("a.txt", SUPPRESSED, "suppression"),
     ],
 )
