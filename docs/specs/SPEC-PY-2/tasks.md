@@ -11,7 +11,8 @@ generated_at: 2026-12-14
 ### T-PY-006 — Configuration validator for staged files
 
 status: todo
-type: feature
+type: architecture
+adr: ADR-0007
 refs: REQ-PY-008
 depends_on:
 risk: low
@@ -23,7 +24,8 @@ notes: decide el esquema por tipo de fichero; devuelve la ruta del campo erróne
 ### T-PY-007 — Pre-commit, pre-push and install command
 
 status: todo
-type: feature
+type: architecture
+adr: ADR-0007
 refs: REQ-PY-007, REQ-PY-009, REQ-PY-010
 depends_on: T-PY-006
 risk: low
@@ -35,7 +37,8 @@ notes: ganchos nativos (spec §9.1). package.json añade `hooks:install`; requie
 ### T-PY-008 — `adopm init`
 
 status: todo
-type: feature
+type: architecture
+adr: ADR-0007
 refs: REQ-PY-011, REQ-PY-012
 depends_on: T-PY-006
 risk: low
