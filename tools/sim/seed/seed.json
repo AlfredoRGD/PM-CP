@@ -20,6 +20,26 @@
               "activities": [{ "name": "Development", "capacityPerDay": 6 }]
             }
           ],
+          "pullRequests": [
+            {
+              "id": 101,
+              "repository": { "id": "repo-1", "name": "Repo 1 (ejemplo)" },
+              "title": "Entrega R-14 (ejemplo)",
+              "status": "completed",
+              "sourceRefName": "refs/heads/feature/r-14",
+              "targetRefName": "refs/heads/main",
+              "workItems": [3]
+            },
+            {
+              "id": 102,
+              "repository": { "id": "repo-1", "name": "Repo 1 (ejemplo)" },
+              "title": "Corrección R-13 (ejemplo)",
+              "status": "active",
+              "sourceRefName": "refs/heads/fix/r-13",
+              "targetRefName": "refs/heads/release/1",
+              "workItems": [2]
+            }
+          ],
           "workItems": [
             {
               "id": 1,
