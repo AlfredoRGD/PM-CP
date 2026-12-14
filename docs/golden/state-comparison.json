@@ -1,0 +1,78 @@
+{
+  "rule": "state-comparison",
+  "dictionary": {
+    "pairKind": "pbi-story",
+    "meanings": [
+      {
+        "id": "pending",
+        "label": "Pendiente",
+        "ado": ["New", "Approved"],
+        "jira": ["To Do"],
+        "description": "",
+        "doneFor": "none"
+      },
+      {
+        "id": "doing",
+        "label": "En curso",
+        "ado": ["Committed"],
+        "jira": ["In Progress"],
+        "description": "",
+        "doneFor": "none"
+      },
+      {
+        "id": "review",
+        "label": "En validación",
+        "ado": ["Done"],
+        "jira": ["In Review"],
+        "description": "",
+        "doneFor": "team"
+      },
+      {
+        "id": "delivered",
+        "label": "Entregado",
+        "ado": ["Deployed"],
+        "jira": ["Done"],
+        "description": "",
+        "doneFor": "both"
+      }
+    ],
+    "unclassified": [{ "side": "jira", "state": "Blocked", "usedByLinkedItems": 1 }]
+  },
+  "cases": [
+    {
+      "name": "Done in Azure DevOps equals In Review in Jira",
+      "input": { "ado": "Done", "jira": "In Review" },
+      "expected": { "kind": "coherent", "meaning": "review" }
+    },
+    {
+      "name": "two Azure DevOps states map to one Jira state",
+      "input": { "ado": "Approved", "jira": "To Do" },
+      "expected": { "kind": "coherent", "meaning": "pending" }
+    },
+    {
+      "name": "Jira Done is ahead of Azure DevOps Done",
+      "input": { "ado": "Done", "jira": "Done" },
+      "expected": { "kind": "jira-ahead", "target": "Deployed" }
+    },
+    {
+      "name": "Azure DevOps ahead: Jira should move to In Review",
+      "input": { "ado": "Done", "jira": "In Progress" },
+      "expected": { "kind": "ado-ahead", "target": "In Review" }
+    },
+    {
+      "name": "Jira ahead: Azure DevOps should move to Deployed",
+      "input": { "ado": "Committed", "jira": "Done" },
+      "expected": { "kind": "jira-ahead", "target": "Deployed" }
+    },
+    {
+      "name": "an unknown Azure DevOps state blocks the comparison",
+      "input": { "ado": "Removed", "jira": "To Do" },
+      "expected": { "kind": "unclassified", "side": "ado", "state": "Removed" }
+    },
+    {
+      "name": "an unclassified Jira state blocks the comparison",
+      "input": { "ado": "New", "jira": "Blocked" },
+      "expected": { "kind": "unclassified", "side": "jira", "state": "Blocked" }
+    }
+  ]
+}

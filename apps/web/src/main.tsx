@@ -2,24 +2,19 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createBrowserRouter } from 'react-router';
 import { App } from './app/App';
-import { createDemoServices, scenarioFromUrl } from './app/demoServices';
+import { chooseServices } from './app/composition';
 import { routes } from './app/routes';
 import './shared/ui/tokens.css';
 import './shared/ui/app.css';
 
-// Composition root. Until the local API exists (backend epics), the console runs on demo adapters.
-const scenario = scenarioFromUrl(window.location.search);
-const services = createDemoServices(scenario);
+// Composition root: VITE_API_URL selects the local API; without it, demo adapters.
+const { services, mode } = chooseServices(import.meta.env.VITE_API_URL, window.location.search);
 const router = createBrowserRouter(routes);
 const root = document.getElementById('root');
 if (root === null) throw new Error('Missing #root element');
 
 createRoot(root).render(
   <StrictMode>
-    <App
-      services={services}
-      mode={{ demo: true, scenario: scenario.scenario, unknownScenario: scenario.unknownScenario }}
-      router={router}
-    />
+    <App services={services} mode={mode} router={router} />
   </StrictMode>,
 );

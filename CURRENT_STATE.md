@@ -4,15 +4,16 @@ _Updated: 2026-12-14 · by: Claude (session https://claude.ai/code/session_01Xkw
 
 ## Facts
 
-- F1 done (PR #1). F2 done on branch feat/F2-cierre-frontal: SPEC-UI-2 T-UI-011..016; SPEC-UI-1/2 and ADR-0005 approved by Alfred 2026-12-14.
-- 67 unit/UI tests; `pnpm evidence` 14/14, `pnpm a11y` 13/13.
-- Open: BLOCKED T-UI-015 (CI job needs .github/workflows, protected). ADR-0002/0003/0004 still proposed.
-- Differences vs prototype: docs/acceptance/F1.md. Next: fix the two truncated tables, then F3.
+- F1 and F2 merged into main (PR #1, #2). F3 (SPEC-API-1, approved 2026-12-14) done on branch feat/F3-contrato-puertos, PR #4: T-API-001 port contracts, T-API-002 golden cases (docs/golden), T-API-003 docs/api/openapi.json with drift and safety checks, T-API-004 HTTP adapters selected by VITE_API_URL.
+- 139 unit/UI tests; `pnpm evidence` 14/14, `pnpm a11y` 13/13 (CI job evidence-a11y).
+- Open: BLOCKED entries T-UI-012, T-UI-015, T-API-002, T-API-003, T-API-004 are resolved by Alfred's cards and wait for him to delete them. ADR-0002/0003/0004 still proposed.
+- Gate script defects (human to fix): gate_trace.sh looks in root `src/`; gate_scope.sh counts co-located tests in the budget.
+- Next: E0 Python core (docs/backlog/BACKLOG.md), which must pass the port contracts, docs/golden and docs/api/openapi.json.
 
 ## Owner view (Alfred)
 
 - To see it: `pnpm install && pnpm dev` → http://127.0.0.1:5173/?sesion=1 (add `&escenario=token-caducado` to see an expired Jira token).
-- Decisions waiting on you: ADR-0002..0004; the CI job for evidence/a11y; Conformar accumulated-hours definition (docs/acceptance/F1.md).
+- Decisions waiting on you: ADR-0002..0004; Conformar accumulated-hours definition (docs/acceptance/F1.md); delete resolved BLOCKED entries.
 
 ## Do not
 

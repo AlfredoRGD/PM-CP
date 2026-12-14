@@ -79,6 +79,18 @@ export function pipelineStates(stage: PlanStage, reviewed: boolean): StepState[]
 
 export const PLAN_TTL_MINUTES = 60;
 
+/** The rail moves one stage at a time: the canary needs a computed plan, the rest a verified canary. */
+const REQUIRED_STAGE = { canary: 'computed', rest: 'canary-verified' } as const satisfies Record<
+  string,
+  PlanStage
+>;
+
+export type RailStep = keyof typeof REQUIRED_STAGE;
+
+export function canRun(step: RailStep, plan: Pick<Plan, 'stage'>): boolean {
+  return plan.stage === REQUIRED_STAGE[step];
+}
+
 export function minutesLeft(expiresAt: string, now: Date): number {
   return Math.max(0, Math.ceil((Date.parse(expiresAt) - now.getTime()) / 60_000));
 }

@@ -1,4 +1,4 @@
-import { canStartCanary, isExpired, minutesLeft, pipelineStates, type Plan } from './plan';
+import { canRun, canStartCanary, isExpired, minutesLeft, pipelineStates, type Plan } from './plan';
 import { outcomeLabel, outcomeOf, type AuditEntry } from './audit';
 
 const now = new Date('2026-12-13T10:00:00Z');
@@ -73,5 +73,18 @@ describe('REQ-UI-042 audit outcome', () => {
   });
   it('REQ-UI-042 full applies show verified n of n', () => {
     expect(outcomeLabel({ ...entry, applied: 5, rejected: 0 })).toBe('Verificado 5 de 5');
+  });
+});
+
+describe('REQ-API-001 the write rail moves one stage at a time', () => {
+  it('REQ-API-001 the canary runs only on a computed plan', () => {
+    expect(canRun('canary', { stage: 'computed' })).toBe(true);
+    expect(canRun('canary', { stage: 'discarded' })).toBe(false);
+  });
+
+  it('REQ-API-001 the rest runs only after a verified canary', () => {
+    expect(canRun('rest', { stage: 'canary-verified' })).toBe(true);
+    expect(canRun('rest', { stage: 'computed' })).toBe(false);
+    expect(canRun('rest', { stage: 'discarded' })).toBe(false);
   });
 });

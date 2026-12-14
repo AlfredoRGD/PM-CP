@@ -1,0 +1,56 @@
+{
+  "rule": "compose",
+  "cases": [
+    {
+      "name": "prototype cut: 136 h selected, 4 h margin",
+      "input": {
+        "freeHours": 140,
+        "candidates": [
+          { "id": "1", "estimateHours": 24, "internal": false },
+          { "id": "2", "estimateHours": 40, "internal": false },
+          { "id": "3", "estimateHours": 12, "internal": false },
+          { "id": "4", "estimateHours": 32, "internal": false },
+          { "id": "5", "estimateHours": 28, "internal": false },
+          { "id": "6", "estimateHours": 16, "internal": false },
+          { "id": "7", "estimateHours": 20, "internal": true }
+        ],
+        "overrides": {}
+      },
+      "expected": {
+        "fit": ["in", "in", "in", "in", "in", "no-fit", "decide"],
+        "selectedHours": 136,
+        "marginHours": 4
+      }
+    },
+    {
+      "name": "manual overrides win and the cumulative is recalculated",
+      "input": {
+        "freeHours": 140,
+        "candidates": [
+          { "id": "1", "estimateHours": 24, "internal": false },
+          { "id": "2", "estimateHours": 40, "internal": false },
+          { "id": "3", "estimateHours": 12, "internal": false },
+          { "id": "4", "estimateHours": 32, "internal": false },
+          { "id": "5", "estimateHours": 28, "internal": false },
+          { "id": "6", "estimateHours": 16, "internal": false },
+          { "id": "7", "estimateHours": 20, "internal": true }
+        ],
+        "overrides": { "2": false, "6": true }
+      },
+      "expected": {
+        "fit": ["in", "out", "in", "in", "in", "in", "decide"],
+        "selectedHours": 112,
+        "marginHours": 28
+      }
+    },
+    {
+      "name": "forcing an item in can leave a negative margin",
+      "input": {
+        "freeHours": 40,
+        "candidates": [{ "id": "a", "estimateHours": 50, "internal": false }],
+        "overrides": { "a": true }
+      },
+      "expected": { "fit": ["in"], "selectedHours": 50, "marginHours": -10 }
+    }
+  ]
+}
