@@ -55,7 +55,7 @@ verify: pnpm test:py -k REQ_API_009
 
 ### T-API-105 — Lector mínimo de Azure DevOps: listar proyectos
 
-status: todo
+status: blocked
 type: feature
 refs: REQ-API-009
 depends_on: T-API-104
