@@ -20,19 +20,19 @@ notes:
 
 ### T-API-002 — Golden cases for the rules
 
-status: blocked
+status: todo
 type: test
 refs: REQ-API-004
 depends_on:
 risk: low
-files: docs/golden/, apps/web/src/sprint/domain/, apps/web/src/jira-link/domain/, apps/web/src/delivery/domain/
+files: docs/golden/, apps/web/src/sprint/domain/, apps/web/src/jira-link/domain/, apps/web/src/delivery/domain/, apps/web/src/test/
 may_create:
 verify: pnpm test:req REQ-API-004
-notes:
+notes: files: widened to apps/web/src/test/ by Alfred (decision card cmsg_01HU1tDAaYatWy1GX5HZC9Lb98iKC4Kg8BbVbhb6zxFjZh, "Sí, en src/test"); resolves the BLOCKED entry of 2026-12-14T09:56:29Z.
 
 ### T-API-003 — Contract document with drift and safety checks
 
-status: blocked
+status: todo
 type: feature
 refs: REQ-API-002, REQ-API-003
 depends_on: T-API-001
@@ -40,7 +40,7 @@ risk: medium
 files: docs/api/, apps/web/src/app/
 may_create:
 verify: pnpm test:req REQ-API-00
-notes:
+notes: Alfred allowed writes under /dictionaries (console settings only) in the safety check (decision card cmsg_01HU1tDAaYatWy1GX5HZC9LbPmRyQjg8yt3RjhVWTQa8T9, "Sí, solo el diccionario"); resolves the BLOCKED entry of T-API-003.
 
 ### T-API-004 — HTTP adapters selectable by configuration
 

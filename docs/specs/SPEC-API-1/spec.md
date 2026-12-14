@@ -81,3 +81,5 @@ The backend itself (E0 Python, E1 simulator, E2 API). Authentication of the loca
 ## 9. Open questions
 
 - Ninguna. Aprobada por Alfred el 2026-12-14 (ver `approved_by`).
+- Resuelta (Alfred, 2026-12-14, tarjeta de decisión): las pruebas de casos dorados van en `apps/web/src/test/golden/`; los casos siguen en `docs/golden/`.
+- Resuelta (Alfred, 2026-12-14, tarjeta de decisión): el control de seguridad admite escrituras en `/dictionaries` (configuración de la consola), además de `/plans`, `/session` y `/connections`.
