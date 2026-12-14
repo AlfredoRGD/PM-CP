@@ -10,7 +10,7 @@ Spec aprobada el 2026-12-14. Los ficheros protegidos (`pyproject.toml`, `.import
 
 ### T-SIM-001 — Base común: servidor, middleware, semilla y salud
 
-status: todo
+status: done
 type: feature
 refs: REQ-SIM-001
 depends_on:

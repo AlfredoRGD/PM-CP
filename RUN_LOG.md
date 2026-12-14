@@ -209,3 +209,12 @@ glossary_added: none
 
 commit: a41feca
 gates: G8 ✓ — PR #5 gates job green on a41feca, including "Python install" (`uv sync --locked`) and "Python checks" (`pnpm check:py`); evidence-a11y green.
+
+## T-SIM-001 — 2026-12-14T17:36Z → 2026-12-14T17:50Z — result: done
+
+commit: (this commit)
+gates: G0 ✓ G2 ✓ (44 Python tests via `pnpm check:py`) G3 ✓ (new contract: packages never import tools) G4 ✓ (no suppressions) G5 ✓ (no new deps) G6 ✓ G7 ✓ G8 ✓
+assumptions: stdlib-only server, `tools/sim`, `pnpm sim` (SPEC-SIM-1 §9 defaults approved by card cmsg_01HU1tDAaYatWy1GX5HZC9LbU1fMimYfqzQQCYCWYv4QWh); `pyproject.toml` and `.importlinter` touched by Alfred's card cmsg_01HU1tDAaYatWy1GX5HZC9LbYT1AXojkcezGwp5UqVdwPf ("Sí, solo en T-SIM-001").
+refactors_deferred: none
+follow_ups: `tools/` is not in coverage `source` (tests/py/test_check.py pins it to the six packages); the three `__init__.py` under `tools/` were not in `files:` (empty, needed to import). Loopback binding is tested through the bind address, not a foreign-address connection.
+glossary_added: none

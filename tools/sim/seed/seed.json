@@ -1,0 +1,44 @@
+{
+  "organisations": [
+    {
+      "id": "org-a",
+      "name": "org-a-ejemplo",
+      "projects": [
+        {
+          "id": "proj-1",
+          "name": "Proyecto 1 (ejemplo)",
+          "teams": [{"id": "team-1", "name": "Equipo 1 (ejemplo)", "members": ["Persona A", "Persona B"]}],
+          "iterations": [{"id": "it-1", "name": "Sprint 1 (ejemplo)"}],
+          "workItems": [{"id": 1, "rev": 1, "type": "User Story", "state": "New", "title": "R-12 (ejemplo)", "iteration": "it-1", "assignedTo": "Persona A"}]
+        },
+        {
+          "id": "proj-2",
+          "name": "Proyecto 2 (ejemplo)",
+          "teams": [{"id": "team-2", "name": "Equipo 2 (ejemplo)", "members": ["Persona C"]}],
+          "iterations": [{"id": "it-2", "name": "Sprint 1 (ejemplo)"}],
+          "workItems": []
+        }
+      ]
+    },
+    {
+      "id": "org-b",
+      "name": "org-b-ejemplo",
+      "projects": [
+        {
+          "id": "proj-3",
+          "name": "Proyecto 3 (ejemplo)",
+          "teams": [{"id": "team-3", "name": "Equipo 3 (ejemplo)", "members": ["Persona D"]}],
+          "iterations": [{"id": "it-3", "name": "Sprint 1 (ejemplo)"}],
+          "workItems": []
+        },
+        {
+          "id": "proj-4",
+          "name": "Proyecto 4 (ejemplo)",
+          "teams": [{"id": "team-4", "name": "Equipo 4 (ejemplo)", "members": ["Persona E"]}],
+          "iterations": [{"id": "it-4", "name": "Sprint 1 (ejemplo)"}],
+          "workItems": []
+        }
+      ]
+    }
+  ]
+}
