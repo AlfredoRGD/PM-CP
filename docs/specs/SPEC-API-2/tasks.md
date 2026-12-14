@@ -22,7 +22,7 @@ notes: ADR propuesto; Alfred lo acepta antes de ejecutar (spec §9.1).
 
 ### T-API-102 — Sesión de la API: token y rechazo sin sesión
 
-status: todo
+status: done
 type: feature
 refs: REQ-API-007
 depends_on: T-API-101
@@ -33,7 +33,7 @@ verify: pnpm test:py -k REQ_API_007
 
 ### T-API-103 — Inicio y cierre de sesión contra el emisor del simulador
 
-status: todo
+status: done
 type: feature
 refs: REQ-API-008
 depends_on: T-API-102
@@ -44,7 +44,7 @@ verify: pnpm test:py -k REQ_API_008
 
 ### T-API-104 — Puerto y modelo de proyectos en el núcleo
 
-status: todo
+status: done
 type: feature
 refs: REQ-API-009
 depends_on: T-API-101

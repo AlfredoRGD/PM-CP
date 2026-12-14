@@ -1,13 +1,19 @@
 """Local API of the console (SPEC-API-2). Local machine only."""
 
 from collections.abc import Awaitable, Callable
+from http import HTTPStatus
 
 import uvicorn
 from fastapi import FastAPI, Request, Response
 from fastapi.responses import JSONResponse
 
+from adopm_api.session_routes import session_router
+from adopm_api.sessions import SessionStore, bearer_token
+
 LOCAL_ADDRESS = "127.0.0.1"
 DEFAULT_PORT = 8100
+# Token issuer started by `pnpm sim` (SPEC-SIM-1).
+DEFAULT_ISSUER_URL = "http://127.0.0.1:8103"
 # Host names a browser on this machine may use for the address above.
 _LOCAL_HOSTS = frozenset({LOCAL_ADDRESS, "localhost"})
 
@@ -16,15 +22,33 @@ def _host_name(host_header: str) -> str:
     return host_header.rsplit(":", 1)[0] if ":" in host_header else host_header
 
 
-def create_app() -> FastAPI:
+def _needs_session(request: Request) -> bool:
+    open_routes = {("GET", "/health"), ("POST", "/session")}
+    return (request.method, request.url.path) not in open_routes
+
+
+def create_app(
+    sessions: SessionStore | None = None, issuer_url: str = DEFAULT_ISSUER_URL
+) -> FastAPI:
     app = FastAPI(title="Consola PM · API local")
+    store = sessions if sessions is not None else SessionStore()
+    app.include_router(session_router(store, issuer_url))
+
+    @app.middleware("http")
+    async def require_session(
+        request: Request, call_next: Callable[[Request], Awaitable[Response]]
+    ) -> Response:
+        token = bearer_token(request.headers.get("authorization", ""))
+        if _needs_session(request) and not (token and store.is_open(token)):
+            return JSONResponse({"error": "unauthenticated"}, status_code=HTTPStatus.UNAUTHORIZED)
+        return await call_next(request)
 
     @app.middleware("http")
     async def refuse_foreign_host(
         request: Request, call_next: Callable[[Request], Awaitable[Response]]
     ) -> Response:
         if _host_name(request.headers.get("host", "")) not in _LOCAL_HOSTS:
-            return JSONResponse({"error": "host_not_allowed"}, status_code=403)
+            return JSONResponse({"error": "host_not_allowed"}, status_code=HTTPStatus.FORBIDDEN)
         return await call_next(request)
 
     @app.get("/health")

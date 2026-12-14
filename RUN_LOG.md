@@ -272,3 +272,12 @@ assumptions: refusal of a foreign Host is 403 (backlog E2-03); local names are `
 refactors_deferred: none
 follow_ups: Python dependency audit is not part of `pnpm audit` (ADR-0008).
 glossary_added: none
+
+## T-API-102, 103, 104 — 2026-12-14T18:50Z → 2026-12-14T19:05Z — result: done
+
+commits: see git log (feat(api) sessions; feat(core) projects port)
+gates: G1 ✓ (ImportError before code) G2 ✓ (172 Python tests) G3 ✓ (6 contracts kept) G4 ✓ G5 ✓ G6 ✓ G7 ✓ G8 ✓; reviewer: PASS
+assumptions: POST /token with {"scope":"read"} on the issuer (read from tools/sim/tokens); the issuer token is discarded, only the API's own session token is kept; `/session` returns a fixed demo identity (Art. VIII) until E3; unreachable issuer → 502 `issuer_unavailable`; `Project` mirrors the console's ProjectSummary.
+refactors_deferred: none
+follow_ups: no test for an unknown route without token (404 vs 401); JiraCounterpart and ProjectsUnavailableError not in the glossary; HTTP adapter must treat 401 on GET /session as "no session".
+glossary_added: none
