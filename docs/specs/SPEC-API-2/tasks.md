@@ -10,7 +10,7 @@ Spec aprobada el 2026-12-14. Los ficheros protegidos fuera de `files:` requieren
 
 ### T-API-101 — ADR del marco web y esqueleto de la API
 
-status: todo
+status: done
 type: architecture
 refs: REQ-API-006
 depends_on:

@@ -263,3 +263,12 @@ assumptions: tokens are fake `secrets.token_urlsafe` values valid only inside th
 refactors_deferred: none
 follow_ups: none new
 glossary_added: Simulador, Semilla, Escenario, Fallo provocado, Grabación anonimizada (proposed in SPEC-SIM-1 §3; not yet appended to the glossary)
+
+## T-API-101 — 2026-12-14T18:33Z → 2026-12-14T18:45Z — result: done
+
+commit: see git log (feat(api): local-only API skeleton)
+gates: G0 (branch is the session's, not task/…) G1 ✓ (collection error before app.py) G2 ✓ G3 ✓ (6 contracts kept) G4 ✓ G5 ✓ (uv.lock change authorised by ADR-0008 card cmsg_01HU1tDAaYatWy1GX5HZC9LbWd6SNayqo1dFFnsdycnMs5) G6 ✓ (`.importlinter` needed no change) G7 ✓ G8 ✓
+assumptions: refusal of a foreign Host is 403 (backlog E2-03); local names are `127.0.0.1` and `localhost`; port 8100 as default (plan; ports 8101-8103 are the simulator's).
+refactors_deferred: none
+follow_ups: Python dependency audit is not part of `pnpm audit` (ADR-0008).
+glossary_added: none

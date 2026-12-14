@@ -1,8 +1,8 @@
 # ADR-0008 — Web framework for the local API (E2)
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-14
-- Deciders: Alfred (pending)
+- Deciders: Alfred (decision card cmsg_01HU1tDAaYatWy1GX5HZC9LbWd6SNayqo1dFFnsdycnMs5, 2026-12-14; also authorises T-API-101 to change pyproject.toml, uv.lock and .importlinter)
 
 ## Context
 
