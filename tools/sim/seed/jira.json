@@ -1,0 +1,212 @@
+{
+  "user": {
+    "accountId": "acc-persona-a",
+    "displayName": "Persona A",
+    "emailAddress": "persona.a@example.invalid",
+    "active": true
+  },
+  "statuses": [
+    {
+      "id": "1",
+      "name": "Por hacer",
+      "statusCategory": {
+        "key": "new",
+        "name": "To Do"
+      }
+    },
+    {
+      "id": "2",
+      "name": "En curso",
+      "statusCategory": {
+        "key": "indeterminate",
+        "name": "In Progress"
+      }
+    },
+    {
+      "id": "3",
+      "name": "Hecho",
+      "statusCategory": {
+        "key": "done",
+        "name": "Done"
+      }
+    }
+  ],
+  "priorities": [
+    {
+      "id": "1",
+      "name": "Alta"
+    },
+    {
+      "id": "2",
+      "name": "Media"
+    },
+    {
+      "id": "3",
+      "name": "Baja"
+    }
+  ],
+  "issueTypes": [
+    {
+      "id": "10",
+      "name": "Story",
+      "subtask": false
+    },
+    {
+      "id": "11",
+      "name": "Bug",
+      "subtask": false
+    },
+    {
+      "id": "12",
+      "name": "Sub-task",
+      "subtask": true
+    }
+  ],
+  "fields": [
+    {
+      "id": "summary",
+      "name": "Summary",
+      "custom": false,
+      "schema": {
+        "type": "string",
+        "system": "summary"
+      }
+    },
+    {
+      "id": "status",
+      "name": "Status",
+      "custom": false,
+      "schema": {
+        "type": "status",
+        "system": "status"
+      }
+    },
+    {
+      "id": "priority",
+      "name": "Priority",
+      "custom": false,
+      "schema": {
+        "type": "priority",
+        "system": "priority"
+      }
+    },
+    {
+      "id": "issuetype",
+      "name": "Issue Type",
+      "custom": false,
+      "schema": {
+        "type": "issuetype",
+        "system": "issuetype"
+      }
+    },
+    {
+      "id": "assignee",
+      "name": "Assignee",
+      "custom": false,
+      "schema": {
+        "type": "user",
+        "system": "assignee"
+      }
+    },
+    {
+      "id": "customfield_10020",
+      "name": "Sprint",
+      "custom": true,
+      "schema": {
+        "type": "array",
+        "items": "json",
+        "custom": "com.pyxis.greenhopper.jira:gh-sprint"
+      }
+    }
+  ],
+  "sprints": [
+    {
+      "id": 1,
+      "state": "closed",
+      "name": "Sprint 1 (ejemplo)",
+      "startDate": "2026-11-02T08:00:00.000Z",
+      "endDate": "2026-11-13T17:00:00.000Z",
+      "originBoardId": 1
+    },
+    {
+      "id": 2,
+      "state": "active",
+      "name": "Sprint 2 (ejemplo)",
+      "startDate": "2026-11-16T08:00:00.000Z",
+      "endDate": "2026-11-27T17:00:00.000Z",
+      "originBoardId": 1
+    }
+  ],
+  "issues": [
+    {
+      "id": "10100",
+      "key": "R-12",
+      "summary": "R-12 (ejemplo)",
+      "status": "Por hacer",
+      "priority": "Alta",
+      "issuetype": "Story",
+      "assignee": "Persona A",
+      "sprint": 1
+    },
+    {
+      "id": "10101",
+      "key": "R-13",
+      "summary": "Incidencia 13 (ejemplo)",
+      "status": "En curso",
+      "priority": "Media",
+      "issuetype": "Bug",
+      "assignee": "Persona B",
+      "sprint": 1
+    },
+    {
+      "id": "10102",
+      "key": "R-14",
+      "summary": "Incidencia 14 (ejemplo)",
+      "status": "Hecho",
+      "priority": "Baja",
+      "issuetype": "Story",
+      "assignee": "Persona A",
+      "sprint": 1
+    },
+    {
+      "id": "10103",
+      "key": "R-15",
+      "summary": "Incidencia 15 (ejemplo)",
+      "status": "Por hacer",
+      "priority": "Alta",
+      "issuetype": "Bug",
+      "assignee": "Persona B",
+      "sprint": 2
+    },
+    {
+      "id": "10104",
+      "key": "R-16",
+      "summary": "Incidencia 16 (ejemplo)",
+      "status": "En curso",
+      "priority": "Media",
+      "issuetype": "Story",
+      "assignee": "Persona A",
+      "sprint": 2
+    },
+    {
+      "id": "10105",
+      "key": "R-17",
+      "summary": "Incidencia 17 (ejemplo)",
+      "status": "Hecho",
+      "priority": "Baja",
+      "issuetype": "Bug",
+      "assignee": "Persona B",
+      "sprint": 2
+    },
+    {
+      "id": "10106",
+      "key": "R-18",
+      "summary": "Incidencia 18 (ejemplo)",
+      "status": "Por hacer",
+      "priority": "Alta",
+      "issuetype": "Story",
+      "assignee": "Persona A",
+      "sprint": 2
+    }
+  ]
+}
