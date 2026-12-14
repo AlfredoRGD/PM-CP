@@ -32,7 +32,7 @@ notes:
 
 ### T-API-003 — Contract document with drift and safety checks
 
-status: todo
+status: blocked
 type: feature
 refs: REQ-API-002, REQ-API-003
 depends_on: T-API-001

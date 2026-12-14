@@ -27,3 +27,11 @@ Interpretations considered: 1) Keep JSON in docs/golden and run the golden tests
 Evidence: pnpm arch: error domain-is-pure: apps/web/src/sprint/domain/probe.test.ts → docs/golden/probe.json (arch/dependency-cruiser.cjs:12-17, protected)
 Smallest human decision that unblocks: May T-API-002 also use apps/web/src/test/ for the golden tests? (proposed default: yes, JSON stays in docs/golden)
 State left: branch=feat/F3-contrato-puertos last_commit=a36c1f4 worktree_clean=no
+
+## BLOCKED — T-API-003 — 2026-12-14T09:56:58Z
+Condition: ambiguity
+Attempting: Write docs/api/openapi.json and the safety check that allows non-GET only under /plans, /session, /connections (plan.md)
+Interpretations considered: 1) Add /dictionaries as a fourth prefix where non-GET is allowed: saving the state dictionary writes only the console's own settings, neither Jira nor Azure DevOps (spec REQ-API-003 allows it) 2) Keep the plan's three prefixes and route the dictionary save under /connections, which mislabels it 3) Make dictionary changes go through a plan, which the spec does not ask for 
+Evidence: JiraLinkPort.saveDictionary (apps/web/src/jira-link/application/ports.ts) is a write with no allowed prefix in plan.md; spec REQ-API-003 only forbids Jira writes and Azure DevOps writes outside plans
+Smallest human decision that unblocks: May the safety check also allow writes under /dictionaries (console settings only)? (proposed default: yes)
+State left: branch=feat/F3-contrato-puertos last_commit=c68f956 worktree_clean=no
