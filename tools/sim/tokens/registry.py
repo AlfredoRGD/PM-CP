@@ -64,8 +64,13 @@ def is_change(request: Request) -> bool:
     return not (request.method == "POST" and READ_ONLY_POSTS.fullmatch(request.path))
 
 
+HEALTH_PATH = "/health"
+
+
 def token_guard(registry: TokenRegistry) -> Guard:
     def guard(request: Request) -> Response | None:
+        if request.path == HEALTH_PATH:
+            return None  # liveness checks carry no token (REQ-SIM-016)
         token = bearer_password(request.headers.get("authorization", ""))
         scope = registry.scope_of(token) if token else None
         if scope is None:

@@ -106,3 +106,14 @@ def test_REQ_SIM_014_without_a_registry_the_ado_simulator_checks_nothing() -> No
         assert call(server.start(), "GET", ITEM)[0] == HTTPStatus.OK
     finally:
         server.stop()
+
+
+def test_REQ_SIM_014_the_health_route_needs_no_token() -> None:
+    server = create_ado_server(TokenRegistry())
+    port = server.start()
+    try:
+        connection = http.client.HTTPConnection("127.0.0.1", port)
+        connection.request("GET", "/health")
+        assert connection.getresponse().status == HTTPStatus.OK
+    finally:
+        server.stop()
