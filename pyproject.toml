@@ -27,7 +27,7 @@ adopm-rail = { workspace = true }
 adopm-api = { workspace = true }
 
 [dependency-groups]
-dev = ["pytest>=9", "pytest-cov>=7", "ruff>=0.14", "mypy>=1.18"]
+dev = ["pytest>=9", "pytest-cov>=7", "ruff>=0.14", "mypy>=1.18", "import-linter>=2.5"]
 
 # Checks for the core (SPEC-PY-1, REQ-PY-002/004); created under ADR-0006.
 [tool.ruff]

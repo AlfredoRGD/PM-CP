@@ -165,3 +165,12 @@ assumptions: one entry point `pnpm check` chains `pnpm check:py` (ADR-0006); see
 reviewer: first pass FAIL (REQ-PY-004 test could pass without pytest-cov; no passing counterpart for the failing-test proof; check:py chain untested; per-package coverage untested; decision edit mixed into the feature commit) — all fixed; decision recorded in its own commit; unused hypothesis dropped until a task uses it.
 follow_ups: `test:py` script added here (T-PY-001's verify: named it). AGENTS §7 "params ≤ 3" is not enforced in Python (ruff PLR0913 default 5).
 glossary_added: none
+
+## T-PY-003 — 2026-12-14T14:50Z → 2026-12-14T15:15Z — result: done
+
+commit: (this commit)
+gates: G0 ✓ G1 ✓ (new REQ-PY-003/006 tests) G2 ✓ (24 Python tests; web suite untouched) G4 ✓ G5 ✓ (import-linter dev tool under ADR-0006; pyproject/uv.lock in files: by Alfred's cards) G6 ✓ G7 ✓
+assumptions: layer rules exactly as ADR-0006; seeded forbidden imports go into a temporary copy of the packages placed first on PYTHONPATH, so the real `.importlinter` is exercised without touching the repo.
+reviewer: first pass FAIL (Jira check skipped nested modules) — fixed with prefixed walk and a nested seeded proof; verbs widened (add, assign, set, remove, edit, upload, link); only callables are checked.
+follow_ups: plan.md lists `uv run lint-imports` as a step of `check:py`; it runs inside pytest instead (package.json is outside this task's files:). Same enforcement; a human may align plan or script.
+glossary_added: none

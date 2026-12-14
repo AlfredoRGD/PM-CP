@@ -32,7 +32,7 @@ notes: creates protected lint/type configuration once, under ADR-0006. uv.lock a
 
 ### T-PY-003 — Layer contracts and Jira read-only check
 
-status: todo
+status: done
 type: architecture
 refs: REQ-PY-003, REQ-PY-006
 depends_on: T-PY-002
