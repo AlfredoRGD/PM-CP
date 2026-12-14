@@ -94,3 +94,14 @@ assumptions: login chip tones follow the prototype (success / warning / neutral)
 refactors_deferred: none
 follow_ups: none
 glossary_added: none
+
+## T-API-001 — 2026-12-14T09:20Z → 2026-12-14T10:10Z — result: done
+
+commit: (this commit)
+gates: G0 ✓ (after Alfred's approval; see note) G1 — G2 ✓ (104 tests) G3 ✓ G4 ✓ G5 ✓ (secrets clean, audit clean, no deps) G6 ✓ files within the widened files: (Alfred's card); non-test lines 300/300 per HARNESS §4 G7 ✓
+note: the contracts were written before SPEC-API-1 was approved, which G0 forbids. The reviewer caught it; nothing was committed until Alfred approved (card "Aprobar y ampliar alcance"). G1 red was not observed in order; instead each contract has a negative control that fails for the intended reason, and the demo change-plan adapter failed two checks before its fix.
+assumptions: contracts are data (`Contract`) in application/ and the Vitest runner lives in src/test/ — plan.md says `describe<Port>Contract` in application, which would put Vitest in application (layer purity); same intent, different shape. Stage rule "canary from computed, rest from canary-verified" from Constitution Art. VI.
+fixed_in_scope: demo change-plan allowed applyRest without canary and on discarded plans; rule now in change-plan/domain (`canRun`). Contract checks run sequentially (they share one stateful adapter; parallel runs raced on the audit count).
+refactors_deferred: none
+follow_ups: scripts/gate_scope.sh counts co-located *.test.ts and apps/web/src/test/ toward the 300-line budget (it only excludes root tests/), unlike HARNESS §4 "excl. tests"; with BASE_REF=HEAD it reports 482. The contract does not yet check plan expiry (60 min) at apply time nor the >100-item refusal; candidates for T-API-002 golden cases.
+glossary_added: Contrato, Etapa requerida

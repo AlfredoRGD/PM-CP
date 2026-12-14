@@ -8,7 +8,7 @@ generated_at: 2026-12-14
 
 ### T-API-001 — Contract suites for every port
 
-status: todo
+status: done
 type: test
 refs: REQ-API-001
 depends_on:
