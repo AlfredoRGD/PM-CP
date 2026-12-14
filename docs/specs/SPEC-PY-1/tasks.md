@@ -10,6 +10,7 @@ generated_at: 2026-12-14
 
 status: done
 type: architecture
+adr: ADR-0006
 refs: REQ-PY-001
 depends_on:
 risk: low
@@ -22,6 +23,7 @@ notes: ADR-0006
 
 status: done
 type: architecture
+adr: ADR-0006
 refs: REQ-PY-002, REQ-PY-004
 depends_on: T-PY-001
 risk: low
@@ -34,6 +36,7 @@ notes: creates protected lint/type configuration once, under ADR-0006. uv.lock a
 
 status: done
 type: architecture
+adr: ADR-0006
 refs: REQ-PY-003, REQ-PY-006
 depends_on: T-PY-002
 risk: low
@@ -45,7 +48,8 @@ notes: protected config (arch rules) created once, under ADR-0006. uv.lock added
 ### T-PY-004a — Configuration schemas: organisations, projects, dictionary, field map
 
 status: todo
-type: feature
+type: architecture
+adr: ADR-0006
 refs: REQ-PY-005
 depends_on: T-PY-002
 risk: low
@@ -57,7 +61,8 @@ notes: uv.lock added to files: by Alfred (decision card cmsg_01HU1tDAaYatWy1GX5H
 ### T-PY-004b — Configuration schemas: links, pending Jira actions, plan, audit
 
 status: todo
-type: feature
+type: architecture
+adr: ADR-0006
 refs: REQ-PY-005
 depends_on: T-PY-004a
 risk: low
@@ -70,6 +75,7 @@ notes: uv.lock added to files: by Alfred (decision card cmsg_01HU1tDAaYatWy1GX5H
 
 status: todo
 type: architecture
+adr: ADR-0006
 refs: REQ-PY-002
 depends_on: T-PY-003, T-PY-004b
 risk: medium
