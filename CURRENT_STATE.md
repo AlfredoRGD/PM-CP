@@ -13,7 +13,7 @@ _Updated: 2026-12-14 · by: Claude (session https://claude.ai/code/session_01Xkw
 ## Owner view (Alfred)
 
 - To see it: `pnpm install && pnpm dev` → http://127.0.0.1:5173/?sesion=1 (add `&escenario=token-caducado` to see an expired Jira token).
-- Decisions waiting on you: ADR-0002..0004; the CI job for evidence/a11y; Conformar accumulated-hours definition (docs/acceptance/F1.md).
+- Decisions waiting on you: ADR-0002..0004; Conformar accumulated-hours definition (docs/acceptance/F1.md); go-ahead to fix the flaky PlansPage test; delete resolved BLOCKED entries.
 
 ## Do not
 
