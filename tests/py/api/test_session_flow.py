@@ -109,3 +109,18 @@ def test_REQ_API_008_no_issued_token_appears_in_a_response_or_a_log(
 def test_REQ_API_008_an_unreachable_issuer_answers_bad_gateway() -> None:
     response = client_for(UNUSED_PORT_URL).post("/session")
     assert response.status_code == HTTPStatus.BAD_GATEWAY
+
+
+def test_REQ_API_008_the_issuer_token_is_not_in_the_projects_answer_or_the_logs(
+    issuer: Issuer, caplog: pytest.LogCaptureFixture
+) -> None:
+    caplog.set_level(logging.DEBUG)
+    client = client_for(issuer.url)
+    opened = client.post("/session").json()
+    client.headers["Authorization"] = f"Bearer {opened['sessionToken']}"
+    # The default reader points at a simulator that is not running here: the 502 path.
+    response = client.get("/portfolio/projects")
+    assert response.status_code == HTTPStatus.BAD_GATEWAY
+    for secret in issuer.issued:
+        assert secret not in response.text
+        assert secret not in caplog.text

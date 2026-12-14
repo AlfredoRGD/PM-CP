@@ -142,10 +142,11 @@ risk: low
 files: apps/web/e2e/, docs/evidence/, scripts/
 may_create:
 verify: pnpm test:req REQ-API-015
+notes: el verify real es `pnpm smoke:api` (Playwright, `*.api.e2e.ts`); `pnpm test:req` solo ejecuta Vitest. Las imágenes de docs/evidence/api/ no se versionan (docs/evidence/.gitignore).
 
 ### T-API-113 — Informe de la épica
 
-status: todo
+status: done
 type: docs
 refs: REQ-API-015
 depends_on: T-API-112

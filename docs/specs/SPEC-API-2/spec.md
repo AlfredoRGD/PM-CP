@@ -119,3 +119,7 @@ Real credentials and real sign-in (E3). The reader beyond «list projects» (E4)
 ### Resolución (2026-12-14, Alfred)
 
 Aprobados los valores por defecto de §9. ADR-0008 se redacta como propuesta en T-API-101 y Alfred lo acepta aparte; los ficheros protegidos siguen requiriendo su aprobación expresa por tarea.
+
+### Aclaración (2026-12-14, durante T-API-111)
+
+Para listar proyectos, el simulador protegido de Azure DevOps exige un token de lectura. La API conserva en memoria, por sesión, el token de lectura que le da el emisor al iniciar sesión (nunca lo devuelve ni lo registra: REQ-API-008) y el lector lo envía como acceso básico. Esto sustituye la suposición de T-API-103 («se descarta en el acto»). Los cambios de `packages/adopm_api`, `packages/adopm_ado` y `tests/py/api` que lo implementan quedaron fuera de `files:` de T-API-111 y esperan la confirmación de Alfred.

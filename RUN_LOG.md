@@ -344,3 +344,12 @@ assumptions: only the two routes the API serves in E2 are captured (docs/evidenc
 refactors_deferred: none
 follow_ups: not in CI (a workflow change is protected); the "Comprobando conexiones…" pill stays pending because access.list is not implemented yet.
 glossary_added: none
+
+## T-API-113 — 2026-12-14T21:55Z → 2026-12-14T22:05Z — result: done
+
+commit: see git log (docs(acceptance): E2 report)
+gates: G2 ✓ G4 ✓ G5 ✓ G7 ✓ G8 ✓ (`scripts/gate_spec_lint.sh` ✓); reviewer on T-API-108..112: FAIL on T-111 scope (Python files outside files:) and weak coverage of the token on the projects path; coverage test added, clarification added to the spec §9, scope confirmation requested from Alfred.
+assumptions: the report lists what does not work as plainly as what does; V-01 stays with Alfred.
+refactors_deferred: none
+follow_ups: smoke:api not in CI (protected workflow); T-API-112 verify is `pnpm smoke:api`, not `pnpm test:req`; evidence images are not versioned.
+glossary_added: none
