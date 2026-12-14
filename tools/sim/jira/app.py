@@ -8,6 +8,12 @@ field-level shapes below are "supuesto documentado", from the reference's public
   `nextPageToken`, `isLast`; the token is absent on the last page. `jql` is accepted and
   ignored: supuesto documentado.)
 - https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issues/
+- https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-workflow-statuses/
+  and its siblings -issue-priorities/, -issue-types/, -issue-fields/ (plain arrays of
+  {id, name, ...}; supuesto documentado)
+- https://developer.atlassian.com/cloud/jira/software/rest/api-group-board/ and -sprint/ (paged
+  `{maxResults, startAt, isLast, values}`; sprint `state` is future|active|closed; the board's
+  single page is supuesto documentado)
 - Errors use `{"errorMessages": [...], "errors": {}}`.
 
 The common server drops the query string before routing, so this server keeps it in the path
@@ -26,6 +32,7 @@ from tools.sim.common import (
     HTTP_NOT_FOUND,
     HTTP_OK,
     LOOPBACK,
+    Handler,
     Request,
     Response,
     SimServer,
@@ -36,6 +43,12 @@ SEED_FILE = Path(__file__).parent.parent / "seed" / "jira.json"
 HTTP_BAD_REQUEST = 400
 DEFAULT_PAGE_SIZE = 50
 TOKEN_PREFIX = "page-"  # opaque to clients; carries the offset of the next issue
+METADATA_ROUTES = {
+    "status": "statuses",
+    "priority": "priorities",
+    "issuetype": "issueTypes",
+    "field": "fields",
+}
 QUERY = r"(?:\?(?P<query>.*))?"
 
 
@@ -119,43 +132,69 @@ class JiraServer(SimServer):
         return int(self._server.server_address[1])
 
 
-def create_jira_server() -> JiraServer:
-    seed = load_jira_seed()
-    server = JiraServer()
+class JiraHandlers:
+    """Read handlers over the seed."""
 
-    def myself(_request: Request, _match: re.Match[str]) -> Response:
-        return Response(HTTP_OK, seed["user"])
+    def __init__(self, seed: dict[str, Any]) -> None:
+        self.seed = seed
 
-    def search(_request: Request, match: re.Match[str]) -> Response:
+    def myself(self, _request: Request, _match: re.Match[str]) -> Response:
+        return Response(HTTP_OK, self.seed["user"])
+
+    def listing(self, key: str) -> Handler:
+        def handler(_request: Request, _match: re.Match[str]) -> Response:
+            return Response(HTTP_OK, self.seed[key])
+
+        return handler
+
+    def search(self, _request: Request, match: re.Match[str]) -> Response:
         query = query_of(match)
         offset = parse_offset(first(query, "nextPageToken"))
         size = first(query, "maxResults")
         if offset is None or (size is not None and not size.isdigit()):
             return error(HTTP_BAD_REQUEST, "Invalid nextPageToken or maxResults.")
         limit = int(size) if size else DEFAULT_PAGE_SIZE
-        page = seed["issues"][offset : offset + limit]
+        issues = self.seed["issues"]
         body: dict[str, Any] = {
             "issues": [
-                select_fields(render_issue(raw, seed), first(query, "fields")) for raw in page
+                select_fields(render_issue(raw, self.seed), first(query, "fields"))
+                for raw in issues[offset : offset + limit]
             ],
-            "isLast": offset + limit >= len(seed["issues"]),
+            "isLast": offset + limit >= len(issues),
         }
         if not body["isLast"]:
             body["nextPageToken"] = f"{TOKEN_PREFIX}{offset + limit}"
         return Response(HTTP_OK, body)
 
-    def issue(_request: Request, match: re.Match[str]) -> Response:
-        key = match.group("key")
-        raw = next((i for i in seed["issues"] if i["key"] in (key, key.upper())), None)
+    def issue(self, _request: Request, match: re.Match[str]) -> Response:
+        key = match.group("key").upper()
+        raw = next((i for i in self.seed["issues"] if i["key"] == key), None)
         if raw is None:
-            return error(
-                HTTP_NOT_FOUND, "Issue does not exist or you do not have permission to see it."
-            )
-        rendered = render_issue(raw, seed)
+            return error(HTTP_NOT_FOUND, "Issue does not exist or you do not have permission.")
+        rendered = render_issue(raw, self.seed)
         return Response(HTTP_OK, select_fields(rendered, first(query_of(match), "fields")))
 
+    def board_sprints(self, _request: Request, _match: re.Match[str]) -> Response:
+        values = self.seed["sprints"]
+        page = {"maxResults": len(values), "startAt": 0, "isLast": True, "values": values}
+        return Response(HTTP_OK, page)
+
+    def sprint(self, _request: Request, match: re.Match[str]) -> Response:
+        found = next((s for s in self.seed["sprints"] if str(s["id"]) == match.group("id")), None)
+        if found is None:
+            return error(HTTP_NOT_FOUND, "Sprint does not exist or you do not have permission.")
+        return Response(HTTP_OK, found)
+
+
+def create_jira_server() -> JiraServer:
+    handlers = JiraHandlers(load_jira_seed())
+    server = JiraServer()
     server.route("GET", r"/health", health)
-    server.route("GET", rf"/rest/api/3/myself{QUERY}", myself)
-    server.route("GET", rf"/rest/api/3/search/jql{QUERY}", search)
-    server.route("GET", rf"/rest/api/3/issue/(?P<key>[A-Za-z0-9-]+){QUERY}", issue)
+    server.route("GET", rf"/rest/api/3/myself{QUERY}", handlers.myself)
+    server.route("GET", rf"/rest/api/3/search/jql{QUERY}", handlers.search)
+    server.route("GET", rf"/rest/api/3/issue/(?P<key>[A-Za-z0-9-]+){QUERY}", handlers.issue)
+    for path, key in METADATA_ROUTES.items():
+        server.route("GET", rf"/rest/api/3/{path}{QUERY}", handlers.listing(key))
+    server.route("GET", rf"/rest/agile/1.0/board/\d+/sprint{QUERY}", handlers.board_sprints)
+    server.route("GET", rf"/rest/agile/1.0/sprint/(?P<id>\d+){QUERY}", handlers.sprint)
     return server
