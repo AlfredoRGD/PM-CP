@@ -423,4 +423,11 @@ gates: G0 ~ (stacked branch; run individually) G1 ✓ (tests import modules abse
 assumptions: persistence is replaceable and no token is written in clear text (REQ-AUT-002, spec §5); one client per directory, one shared cache (REQ-AUT-003); Fernet (cryptography, already installed through msal) encrypts the file persistence, key supplied by the caller (keychain wiring belongs to T-AUT-106); client built by an injected factory so tests use doubles and never touch the network (Art. VIII); T-AUT-103 notes say blocked_by: analisis-sdk-mcp (hypothetical overlap, spec §11), executed on the orchestrator's explicit order.
 refactors_deferred: none
 follow_ups: msal and msal-extensions ship no types and the mypy config is protected, so they load dynamically in `adopm_auth/msal_api.py` typed as Any; a `[[tool.mypy.overrides]] ignore_missing_imports` would remove that (needs ADR/human); `cryptography` is imported directly but not declared in adopm_auth.
+## T-STO-402 — 2026-12-16 — result: done
+
+commit: see git log (feat(store): escritura atomica)
+gates: G0 ✓ (stacked branch, BASE_REF=HEAD~1) G1 ✓ (collection ImportError before code) G2 ✓ G3 ~ (no TS change) G4 ✓ G5 ✓ G6 ✓ G7 ✓ G8 ✓
+assumptions: temp file in the target directory, then os.replace (REQ-STO-002); a cut is simulated by failing os.replace (spec AC REQ-STO-002); temp removed on failure so no temporary file is read as configuration.
+refactors_deferred: none
+follow_ups: none
 glossary_added: none

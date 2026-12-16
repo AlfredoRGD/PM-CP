@@ -23,7 +23,7 @@ notes: ADR propuesto; Alfred lo acepta antes (HARNESS §3, arquitectura). Direct
 
 ### T-STO-402 — Escritura atómica (E4-02)
 
-status: todo
+status: done
 type: feature
 refs: REQ-STO-002
 depends_on: T-STO-401
