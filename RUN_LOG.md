@@ -415,3 +415,12 @@ assumptions: one port, `demo`/`real` selected by configuration and both work in 
 refactors_deferred: none
 follow_ups: create_app (app.py) is outside files: so it does not yet pass `credentials` to session_router, it defaults to demo; adopm_api imports adopm_auth without declaring it in its pyproject (same as adopm_ado today); the manifest change needs Alfred.
 glossary_added: none
+
+## T-AUT-103 — 2026-12-16 — result: done
+
+commit: see git log (feat(auth): caché de tokens cifrada y cliente de Entra por directorio)
+gates: G0 ~ (stacked branch; run individually) G1 ✓ (tests import modules absent before code) G2 ✓ (`pnpm check:py`) G3 ✓ (lint-imports) G4 ✓ (mypy --strict, ruff, no-suppress) G5 ✓ (secrets; no manifest or lockfile change) G6 ✓ G7 ✓ G8 ✓
+assumptions: persistence is replaceable and no token is written in clear text (REQ-AUT-002, spec §5); one client per directory, one shared cache (REQ-AUT-003); Fernet (cryptography, already installed through msal) encrypts the file persistence, key supplied by the caller (keychain wiring belongs to T-AUT-106); client built by an injected factory so tests use doubles and never touch the network (Art. VIII); T-AUT-103 notes say blocked_by: analisis-sdk-mcp (hypothetical overlap, spec §11), executed on the orchestrator's explicit order.
+refactors_deferred: none
+follow_ups: msal and msal-extensions ship no types and the mypy config is protected, so they load dynamically in `adopm_auth/msal_api.py` typed as Any; a `[[tool.mypy.overrides]] ignore_missing_imports` would remove that (needs ADR/human); `cryptography` is imported directly but not declared in adopm_auth.
+glossary_added: none

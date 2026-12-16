@@ -34,7 +34,7 @@ verify: pnpm test:py -k REQ_AUT_001
 
 ### T-AUT-103 — Caché de tokens cifrada y cliente de Entra por directorio
 
-status: todo
+status: done
 type: feature
 refs: REQ-AUT-002, REQ-AUT-003
 depends_on: T-AUT-101
