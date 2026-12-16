@@ -458,6 +458,7 @@ gates: G0 ~ (stacked branch; run individually) G1 ✓ (collection ModuleNotFound
 assumptions: credential and expiry stored together as one keychain secret, not in a file (plan "Llavero"); present, absent and expired are three distinct results and an expired credential exposes no token (REQ-AUT-006, spec §5); the PAT lives in the same keychain under `pat:<organisation>` and the organisation mode (`demo`/`real`/`pat`) picks the provider (REQ-AUT-007, spec §5); an unavailable or expired PAT raises CredentialUnavailableError (port, credentials.py); clock injected so tests are deterministic.
 refactors_deferred: none
 follow_ups: no production code yet wires the real `keyring` module or reads the organisation modes from configuration (E3 later tasks); the Jira credential name is `jira`, chosen here.
+
 ## T-STO-403 — 2026-12-16 — result: done
 
 commit: see git log (feat(store): historial de configuracion con git)
