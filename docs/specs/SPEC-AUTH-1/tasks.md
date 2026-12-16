@@ -105,8 +105,9 @@ notes: fusiona E3-08 y E3-09; fallos forzados del simulador. blocked_by: analisi
 
 ### T-AUT-109 — Órdenes `adopm auth status|login|logout`
 
-status: blocked
-type: feature
+status: done
+type: architecture
+adr: ADR-0009
 refs: REQ-AUT-011
 depends_on: T-AUT-107, T-AUT-108
 risk: low

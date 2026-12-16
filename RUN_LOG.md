@@ -583,3 +583,13 @@ deviations: (1) the routes `access.saveJiraToken` and `access.saveEntraIds` are 
 refactors_deferred: none
 follow_ups: adopm_auth is not in [tool.coverage.run] source; the frontend `httpAccess.ts` already matches the paths, no change needed.
 glossary_added: none
+
+## T-AUT-109 — 2026-12-16 — result: done
+
+commit: see git log (feat(auth): ordenes adopm auth status login logout)
+gates: G0 ~ (stacked branch; run individually) G1 ✓ (collection ModuleNotFoundError adopm_auth.cli before code) G2 ✓ G3 ✓ G4 ✓ G5 ✓ G6 ✓ G7 ✓ G8 ✓
+assumptions: `status` prints «sesión iniciada»/«sin sesión» (cache holds an access token; exit 0/1) plus `jira: present|absent|expired` from the keychain; `login` acquires through the injected provider and prints only success or «no se pudo iniciar sesión» (exit 1); `logout` calls sign_out (REQ-AUT-010); tests inject doubles via AuthServices and assert no token marker in stdout/stderr (REQ-AUT-011). Entry point `adopm = "adopm_auth.cli:run"` added to packages/adopm_auth/pyproject.toml (the `pyproject.toml` of the task files; root pyproject.toml untouched, no new dependency, uv.lock unchanged).
+deviations: `run()` wires the DEMO provider (simulator issuer 127.0.0.1:8103, scope "ado") with an encrypted cache file in ~/.consola-pm and its Fernet key in the OS keychain; real Entra login needs tenant/client configuration that arrives with T-AUT-110 (connections config) and H-05, so it is not wired here. `run()` is not unit-tested (needs an OS keychain; fails with NoKeyringError in this container).
+refactors_deferred: none
+follow_ups: adopm_auth is not in [tool.coverage.run] source (protected-style config, not touched).
+glossary_added: none
