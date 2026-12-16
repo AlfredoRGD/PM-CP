@@ -519,3 +519,12 @@ assumptions: search follows `nextPageToken` and stops when the token is absent o
 refactors_deferred: none
 follow_ups: issues are returned as raw dicts; conversion to domain models is T-STO-413. Token and request id on the Jira transport are not asked by any REQ in this task and remain open.
 glossary_added: none
+
+## T-STO-411 — 2026-12-16 — result: done
+
+commit: see git log (feat(jira): metadata reads)
+gates: G0 ✓ (stacked branch, BASE_REF=HEAD~1) G1 ✓ (collection ModuleNotFoundError before code) G2 ✓ G3 ~ (no TS change) G4 ✓ G5 ✓ G6 ✓ G7 ✓ G8 ✓
+assumptions: statuses, priorities, issue types and fields are plain arrays and sprints are paged with `startAt`/`isLast` (simulator header, "supuesto documentado", REQ-STO-010); the board read stops on `isLast` or an empty page so it cannot loop; functions are named `read_*` to stay clear of the write-verb check (REQ-PY-006); tests use the simulator's `dispatch` in-process through httpx.MockTransport, no sockets; T-STO-411 notes blocked_by: analisis-sdk-mcp (hypothetical overlap), executed on the orchestrator's explicit order.
+refactors_deferred: none
+follow_ups: results are raw dicts until T-STO-413 converts them to domain models.
+glossary_added: none

@@ -134,7 +134,7 @@ verify: pnpm test:py -k REQ_STO_010
 
 ### T-STO-411 — Metadatos de Jira (E4-11)
 
-status: todo
+status: done
 type: feature
 refs: REQ-STO-010
 depends_on: T-STO-409
