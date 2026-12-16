@@ -611,3 +611,12 @@ assumptions: the routes take the body of the frontend port (`{token}`, `{tenantI
 refactors_deferred: the `~/.consola-pm` folder is named in adopm_auth/cli.py and adopm_api/app.py; one shared constant later.
 follow_ups: the frontend trims the token when validating (jiraTokenProblem) but sends it as typed; T-AUT-113 should send the trimmed value.
 glossary_added: none
+
+## T-AUT-112 — 2026-12-16 — result: done
+
+commit: see git log (test(access): pantalla de conexiones contra la API)
+gates: G0 ~ (stacked branch; run individually) G1 ✗ (the behaviour already existed: HTTP adapter from T-API-004, routes from T-AUT-110, so the new tests passed on first run; Alfred's card of 2026-12-16 closes the task with acceptance tests only) negative control ✓ (pointing `check` at another path fails 2 of the 3 tests) G2 ✓ G3 ✓ G4 ✓ G5 ✓ G6 ✓ G7 ✓ G8 ✓
+assumptions: the screen is driven through the HTTP services chosen by `chooseServices` with a fake fetch answering in the shape the local API gives (adopm_api.connections, REQ-AUT-012); «Probar» posts `access.check` with no body and the row shows the status and reason it answers; no demo notice in API mode. No production code changed.
+refactors_deferred: none
+follow_ups: none
+glossary_added: none

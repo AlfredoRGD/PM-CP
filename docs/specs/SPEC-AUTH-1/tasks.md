@@ -141,7 +141,7 @@ verify: pnpm test:py -k REQ_AUT_013 && pnpm check
 
 ### T-AUT-112 — Pantalla de conexiones contra la API
 
-status: todo
+status: done
 type: feature
 refs: REQ-AUT-012
 depends_on: T-AUT-110
