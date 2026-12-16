@@ -4,7 +4,9 @@ schema. Neither function logs or returns what it saved."""
 
 import json
 import re
-from datetime import datetime, timedelta
+from collections.abc import Callable
+from dataclasses import dataclass
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -14,6 +16,19 @@ JIRA_CREDENTIAL = "jira"
 # Supuesto: the port gives no expiry; Atlassian API tokens last at most a year.
 JIRA_TOKEN_LIFETIME = timedelta(days=365)
 GUID = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$", re.IGNORECASE)
+
+
+def _utc_now() -> datetime:
+    return datetime.now(UTC)
+
+
+@dataclass(frozen=True)
+class ConnectionsConfig:
+    """Where the save routes put what the user typed; injectable so tests use doubles."""
+
+    keyring: Keyring
+    entra_path: Path
+    clock: Callable[[], datetime] = _utc_now
 
 
 class InvalidEntraIdsError(ValueError):
@@ -34,6 +49,7 @@ def save_entra_ids(
 ) -> dict[str, str]:
     if not (GUID.match(tenant_id) and GUID.match(client_id)):
         raise InvalidEntraIdsError("tenant and client identifiers must be GUIDs")
+    path.parent.mkdir(parents=True, exist_ok=True)
     config: dict[str, Any] = {"organizations": {}}
     if path.exists():
         config = json.loads(path.read_text(encoding="utf-8"))

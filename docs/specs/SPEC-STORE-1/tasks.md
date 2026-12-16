@@ -171,7 +171,7 @@ verify: pnpm test:py -k REQ_STO_011
 
 ### T-STO-414 — Descubrimiento de Azure DevOps (E4-14)
 
-status: todo
+status: done
 type: feature
 refs: REQ-STO-012
 depends_on: T-STO-412, T-STO-403, T-STO-404

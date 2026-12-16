@@ -2,7 +2,9 @@
 
 from collections.abc import Awaitable, Callable
 from http import HTTPStatus
+from pathlib import Path
 
+import keyring
 import uvicorn
 from adopm_ado.projects import AdoProjectReader
 from adopm_core.projects import ProjectReader
@@ -10,6 +12,7 @@ from fastapi import FastAPI, Request, Response
 from fastapi.responses import JSONResponse
 
 from adopm_api.connections import ConnectionSpec, ConnectionsRegistry, basic_authorization
+from adopm_api.connections_config import ConnectionsConfig
 from adopm_api.connections_routes import connections_router
 from adopm_api.projects_routes import projects_router
 from adopm_api.reserved_routes import reserved_router
@@ -23,6 +26,8 @@ DEFAULT_ISSUER_URL = "http://127.0.0.1:8103"
 # Azure DevOps simulator and its seeded organisations (SPEC-SIM-1).
 DEFAULT_ADO_URL = "http://127.0.0.1:8101"
 SEED_ORGANISATIONS = ("org-a-ejemplo", "org-b-ejemplo")
+# Console settings folder, shared with `adopm auth` (adopm_auth.cli).
+CONSOLE_DIR = Path.home() / ".consola-pm"
 # Host names a browser on this machine may use for the address above.
 _LOCAL_HOSTS = frozenset({LOCAL_ADDRESS, "localhost"})
 
@@ -58,17 +63,29 @@ def _default_connections() -> ConnectionsRegistry:
     return ConnectionsRegistry(catalogue, basic_authorization)
 
 
+def _default_connections_config() -> ConnectionsConfig:
+    """The OS keychain and the console folder; tests inject doubles instead."""
+    return ConnectionsConfig(keyring, CONSOLE_DIR / "connections.json")
+
+
 def create_app(
     sessions: SessionStore | None = None,
     issuer_url: str = DEFAULT_ISSUER_URL,
     projects: ProjectReader | None = None,
     connections: ConnectionsRegistry | None = None,
+    connections_config: ConnectionsConfig | None = None,
 ) -> FastAPI:
     app = FastAPI(title="Consola PM · API local")
     store = sessions if sessions is not None else SessionStore()
     app.include_router(session_router(store, issuer_url))
     app.include_router(projects_router(store, lambda token: projects or _ado_reader(token)))
-    app.include_router(connections_router(store, connections or _default_connections()))
+    app.include_router(
+        connections_router(
+            store,
+            connections or _default_connections(),
+            connections_config or _default_connections_config(),
+        )
+    )
     app.include_router(reserved_router())
 
     @app.middleware("http")
