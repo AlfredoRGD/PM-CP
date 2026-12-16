@@ -59,6 +59,7 @@ verify: pnpm test:py -k REQ_STO_004
 
 status: todo
 type: architecture
+adr: ADR-0010
 refs: REQ-STO-005
 depends_on: T-STO-401
 blocked_by: analisis-sdk-mcp
@@ -109,6 +110,7 @@ verify: pnpm test:py -k REQ_STO_008
 
 status: todo
 type: architecture
+adr: ADR-0010
 refs: REQ-STO-009
 depends_on: T-STO-401
 blocked_by: analisis-sdk-mcp
