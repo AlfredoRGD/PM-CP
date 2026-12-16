@@ -35,6 +35,9 @@ class MemoryPersistence:
     def get_location(self) -> str:
         return self._location
 
+    def erase(self) -> None:
+        self._content = None
+
 
 class EncryptedFilePersistence:
     is_encrypted = True
@@ -56,6 +59,9 @@ class EncryptedFilePersistence:
 
     def get_location(self) -> str:
         return str(self._path)
+
+    def erase(self) -> None:
+        self._path.unlink(missing_ok=True)
 
 
 def build_token_cache(persistence: MemoryPersistence | EncryptedFilePersistence) -> Any:

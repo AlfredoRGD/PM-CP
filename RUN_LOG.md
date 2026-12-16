@@ -527,4 +527,11 @@ gates: G0 ✓ (stacked branch, BASE_REF=HEAD~1) G1 ✓ (collection ModuleNotFoun
 assumptions: statuses, priorities, issue types and fields are plain arrays and sprints are paged with `startAt`/`isLast` (simulator header, "supuesto documentado", REQ-STO-010); the board read stops on `isLast` or an empty page so it cannot loop; functions are named `read_*` to stay clear of the write-verb check (REQ-PY-006); tests use the simulator's `dispatch` in-process through httpx.MockTransport, no sockets; T-STO-411 notes blocked_by: analisis-sdk-mcp (hypothetical overlap), executed on the orchestrator's explicit order.
 refactors_deferred: none
 follow_ups: results are raw dicts until T-STO-413 converts them to domain models.
+## T-AUT-107 — 2026-12-16 — result: done
+
+commit: see git log (feat(auth): cierre de sesion sin token recuperable)
+gates: G0 ~ (stacked branch; run individually) G1 ✓ (collection ModuleNotFoundError before code; API test TypeError on the missing hook) G2 ✓ G3 ✓ G4 ✓ G5 ✓ G6 ✓ G7 ✓ G8 ✓
+assumptions: sign-out clears the in-memory MSAL cache (`deserialize(None)`) and erases the persistence (cache file or memory), so nothing recoverable remains (REQ-AUT-010, spec §5); the API sign-out calls an injected hook after closing the session, so adopm_api does not build the cache itself; Jira keychain credentials are saved by the user on purpose and are not touched (spec scopes REQ-AUT-010 to cache and in-memory tokens); T-AUT-107 has no blocked_by note, T-AUT-108 does (see its entry).
+refactors_deferred: none
+follow_ups: create_app (app.py) is outside files: so it does not yet pass `on_sign_out` to session_router; wiring the real cache belongs to a task that owns app.py (T-AUT-110).
 glossary_added: none

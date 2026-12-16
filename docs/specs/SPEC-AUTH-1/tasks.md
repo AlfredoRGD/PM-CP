@@ -82,7 +82,7 @@ notes: fusiona E3-06 y E3-07; llavero en memoria en pruebas. blocked_by: analisi
 
 ### T-AUT-107 — Cierre de sesión sin token recuperable
 
-status: todo
+status: done
 type: feature
 refs: REQ-AUT-010
 depends_on: T-AUT-104

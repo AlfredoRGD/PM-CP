@@ -3,6 +3,7 @@
 in memory only, to read the source on the session's behalf: it is never returned or logged.
 The console works with its own session token."""
 
+from collections.abc import Callable
 from http import HTTPStatus
 from typing import Any
 
@@ -24,7 +25,10 @@ DEMO_SESSION = {
 
 
 def session_router(
-    store: SessionStore, issuer_url: str, credentials: CredentialProvider | None = None
+    store: SessionStore,
+    issuer_url: str,
+    credentials: CredentialProvider | None = None,
+    on_sign_out: Callable[[], None] | None = None,
 ) -> APIRouter:
     router = APIRouter()
     provider = credentials or DemoCredentialProvider(http_token_fetcher(issuer_url))
@@ -44,6 +48,8 @@ def session_router(
     @router.delete("/session")
     def sign_out(request: Request) -> dict[str, object]:
         store.close(bearer_token(request.headers.get("authorization", "")) or "")
+        if on_sign_out:
+            on_sign_out()  # REQ-AUT-010: delete the token cache and the in-memory tokens
         return {}
 
     return router
