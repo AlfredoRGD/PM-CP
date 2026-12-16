@@ -46,7 +46,7 @@ notes: fusiona E3-02 y E3-03. blocked_by: analisis-sdk-mcp
 
 ### T-AUT-104 — Flujo silencioso, luego interactivo, con tiempo y cancelación
 
-status: todo
+status: done
 type: feature
 refs: REQ-AUT-004
 depends_on: T-AUT-103

@@ -63,7 +63,7 @@ note: Prettier inserted a blank line in the earlier T-UI-012 entry; entries are 
 
 commit: (this commit)
 gates: G0 ✓ G2 ✓ G3 ✓ G4 ✓ G5 ✓ (deps under ADR-0005, audit clean) G6 ✓ G7 ✓; pnpm evidence 13/13, pnpm a11y 13/13
-assumptions: prototype boards link ds/teams/*.css; the flat copies are served to them by request routing, without editing docs/prototype
+assumptions: prototype boards link ds/teams/\*.css; the flat copies are served to them by request routing, without editing docs/prototype
 refactors_deferred: none
 follow_ups: e2e/ is not in tsconfig include (typecheck only via Playwright's transpile); CI job needs a human (BLOCKED)
 glossary_added: none
@@ -80,7 +80,7 @@ glossary_added: none
 ## T-UI-015 — 2026-12-14T09:20Z — CI wiring
 
 commit: (this commit)
-gates: workflow YAML parses; job runs pnpm a11y and pnpm evidence with Playwright's Chromium and uploads docs/evidence/*.png
+gates: workflow YAML parses; job runs pnpm a11y and pnpm evidence with Playwright's Chromium and uploads docs/evidence/\*.png
 assumptions: Alfred's "si" (2026-12-14 09:16, project chat) answers the question whether the CI job may be added; the BLOCKED entry can be deleted by him as resolution
 refactors_deferred: none
 follow_ups: none
@@ -103,7 +103,7 @@ note: the contracts were written before SPEC-API-1 was approved, which G0 forbid
 assumptions: contracts are data (`Contract`) in application/ and the Vitest runner lives in src/test/ — plan.md says `describe<Port>Contract` in application, which would put Vitest in application (layer purity); same intent, different shape. Stage rule "canary from computed, rest from canary-verified" from Constitution Art. VI.
 fixed_in_scope: demo change-plan allowed applyRest without canary and on discarded plans; rule now in change-plan/domain (`canRun`). Contract checks run sequentially (they share one stateful adapter; parallel runs raced on the audit count).
 refactors_deferred: none
-follow_ups: scripts/gate_scope.sh counts co-located *.test.ts and apps/web/src/test/ toward the 300-line budget (it only excludes root tests/), unlike HARNESS §4 "excl. tests"; with BASE_REF=HEAD it reports 482. The contract does not yet check plan expiry (60 min) at apply time nor the >100-item refusal; candidates for T-API-002 golden cases.
+follow_ups: scripts/gate_scope.sh counts co-located \*.test.ts and apps/web/src/test/ toward the 300-line budget (it only excludes root tests/), unlike HARNESS §4 "excl. tests"; with BASE_REF=HEAD it reports 482. The contract does not yet check plan expiry (60 min) at apply time nor the >100-item refusal; candidates for T-API-002 golden cases.
 glossary_added: Contrato, Etapa requerida
 
 ## T-API-001 — correction — 2026-12-14T10:15Z
@@ -286,7 +286,7 @@ glossary_added: none
 
 commits: see git log (feat(sim)+feat(ado) projects reader; feat(api) projects route)
 gates: G1 ✓ G2 ✓ (178 Python tests) G3 ✓ G4 ✓ G5 ✓ G6 ✓ (sim files added by card cmsg_01HU1tDAaYatWy1GX5HZC9Lb9oEy14M7urQsydVFHXvBrB) G7 ✓ G8 ✓; reviewer: one finding (seed churn) fixed
-assumptions: GET {org}/_apis/projects shape from the official 7.1 docs; sprint, hours and Jira counterpart come from a simulator-only `x-console` property (documented in tools/sim/ado/projects.py); a source that cannot be reached is 502 `projects_unavailable`.
+assumptions: GET {org}/\_apis/projects shape from the official 7.1 docs; sprint, hours and Jira counterpart come from a simulator-only `x-console` property (documented in tools/sim/ado/projects.py); a source that cannot be reached is 502 `projects_unavailable`.
 refactors_deferred: none
 follow_ups: the reader ignores the official id/name (proj-1) in favour of x-console (cs-level): E4/E6 must compute the summary from real data; BLOCKED T-API-105 resolved by Alfred's card, awaiting his deletion.
 glossary_added: none
@@ -340,7 +340,7 @@ glossary_added: none
 
 commit: see git log (test(web): evidence and accessibility against the API)
 gates: G1 ✓ G2 ✓ G3 ✓ G4 ✓ G5 ✓ G6 ✓ (e2e under apps/web/e2e covered by the widening card) G7 ✓ G8 ✓; `pnpm smoke:api` 3/3 in Chrome (axe: no serious or critical violation on /login and /)
-assumptions: only the two routes the API serves in E2 are captured (docs/evidence/api/Login.png, Inicio.png); the e2e files are named *.api.e2e.ts and run with `pnpm smoke:api`, separate from the demo-mode `pnpm evidence`/`pnpm a11y`.
+assumptions: only the two routes the API serves in E2 are captured (docs/evidence/api/Login.png, Inicio.png); the e2e files are named \*.api.e2e.ts and run with `pnpm smoke:api`, separate from the demo-mode `pnpm evidence`/`pnpm a11y`.
 refactors_deferred: none
 follow_ups: not in CI (a workflow change is protected); the "Comprobando conexiones…" pill stays pending because access.list is not implemented yet.
 glossary_added: none
@@ -440,4 +440,13 @@ gates: G0 ✓ (stacked branch, BASE_REF=HEAD~1) G1 ✓ (collection ImportError b
 assumptions: match is exact and case-sensitive (REQ-STO-004 "only an exact alias"; AC `cs level`/`cs-levl` fail); the error lists every known alias (AC "naming the exact aliases"); input is the already loaded project dicts (REQ-STO-001 load path), no I/O here.
 refactors_deferred: none
 follow_ups: none
+glossary_added: none
+
+## T-AUT-104 — 2026-12-16 — result: done
+
+commit: see git log (feat(auth): silent then interactive acquisition with timeout)
+gates: G0 ~ (stacked branch; run individually) G1 ✓ (collection ModuleNotFoundError before code) G2 ✓ G3 ✓ G4 ✓ G5 ✓ G6 ✓ G7 ✓ G8 ✓
+assumptions: silent first, then interactive with a timeout (REQ-AUT-004); success, cancelled and timed-out are distinct outcomes (spec §5 REQ-AUT-004); the MSAL error codes `user_cancelled` and `interaction_timeout` are the double's convention (real MSAL error codes are a supposition to confirm in H-05); any other failure raises CredentialUnavailableError rather than being mapped to an outcome (port contract, credentials.py); cancellation = user closing the sign-in, no separate cancel token is specified.
+refactors_deferred: none
+follow_ups: the unrecognised-failure test was added after the code; real MSAL error codes unverified.
 glossary_added: none
