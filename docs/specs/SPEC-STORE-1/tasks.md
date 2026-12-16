@@ -184,7 +184,7 @@ notes: la propuesta es un valor; solo el almacén escribe, y solo al aceptar (T-
 
 ### T-STO-415 — Descubrimiento de Jira (E4-15)
 
-status: todo
+status: done
 type: feature
 refs: REQ-STO-013
 depends_on: T-STO-413
