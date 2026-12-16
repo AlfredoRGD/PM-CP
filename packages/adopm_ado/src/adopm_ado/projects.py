@@ -1,60 +1,38 @@
-"""Minimal Azure DevOps reader: list projects (SPEC-API-2, REQ-API-009).
+"""Azure DevOps project reader: list projects (SPEC-API-2 REQ-API-009, SPEC-STORE-1 REQ-STO-011).
 
-Reads GET {org}/_apis/projects (API 7.1). Supuesto documentado: the sprint, hours and Jira
-counterpart come from the simulator-only property `x-console`; the real aggregation is E4/E6."""
+Reads GET {org}/_apis/projects (API 7.1) through the shared transport (timeout, request id,
+token redaction) and converts each entry to a domain `Project` in `convert`."""
 
-import base64
-import json
-import urllib.error
-import urllib.request
 from collections.abc import Sequence
-from typing import Any
 
-from adopm_core.projects import JiraCounterpart, Project, ProjectsUnavailableError
+import httpx
+from adopm_core.projects import Project, ProjectsUnavailableError
 
-TIMEOUT_SECONDS = 5
-
-
-def _project(raw: dict[str, Any]) -> Project:
-    summary = raw["x-console"]
-    jira = summary["jira"]
-    return Project(
-        id=summary["id"],
-        name=summary["name"],
-        description=summary["description"],
-        organization=summary["organization"],
-        current_sprint=summary["currentSprint"],
-        capacity_hours=summary["capacityHours"],
-        estimated_hours=summary["estimatedHours"],
-        jira=JiraCounterpart(jira["name"], jira["unpairedItems"]) if jira else None,
-    )
+from adopm_ado.convert import project_from_ado
+from adopm_ado.transport import AdoTransport, AdoTransportError
 
 
 class AdoProjectReader:
     def __init__(
-        self, base_url: str, organisations: Sequence[str], token: str | None = None
+        self,
+        base_url: str,
+        organisations: Sequence[str],
+        token: str | None = None,
+        *,
+        transport: httpx.BaseTransport | None = None,
     ) -> None:
-        self._base_url = base_url.rstrip("/")
         self._organisations = tuple(organisations)
-        self._token = token
+        self._transport = AdoTransport(base_url, token, transport=transport)
 
-    def _request(self, url: str) -> urllib.request.Request:
-        request = urllib.request.Request(url)
-        if self._token is not None:
-            # Azure DevOps takes a token as HTTP Basic with an empty user name.
-            credentials = base64.b64encode(f":{self._token}".encode()).decode()
-            request.add_header("Authorization", f"Basic {credentials}")
-        return request
-
-    def _fetch(self, organisation: str) -> list[dict[str, Any]]:
-        url = f"{self._base_url}/{organisation}/_apis/projects"
+    def _fetch(self, organisation: str) -> list[dict[str, object]]:
         try:
-            with urllib.request.urlopen(self._request(url), timeout=TIMEOUT_SECONDS) as response:
-                body: dict[str, Any] = json.load(response)
-        except (urllib.error.URLError, OSError, ValueError) as error:
+            body = self._transport.get_json(f"/{organisation}/_apis/projects")
+        except AdoTransportError as error:
             raise ProjectsUnavailableError(f"projects of {organisation}: {error}") from error
-        value: list[dict[str, Any]] = body["value"]
+        value: list[dict[str, object]] = body["value"]
         return value
 
     def list_projects(self) -> tuple[Project, ...]:
-        return tuple(_project(raw) for org in self._organisations for raw in self._fetch(org))
+        return tuple(
+            project_from_ado(raw) for org in self._organisations for raw in self._fetch(org)
+        )

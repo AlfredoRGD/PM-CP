@@ -546,3 +546,12 @@ assumptions: statuses `expired` (401), `denied` (403), `offline` (connection ref
 refactors_deferred: none
 follow_ups: the check takes the Authorization header value, so each source's scheme (ADO Basic PAT, Jira) is chosen by the caller; no caller wires it yet (T-AUT-110 `access.check`).
 glossary_added: none
+
+## T-STO-412 — 2026-12-16 — result: done
+
+commit: see git log (feat(ado): conversion a modelos de dominio)
+gates: G0 ~ (stacked branch; run individually, BASE_REF=HEAD~1) G1 ✓ (collection ModuleNotFoundError before code; project conversion ImportError) G2 ✓ G3 ~ (no TS change) G4 ✓ G5 ✓ G6 ✓ G7 ✓ G8 ✓
+assumptions: models carry only the fields the readers need (id, rev, type, state, title, iteration path, assignee; iteration id, name, dates), per spec §9.2 "modelos mínimos"; the assignee is the display name whether Azure DevOps sends an identity object or the simulator a string (simulator shape is "supuesto documentado"); a missing required field raises ValueError naming it and an unknown field is dropped (REQ-STO-011 AC "ignored or reported"); `AdoProjectReader` now goes through `AdoTransport` (timeout, request id, redaction) with the same constructor plus an optional `transport=`, and still raises ProjectsUnavailableError (REQ-API-009 tests unchanged and green); T-STO-412 notes blocked_by: analisis-sdk-mcp (hypothetical overlap), executed on the orchestrator's explicit order.
+refactors_deferred: none
+follow_ups: no port yet returns WorkItem/Iteration (readers in items.py still return raw dicts; wiring belongs to the consumers, T-STO-414/418). The reader still takes the token by parameter (spec §9.5).
+glossary_added: none

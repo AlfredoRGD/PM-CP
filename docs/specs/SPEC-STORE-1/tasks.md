@@ -146,7 +146,7 @@ verify: pnpm test:py -k REQ_STO_010
 
 ### T-STO-412 — Conversión desde Azure DevOps y modelos mínimos (E4-12)
 
-status: todo
+status: done
 type: feature
 refs: REQ-STO-011
 depends_on: T-STO-406
