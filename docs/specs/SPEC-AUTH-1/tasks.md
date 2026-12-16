@@ -117,7 +117,7 @@ notes: toca pyproject.toml (script de entrada); protegido, requiere aprobación.
 
 ### T-AUT-110 — Rutas `access.list`, `access.check` y configuración
 
-status: todo
+status: done
 type: feature
 refs: REQ-AUT-012, REQ-AUT-013
 depends_on: T-AUT-108

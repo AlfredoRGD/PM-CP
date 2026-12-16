@@ -9,6 +9,8 @@ from adopm_core.projects import ProjectReader
 from fastapi import FastAPI, Request, Response
 from fastapi.responses import JSONResponse
 
+from adopm_api.connections import ConnectionSpec, ConnectionsRegistry, basic_authorization
+from adopm_api.connections_routes import connections_router
 from adopm_api.projects_routes import projects_router
 from adopm_api.reserved_routes import reserved_router
 from adopm_api.session_routes import session_router
@@ -38,15 +40,35 @@ def _ado_reader(token: str | None) -> ProjectReader:
     return AdoProjectReader(DEFAULT_ADO_URL, SEED_ORGANISATIONS, token)
 
 
+def _default_connections() -> ConnectionsRegistry:
+    catalogue = [
+        ConnectionSpec(
+            id=f"ado-{organisation}",
+            system="Azure DevOps",
+            scope=f"Organización {organisation}",
+            projects=(),
+            access_method="Token de Microsoft Entra",
+            access_detail="Sale de tu sesión",
+            permission="Lectura",
+            permission_detail="Escritura solo al aplicar un plan",
+            probe_url=f"{DEFAULT_ADO_URL}/{organisation}/_apis/projects",
+        )
+        for organisation in SEED_ORGANISATIONS
+    ]
+    return ConnectionsRegistry(catalogue, basic_authorization)
+
+
 def create_app(
     sessions: SessionStore | None = None,
     issuer_url: str = DEFAULT_ISSUER_URL,
     projects: ProjectReader | None = None,
+    connections: ConnectionsRegistry | None = None,
 ) -> FastAPI:
     app = FastAPI(title="Consola PM · API local")
     store = sessions if sessions is not None else SessionStore()
     app.include_router(session_router(store, issuer_url))
     app.include_router(projects_router(store, lambda token: projects or _ado_reader(token)))
+    app.include_router(connections_router(store, connections or _default_connections()))
     app.include_router(reserved_router())
 
     @app.middleware("http")

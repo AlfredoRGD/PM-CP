@@ -57,9 +57,10 @@ Smallest human decision that unblocks: Allow T-API-105 to extend tools/sim/ado a
 State left: branch=claude/project-thread-xuv72y last_commit=317ce1c worktree_clean=no
 
 ## BLOCKED — T-AUT-109 — 2026-12-16T16:28:07Z
+
 Condition: precondition
 Attempting: Add the adopm script entry point to packages/adopm_auth/pyproject.toml (listed in task files)
-Interpretations considered: 1) Commit it despite G5 gate_deps failing 2) Stop until a human adds type: architecture + adr: to the task or exempts [project.scripts] 
+Interpretations considered: 1) Commit it despite G5 gate_deps failing 2) Stop until a human adds type: architecture + adr: to the task or exempts [project.scripts]
 Evidence: scripts/gate_deps.sh T-AUT-109: 'dependency change without type: architecture + adr: (HARNESS G5)'; task block has type: feature, no adr:; entry point needs a pyproject.toml change; implementation preserved at /tmp/t109/0001-*.patch (11 tests green, ruff/mypy clean)
 Smallest human decision that unblocks: Add 'adr: ADR-0009' and type: architecture to T-AUT-109 (or exempt [project.scripts] in gate_deps)? (proposed default: add them)
 State left: branch=wt/w6b last_commit=c5eec9c worktree_clean=no
