@@ -108,7 +108,7 @@ verify: pnpm test:py -k REQ_STO_008
 
 ### T-STO-409 — Transporte de Jira con lista blanca (E4-09)
 
-status: todo
+status: done
 type: architecture
 adr: ADR-0010
 refs: REQ-STO-009

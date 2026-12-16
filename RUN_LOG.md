@@ -476,3 +476,12 @@ assumptions: httpx per ADR-0010 (already in the lockfile via adopm_api; only the
 refactors_deferred: none
 follow_ups: the existing AdoProjectReader still uses urllib; migrating it to AdoTransport is not in scope.
 glossary_added: none
+
+## T-STO-409 — 2026-12-16 — result: done
+
+commit: see git log (feat(jira): read-only transport with method and route allow-list)
+gates: G0 ✓ (stacked branch, BASE_REF=HEAD~1) G1 ✓ (collection ModuleNotFoundError before code) G2 ✓ G3 ~ (no TS change) G4 ✓ G5 ✓ G6 ✓ G7 ✓ G8 ✓
+assumptions: only GET is allowed and any other method, in any case, fails before sending (REQ-STO-009, Art. VII); routes are an allow-list of Jira Cloud REST v3 / Agile 1.0 paths for search, issue, status, priority, type, field and sprints (a supposition to confirm against real recordings in H-xx); a path with a host, query or `..` never matches; refusals raise PermissionError and call failures ConnectionError because a custom Exception subclass inherits `add_note` and would trip the existing REQ-PY-006 write-verb test, which was not weakened; httpx per ADR-0010; no real network, tests use httpx.MockTransport and count what is sent.
+refactors_deferred: none
+follow_ups: no credential or request id yet on the Jira transport (not asked by REQ-STO-009); T-STO-410 adds the token with redaction.
+glossary_added: none
