@@ -431,3 +431,12 @@ assumptions: temp file in the target directory, then os.replace (REQ-STO-002); a
 refactors_deferred: none
 follow_ups: none
 glossary_added: none
+
+## T-STO-404 — 2026-12-16 — result: done
+
+commit: see git log (feat(store): resolucion de proyecto por alias exacto)
+gates: G0 ✓ (stacked branch, BASE_REF=HEAD~1) G1 ✓ (collection ImportError before code) G2 ✓ G3 ~ (no TS change) G4 ✓ G5 ✓ G6 ✓ G7 ✓ G8 ✓
+assumptions: match is exact and case-sensitive (REQ-STO-004 "only an exact alias"; AC `cs level`/`cs-levl` fail); the error lists every known alias (AC "naming the exact aliases"); input is the already loaded project dicts (REQ-STO-001 load path), no I/O here.
+refactors_deferred: none
+follow_ups: none
+glossary_added: none

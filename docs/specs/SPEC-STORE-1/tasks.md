@@ -46,7 +46,7 @@ notes: repositorio temporal en las pruebas; sin tocar el repositorio del proyect
 
 ### T-STO-404 — Resolución de proyecto por alias exacto (E4-04)
 
-status: todo
+status: done
 type: feature
 refs: REQ-STO-004
 depends_on: T-STO-401
