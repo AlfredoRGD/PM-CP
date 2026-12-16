@@ -70,7 +70,7 @@ notes: risk high (Art. VI): excluida de ejecución desatendida (HARNESS §10); l
 
 ### T-AUT-106 — Credencial de Jira en llavero y PAT de reserva
 
-status: todo
+status: done
 type: feature
 refs: REQ-AUT-006, REQ-AUT-007
 depends_on: T-AUT-102
