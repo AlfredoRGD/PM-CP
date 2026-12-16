@@ -511,6 +511,7 @@ gates: G0 ✓ (stacked branch, BASE_REF=HEAD~1) G1 ✓ (collection ImportError b
 assumptions: the subset is the simulator's (REQ-SIM-003: equality conditions joined by AND on iteration path, state, type, assigned-to); spec says "states, types" in plural but the subset has equality only, so one value per filter, no IN lists; unknown filter or empty filter set is rejected before sending; a value with a quote is rejected rather than escaped (the simulator's grammar cannot express an escaped quote, and it prevents condition injection); fixed condition order so the text is deterministic; a test checks the simulator's own parser accepts the text.
 refactors_deferred: none
 follow_ups: if multi-state filters are wanted, REQ-STO-008 and SIM-003 need an IN clause first (open question for Alfred).
+
 ## T-STO-410 — 2026-12-16 — result: done
 
 commit: see git log (feat(jira): paginated search and issue read)
@@ -527,6 +528,7 @@ gates: G0 ✓ (stacked branch, BASE_REF=HEAD~1) G1 ✓ (collection ModuleNotFoun
 assumptions: statuses, priorities, issue types and fields are plain arrays and sprints are paged with `startAt`/`isLast` (simulator header, "supuesto documentado", REQ-STO-010); the board read stops on `isLast` or an empty page so it cannot loop; functions are named `read_*` to stay clear of the write-verb check (REQ-PY-006); tests use the simulator's `dispatch` in-process through httpx.MockTransport, no sockets; T-STO-411 notes blocked_by: analisis-sdk-mcp (hypothetical overlap), executed on the orchestrator's explicit order.
 refactors_deferred: none
 follow_ups: results are raw dicts until T-STO-413 converts them to domain models.
+
 ## T-AUT-107 — 2026-12-16 — result: done
 
 commit: see git log (feat(auth): cierre de sesion sin token recuperable)
