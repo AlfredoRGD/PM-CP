@@ -122,7 +122,7 @@ notes: ampliar la prueba existente de solo lectura de Jira, sin debilitarla (Art
 
 ### T-STO-410 — Búsqueda e incidencias de Jira (E4-10)
 
-status: todo
+status: done
 type: feature
 refs: REQ-STO-010
 depends_on: T-STO-409

@@ -511,4 +511,11 @@ gates: G0 ✓ (stacked branch, BASE_REF=HEAD~1) G1 ✓ (collection ImportError b
 assumptions: the subset is the simulator's (REQ-SIM-003: equality conditions joined by AND on iteration path, state, type, assigned-to); spec says "states, types" in plural but the subset has equality only, so one value per filter, no IN lists; unknown filter or empty filter set is rejected before sending; a value with a quote is rejected rather than escaped (the simulator's grammar cannot express an escaped quote, and it prevents condition injection); fixed condition order so the text is deterministic; a test checks the simulator's own parser accepts the text.
 refactors_deferred: none
 follow_ups: if multi-state filters are wanted, REQ-STO-008 and SIM-003 need an IN clause first (open question for Alfred).
+## T-STO-410 — 2026-12-16 — result: done
+
+commit: see git log (feat(jira): paginated search and issue read)
+gates: G0 ✓ (stacked branch, BASE_REF=HEAD~1) G1 ✓ (collection ModuleNotFoundError before code) G2 ✓ G3 ~ (no TS change) G4 ✓ G5 ✓ G6 ✓ G7 ✓ G8 ✓
+assumptions: search follows `nextPageToken` and stops when the token is absent or `isLast` is true (simulator header, REQ-STO-010); `search_issues` is a generator so a caller can stop early; `fields` goes as a comma list; tests drive the simulator's `dispatch` in-process through httpx.MockTransport, so no socket is opened; functions are named `search_*`/`read_*` to stay clear of the write-verb check (REQ-PY-006); the seed has seven issues, read as pages of 3, 3 and 1; T-STO-410 notes blocked_by: analisis-sdk-mcp (hypothetical overlap), executed on the orchestrator's explicit order.
+refactors_deferred: none
+follow_ups: issues are returned as raw dicts; conversion to domain models is T-STO-413. Token and request id on the Jira transport are not asked by any REQ in this task and remain open.
 glossary_added: none
