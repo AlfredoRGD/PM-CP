@@ -159,7 +159,7 @@ notes: añade ítem e iteración (spec §9.2); sustituye el lector mínimo conse
 
 ### T-STO-413 — Conversión desde Jira (E4-13)
 
-status: todo
+status: done
 type: feature
 refs: REQ-STO-011
 depends_on: T-STO-411, T-STO-412

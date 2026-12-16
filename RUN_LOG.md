@@ -555,3 +555,13 @@ assumptions: models carry only the fields the readers need (id, rev, type, state
 refactors_deferred: none
 follow_ups: no port yet returns WorkItem/Iteration (readers in items.py still return raw dicts; wiring belongs to the consumers, T-STO-414/418). The reader still takes the token by parameter (spec §9.5).
 glossary_added: none
+
+## T-STO-413 — 2026-12-16 — result: done
+
+commit: see git log (feat(jira): conversion a modelos de dominio)
+gates: G0 ~ (stacked branch; run individually, BASE_REF=HEAD~1) G1 ✓ (collection ModuleNotFoundError before code) G2 ✓ G3 ~ (no TS change) G4 ✓ G5 ✓ G6 ✓ G7 ✓ G8 ✓
+assumptions: Jira shapes are the simulator's "supuesto documentado" (REQ-STO-010): issue fields summary/status/priority/issuetype/assignee and the sprint under customfield_10020; an unknown field is dropped and a missing required one raises ValueError naming it (REQ-STO-011 AC); a status keeps its category key for later classification (JIR-002 is not applied here); T-STO-413 notes blocked_by: analisis-sdk-mcp (hypothetical overlap), executed on the orchestrator's explicit order.
+deviation: the task's files: lists only adopm_jira/convert.py, so the Jira models (JiraIssue, JiraStatus, JiraField, JiraSprint) live in adopm_jira/convert.py, not in adopm_core/models.py; moving them to core later is a surface-only refactor.
+refactors_deferred: moving the Jira models to adopm_core if another context needs them.
+follow_ups: metadata.py and search.py still return raw dicts; callers apply the converters (T-STO-415 does).
+glossary_added: none
