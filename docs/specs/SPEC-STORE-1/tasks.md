@@ -83,7 +83,7 @@ verify: pnpm test:py -k REQ_STO_006
 
 ### T-STO-407 — Límite de peticiones (E4-07)
 
-status: todo
+status: done
 type: feature
 refs: REQ-STO-007
 depends_on: T-STO-405

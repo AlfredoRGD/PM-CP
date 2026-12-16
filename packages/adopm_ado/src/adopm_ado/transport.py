@@ -1,17 +1,23 @@
-"""Azure DevOps HTTP transport (SPEC-STORE-1, REQ-STO-005, ADR-0010).
+"""Azure DevOps HTTP transport (SPEC-STORE-1, REQ-STO-005, REQ-STO-007, ADR-0010).
 
 Every request gets a timeout and an `X-Request-Id` (supuesto: any unique id is accepted by
-Azure DevOps); the token never reaches a log line or an error message."""
+Azure DevOps); the token never reaches a log line or an error message. On a 429 the transport
+waits the `Retry-After` seconds (injectable `sleep`, so tests do not wait) up to MAX_WAITS
+times, and keeps the `X-RateLimit-*` headers of the last answer."""
 
 import base64
 import logging
+import time
 import uuid
+from collections.abc import Callable
 from typing import Any
 
 import httpx
 
 DEFAULT_TIMEOUT_SECONDS = 10.0
 REDACTED = "***"
+MAX_WAITS = 5
+DEFAULT_RETRY_AFTER_SECONDS = 1.0
 logger = logging.getLogger(__name__)
 
 
@@ -27,7 +33,11 @@ class AdoTransport:
         *,
         timeout: float = DEFAULT_TIMEOUT_SECONDS,
         transport: httpx.BaseTransport | None = None,
+        sleep: Callable[[float], None] = time.sleep,
     ) -> None:
+        self._sleep = sleep
+        self.rate_limit: int | None = None
+        self.rate_limit_remaining: int | None = None
         self._secrets: tuple[str, ...] = ()
         headers: dict[str, str] = {}
         if token is not None:
@@ -44,13 +54,34 @@ class AdoTransport:
             text = text.replace(secret, REDACTED)
         return text
 
-    def get_json(self, path: str, params: dict[str, str] | None = None) -> Any:
+    def _read_limits(self, response: httpx.Response) -> None:
+        limit = response.headers.get("X-RateLimit-Limit")
+        remaining = response.headers.get("X-RateLimit-Remaining")
+        if limit is not None and remaining is not None:
+            self.rate_limit, self.rate_limit_remaining = int(limit), int(remaining)
+
+    def _send(self, method: str, path: str, **options: Any) -> Any:
         request_id = uuid.uuid4().hex
-        logger.debug("GET %s id=%s", self._redact(path), request_id)
-        try:
-            response = self._client.get(path, params=params, headers={"X-Request-Id": request_id})
-        except httpx.HTTPError as error:
-            raise AdoTransportError(self._redact(f"GET {path}: {error}")) from None
+        logger.debug("%s %s id=%s", method, self._redact(path), request_id)
+        for _ in range(MAX_WAITS + 1):
+            try:
+                response = self._client.request(
+                    method, path, headers={"X-Request-Id": request_id}, **options
+                )
+            except httpx.HTTPError as error:
+                raise AdoTransportError(self._redact(f"{method} {path}: {error}")) from None
+            self._read_limits(response)
+            if response.status_code != httpx.codes.TOO_MANY_REQUESTS:
+                break
+            wait = response.headers.get("Retry-After", DEFAULT_RETRY_AFTER_SECONDS)
+            self._sleep(float(wait))
         if response.is_error:
-            raise AdoTransportError(f"GET {self._redact(path)}: status {response.status_code}")
+            status = response.status_code
+            raise AdoTransportError(f"{method} {self._redact(path)}: status {status}")
         return response.json()
+
+    def get_json(self, path: str, params: dict[str, str] | None = None) -> Any:
+        return self._send("GET", path, params=params)
+
+    def post_json(self, path: str, body: dict[str, Any]) -> Any:
+        return self._send("POST", path, json=body)

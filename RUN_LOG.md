@@ -494,3 +494,12 @@ assumptions: batches of at most 200 ids, the simulator's limit (spec REQ-STO-006
 refactors_deferred: none
 follow_ups: AdoTransport has no `post_json` until T-STO-407; the 450-item test uses a fake answering like the simulator rather than the simulator itself (its state cannot be seeded with generated items from outside).
 glossary_added: none
+
+## T-STO-407 — 2026-12-16 — result: done
+
+commit: see git log (feat(ado): wait Retry-After on 429 and read rate limit headers)
+gates: G0 ✓ (stacked branch, BASE_REF=HEAD~1) G1 ✓ (TypeError unexpected keyword `sleep` before code) G2 ✓ G3 ~ (no TS change) G4 ✓ G5 ✓ G6 ✓ G7 ✓ G8 ✓
+assumptions: on 429 the transport waits `Retry-After` seconds (header per simulator and Azure DevOps rate-limit docs; missing header defaults to 1 s, a supposition) then retries; at most 5 waits then AdoTransportError (bound not in the spec, chosen to avoid an endless loop); `X-RateLimit-Limit`/`-Remaining` of the last answer are exposed as `rate_limit` and `rate_limit_remaining`; `sleep` is injectable so tests do not wait (task notes); `post_json` added to AdoTransport (same path as get_json, so POST also waits) to satisfy the JsonPoster protocol of T-STO-406; tests use httpx.MockTransport.
+refactors_deferred: none
+follow_ups: none
+glossary_added: none
