@@ -71,7 +71,7 @@ notes: usa httpx solo si el ADR de T-STO-401 lo acepta; si no, urllib.
 
 ### T-STO-406 — Paginación y lotes (E4-06)
 
-status: todo
+status: done
 type: feature
 refs: REQ-STO-006
 depends_on: T-STO-405

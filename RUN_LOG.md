@@ -485,3 +485,12 @@ assumptions: only GET is allowed and any other method, in any case, fails before
 refactors_deferred: none
 follow_ups: no credential or request id yet on the Jira transport (not asked by REQ-STO-009); T-STO-410 adds the token with redaction.
 glossary_added: none
+
+## T-STO-406 — 2026-12-16 — result: done
+
+commit: see git log (feat(ado): read work items in batches of 200)
+gates: G0 ✓ (stacked branch, BASE_REF=HEAD~1) G1 ✓ (collection ModuleNotFoundError before code) G2 ✓ G3 ~ (no TS change) G4 ✓ G5 ✓ G6 ✓ G7 ✓ G8 ✓
+assumptions: batches of at most 200 ids, the simulator's limit (spec REQ-STO-006, items.py of the simulator); order of ids preserved across batches; the reader depends on a one-method `post_json` protocol because T-STO-406 `files:` does not include transport.py (T-STO-407 adds `post_json` to AdoTransport); tests use a fake source, no network.
+refactors_deferred: none
+follow_ups: AdoTransport has no `post_json` until T-STO-407; the 450-item test uses a fake answering like the simulator rather than the simulator itself (its state cannot be seeded with generated items from outside).
+glossary_added: none
