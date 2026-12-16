@@ -93,7 +93,7 @@ verify: pnpm test:py -k REQ_AUT_010
 
 ### T-AUT-108 — Comprobación de conexiones y exigencia previa
 
-status: todo
+status: done
 type: feature
 refs: REQ-AUT-008, REQ-AUT-009
 depends_on: T-AUT-104, T-AUT-106

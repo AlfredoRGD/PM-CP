@@ -535,3 +535,12 @@ assumptions: sign-out clears the in-memory MSAL cache (`deserialize(None)`) and 
 refactors_deferred: none
 follow_ups: create_app (app.py) is outside files: so it does not yet pass `on_sign_out` to session_router; wiring the real cache belongs to a task that owns app.py (T-AUT-110).
 glossary_added: none
+
+## T-AUT-108 — 2026-12-16 — result: done
+
+commit: see git log (feat(auth): comprobacion de conexiones y exigencia previa)
+gates: G0 ~ (stacked branch; run individually) G1 ✓ (collection ModuleNotFoundError before code) G2 ✓ G3 ✓ G4 ✓ G5 ✓ G6 ✓ G7 ✓ G8 ✓
+assumptions: statuses `expired` (401), `denied` (403), `offline` (connection refused, URL error or timeout), `unverified` (any other answer) plus `ok` (REQ-AUT-008, spec AC); each failure carries a fixed reason that never includes the credential and a latency in ms from an injected clock; failures are forced with the ADO simulator (unknown token gives 401) and tiny SimServer routes answering 403/500, since the simulator emits 403 only on changes; a decorator calls the check before each call and raises ConnectionNotUsableError, so the operation never starts (REQ-AUT-009); stdlib urllib so no manifest changes; T-AUT-108 notes say blocked_by: analisis-sdk-mcp (hypothetical overlap, spec §11), executed on the orchestrator's explicit order; the test file is tests/py/auth/test_connection_check.py, not the may_create name test_check.py, because pytest (rootdir mode, protected config) refuses two modules with the basename test_check (tests/py/test_check.py exists).
+refactors_deferred: none
+follow_ups: the check takes the Authorization header value, so each source's scheme (ADO Basic PAT, Jira) is chosen by the caller; no caller wires it yet (T-AUT-110 `access.check`).
+glossary_added: none
