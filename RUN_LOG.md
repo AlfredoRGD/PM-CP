@@ -573,6 +573,7 @@ gates: G0 ~ (stacked branch; run individually, BASE_REF=HEAD~1) G1 ✓ (collecti
 assumptions: the report lists statuses (name and category), priorities, issue types and fields as read, in the order Jira returns them, and equals the simulator seed (REQ-STO-013 AC); it reads with the four GET listings only (verified by a test on the methods sent) so Art. VII holds; it is a value and writes nothing; sprints are not in REQ-STO-013 and are not reported; T-STO-415 notes blocked_by: analisis-sdk-mcp (hypothetical overlap), executed on the orchestrator's explicit order.
 refactors_deferred: none
 follow_ups: the report is not yet turned into a configuration proposal; that is the acceptance route (T-STO-416). A site's sprint custom-field id could be read from `fields` there.
+
 ## T-AUT-110 — 2026-12-16 — result: done
 
 commit: see git log (feat(api): rutas access.list y access.check y configuracion de conexiones)
