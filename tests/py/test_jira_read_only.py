@@ -10,6 +10,7 @@ from types import ModuleType
 
 import adopm_jira
 import pytest
+from adopm_jira.transport import ALLOWED_METHODS
 
 WRITE_VERBS = (
     "create",
@@ -70,6 +71,10 @@ def seeded(tmp_path: Path) -> Iterator[Path]:
 
 def test_REQ_PY_006_the_jira_reader_has_no_write_operation() -> None:
     assert write_operations(adopm_jira) == []
+
+
+def test_REQ_STO_009_the_jira_transport_allows_no_method_but_get() -> None:
+    assert frozenset({"GET"}) == ALLOWED_METHODS
 
 
 def test_REQ_PY_006_a_write_like_method_fails_naming_it(seeded: Path) -> None:

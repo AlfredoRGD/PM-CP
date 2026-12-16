@@ -19,6 +19,7 @@ WRONG_FIELD = {
     "pending": "manualJira.0",
     "plan": "stage",
     "audit": "rejected",
+    "connections-config": "organizations.org-a-ejemplo.clientId",
 }
 
 

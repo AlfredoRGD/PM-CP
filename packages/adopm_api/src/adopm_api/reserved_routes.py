@@ -9,8 +9,6 @@ from fastapi.responses import JSONResponse
 
 # (method, path, operationId) as in docs/api/openapi.json; a test keeps both in step.
 RESERVED_OPERATIONS = (
-    ("GET", "/connections", "access.list"),
-    ("POST", "/connections/{connectionId}/check", "access.check"),
     ("PUT", "/connections/jira/token", "access.saveJiraToken"),
     ("PUT", "/connections/{organization}/entra", "access.saveEntraIds"),
     ("GET", "/jira/matching", "jira-link.matching"),

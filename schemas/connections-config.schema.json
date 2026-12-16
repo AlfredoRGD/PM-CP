@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://consola-pm.local/schemas/connections-config.schema.json",
+  "title": "Microsoft Entra identifiers per Azure DevOps organisation (not secret)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["organizations"],
+  "properties": {
+    "organizations": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["tenantId", "clientId"],
+        "properties": {
+          "tenantId": { "$ref": "#/$defs/guid" },
+          "clientId": { "$ref": "#/$defs/guid" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "guid": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+    }
+  }
+}

@@ -6,6 +6,8 @@ export type SessionOpened = Session & { readonly sessionToken: string };
 // prettier-ignore
 export type Project = { readonly id: string; readonly name: string; readonly description: string; readonly organization: string; readonly currentSprint: string; readonly capacityHours: number; readonly estimatedHours: number; readonly jira: null | { readonly name: string; readonly unpairedItems: number } };
 // prettier-ignore
+export type Connection = { readonly id: string; readonly system: unknown; readonly scope: string; readonly projects: readonly (string)[]; readonly accessMethod: string; readonly accessDetail: string; readonly permission: string; readonly permissionDetail: string; readonly status: unknown; readonly reason?: string; readonly renewable: boolean };
+// prettier-ignore
 export const OPERATIONS = {
   'access.current': ['GET', '/session'],
   'access.signIn': ['POST', '/session'],

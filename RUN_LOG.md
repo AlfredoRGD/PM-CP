@@ -63,7 +63,7 @@ note: Prettier inserted a blank line in the earlier T-UI-012 entry; entries are 
 
 commit: (this commit)
 gates: G0 ✓ G2 ✓ G3 ✓ G4 ✓ G5 ✓ (deps under ADR-0005, audit clean) G6 ✓ G7 ✓; pnpm evidence 13/13, pnpm a11y 13/13
-assumptions: prototype boards link ds/teams/*.css; the flat copies are served to them by request routing, without editing docs/prototype
+assumptions: prototype boards link ds/teams/\*.css; the flat copies are served to them by request routing, without editing docs/prototype
 refactors_deferred: none
 follow_ups: e2e/ is not in tsconfig include (typecheck only via Playwright's transpile); CI job needs a human (BLOCKED)
 glossary_added: none
@@ -80,7 +80,7 @@ glossary_added: none
 ## T-UI-015 — 2026-12-14T09:20Z — CI wiring
 
 commit: (this commit)
-gates: workflow YAML parses; job runs pnpm a11y and pnpm evidence with Playwright's Chromium and uploads docs/evidence/*.png
+gates: workflow YAML parses; job runs pnpm a11y and pnpm evidence with Playwright's Chromium and uploads docs/evidence/\*.png
 assumptions: Alfred's "si" (2026-12-14 09:16, project chat) answers the question whether the CI job may be added; the BLOCKED entry can be deleted by him as resolution
 refactors_deferred: none
 follow_ups: none
@@ -103,7 +103,7 @@ note: the contracts were written before SPEC-API-1 was approved, which G0 forbid
 assumptions: contracts are data (`Contract`) in application/ and the Vitest runner lives in src/test/ — plan.md says `describe<Port>Contract` in application, which would put Vitest in application (layer purity); same intent, different shape. Stage rule "canary from computed, rest from canary-verified" from Constitution Art. VI.
 fixed_in_scope: demo change-plan allowed applyRest without canary and on discarded plans; rule now in change-plan/domain (`canRun`). Contract checks run sequentially (they share one stateful adapter; parallel runs raced on the audit count).
 refactors_deferred: none
-follow_ups: scripts/gate_scope.sh counts co-located *.test.ts and apps/web/src/test/ toward the 300-line budget (it only excludes root tests/), unlike HARNESS §4 "excl. tests"; with BASE_REF=HEAD it reports 482. The contract does not yet check plan expiry (60 min) at apply time nor the >100-item refusal; candidates for T-API-002 golden cases.
+follow_ups: scripts/gate_scope.sh counts co-located \*.test.ts and apps/web/src/test/ toward the 300-line budget (it only excludes root tests/), unlike HARNESS §4 "excl. tests"; with BASE_REF=HEAD it reports 482. The contract does not yet check plan expiry (60 min) at apply time nor the >100-item refusal; candidates for T-API-002 golden cases.
 glossary_added: Contrato, Etapa requerida
 
 ## T-API-001 — correction — 2026-12-14T10:15Z
@@ -286,7 +286,7 @@ glossary_added: none
 
 commits: see git log (feat(sim)+feat(ado) projects reader; feat(api) projects route)
 gates: G1 ✓ G2 ✓ (178 Python tests) G3 ✓ G4 ✓ G5 ✓ G6 ✓ (sim files added by card cmsg_01HU1tDAaYatWy1GX5HZC9Lb9oEy14M7urQsydVFHXvBrB) G7 ✓ G8 ✓; reviewer: one finding (seed churn) fixed
-assumptions: GET {org}/_apis/projects shape from the official 7.1 docs; sprint, hours and Jira counterpart come from a simulator-only `x-console` property (documented in tools/sim/ado/projects.py); a source that cannot be reached is 502 `projects_unavailable`.
+assumptions: GET {org}/\_apis/projects shape from the official 7.1 docs; sprint, hours and Jira counterpart come from a simulator-only `x-console` property (documented in tools/sim/ado/projects.py); a source that cannot be reached is 502 `projects_unavailable`.
 refactors_deferred: none
 follow_ups: the reader ignores the official id/name (proj-1) in favour of x-console (cs-level): E4/E6 must compute the summary from real data; BLOCKED T-API-105 resolved by Alfred's card, awaiting his deletion.
 glossary_added: none
@@ -340,7 +340,7 @@ glossary_added: none
 
 commit: see git log (test(web): evidence and accessibility against the API)
 gates: G1 ✓ G2 ✓ G3 ✓ G4 ✓ G5 ✓ G6 ✓ (e2e under apps/web/e2e covered by the widening card) G7 ✓ G8 ✓; `pnpm smoke:api` 3/3 in Chrome (axe: no serious or critical violation on /login and /)
-assumptions: only the two routes the API serves in E2 are captured (docs/evidence/api/Login.png, Inicio.png); the e2e files are named *.api.e2e.ts and run with `pnpm smoke:api`, separate from the demo-mode `pnpm evidence`/`pnpm a11y`.
+assumptions: only the two routes the API serves in E2 are captured (docs/evidence/api/Login.png, Inicio.png); the e2e files are named \*.api.e2e.ts and run with `pnpm smoke:api`, separate from the demo-mode `pnpm evidence`/`pnpm a11y`.
 refactors_deferred: none
 follow_ups: not in CI (a workflow change is protected); the "Comprobando conexiones…" pill stays pending because access.list is not implemented yet.
 glossary_added: none
@@ -362,3 +362,234 @@ assumptions: JSON instead of YAML (spec §8); capture not checked, board cited (
 refactors_deferred: none
 follow_ups: four tasks landed in one commit (tests share a file); `pnpm check:py` not run here (no uv).
 glossary_added: Estado funcional, Registro de validaciones, Mapa de estado
+
+## T-AUT-101 — 2026-12-14 → 2026-12-14 — result: done
+
+commit: see git log (feat(auth): esqueleto adopm_auth y puerto de credenciales)
+gates: G0 ✓ G1 ✓ (3 tests red, ModuleNotFoundError) G2 ✓ G3 ✓ (import-linter 7 kept) G4 ✓ G5 ✓ G6 ✓ G7 ✓ G8 ✓
+assumptions: port `CredentialProvider` lives in adopm_core/credentials.py, no dependencies (plan line 9); adopm_auth implements it and only imports adopm_core (ADR-0009); no real credentials or network (Art. VIII, REQ-AUT-001 criterion uses doubles).
+refactors_deferred: none
+follow_ups: tests/py/test_workspace.py package list extended to seven (outside files:, required by the new package); adopm_auth not added to coverage source because test_check pins it to six packages; mypy_path extended.
+
+## T-STO-401 — 2026-12-14 → 2026-12-14 — result: done
+
+commit: see git log (feat(store): validated config load)
+gates: G0 ✓ G1 ✓ G2 ✓ G3 ✓ G4 ✓ G5 ✓ G6 ✓ G7 ✓ G8 ✓
+assumptions: schema validation per spec §4 REQ-STO-001; directory by parameter (spec §10, task notes); manifest change authorised by ADR-0010 (accepted); jsonschema/pyyaml already locked as dev deps, no new package in uv.lock; ADR-0007 absent from this tree, not needed.
+refactors_deferred: none
+follow_ups: ADR-0010 file listed in task files: but unchanged; SCHEMAS_DIR default assumes repo layout.
+glossary_added: none
+
+## T-WRI-002 — 2026-12-14 → 2026-12-14 — result: done
+
+commit: see git log (feat(core): pasos patch_field y add_relation)
+gates: G0 ✓ G1 ✓ (10 failed on collection before code) G2 ✓ (`pnpm check:py`, coverage 100 %) G3 ~ (no TS change) G4 ✓ (ruff, mypy --strict, eslint, no-suppress) G5 ✓ (secrets) G6 ✓ G7 ✓ G8 ✓
+assumptions: five kinds, invalid step refused at construction (spec REQ-WRI-001, AC §5); minimal types in `adopm_core/rail_steps.py` (spec §9.2); `patch_field` carries before/after/revision as in plan.schema.json changes; a relation to itself is invalid (judgement, no spec line).
+refactors_deferred: none
+follow_ups: scripts/gates.sh G0 needs branch/clean tree; ran on wt/wri with gates run individually.
+glossary_added: none (Paso already defined in spec §3; to be appended with the glossary task)
+
+## T-WRI-003 — 2026-12-14 → 2026-12-14 — result: done
+
+commit: see git log (feat(core): pasos create_item, create_iteration y set_capacity)
+gates: G0 ✓ G1 ✓ (collection ImportError before code) G2 ✓ (`pnpm check:py`, 231 passed, coverage 100 %) G3 ~ (no TS change) G4 ✓ G5 ✓ G6 ✓ G7 ✓ G8 ✓
+assumptions: five kinds exactly (REQ-WRI-001); minimal types (spec §9.2); parent by id only (HARNESS §5 DDD); ISO dates and finish >= start, hours_per_day 0..24 are judgements (no spec line).
+refactors_deferred: none
+follow_ups: none
+glossary_added: none
+
+## T-AUT-101, T-STO-401 — 2026-12-14 — result: done (G5 fix)
+
+commit: see git log
+gates: G5 ✓ after adding `adr:` to both task blocks and accepting the `tests/py/test_workspace.py` change (seven packages), both authorised by Alfred's card cmsg_01HU1tDAaYatWy1GX5HZC9Lb2kMkWwP9rMjRyvA3cdUCEi
+assumptions: none new
+refactors_deferred: none
+follow_ups: T-STO-401 untested branches (empty YAML, missing schema/file, `(root)` label, custom schemas arg); SCHEMAS_DIR uses parents[4]; gate_scope.sh/gates.sh assume origin/main and task/<ID> branches
+glossary_added: none
+
+## T-AUT-102 — 2026-12-16 — result: done
+
+commit: see git log (feat(auth): proveedor demo y selección por configuración)
+gates: G0 ~ (stacked branch; run individually) G1 ✓ (tests import adopm_auth.demo/selection, absent before code) G2 ✓ (`pnpm check:py`, coverage 100 %) G3 ✓ (lint-imports 7 kept) G4 ✓ G5 ✓ (secrets; no manifest or lockfile change) G6 ✓ G7 ✓ G8 ✓
+assumptions: one port, `demo`/`real` selected by configuration and both work in the API (REQ-AUT-001, spec §5); the demo provider reuses the simulator issuer over HTTP without importing `tools/` (plan); stdlib urllib used so adopm_auth gains no dependency (httpx would change the manifest); `real` is injected, since its implementation is T-AUT-103/104; demo token lifetime 1 h is a judgement (issuer sends no expiry).
+refactors_deferred: none
+follow_ups: create_app (app.py) is outside files: so it does not yet pass `credentials` to session_router, it defaults to demo; adopm_api imports adopm_auth without declaring it in its pyproject (same as adopm_ado today); the manifest change needs Alfred.
+glossary_added: none
+
+## T-AUT-103 — 2026-12-16 — result: done
+
+commit: see git log (feat(auth): caché de tokens cifrada y cliente de Entra por directorio)
+gates: G0 ~ (stacked branch; run individually) G1 ✓ (tests import modules absent before code) G2 ✓ (`pnpm check:py`) G3 ✓ (lint-imports) G4 ✓ (mypy --strict, ruff, no-suppress) G5 ✓ (secrets; no manifest or lockfile change) G6 ✓ G7 ✓ G8 ✓
+assumptions: persistence is replaceable and no token is written in clear text (REQ-AUT-002, spec §5); one client per directory, one shared cache (REQ-AUT-003); Fernet (cryptography, already installed through msal) encrypts the file persistence, key supplied by the caller (keychain wiring belongs to T-AUT-106); client built by an injected factory so tests use doubles and never touch the network (Art. VIII); T-AUT-103 notes say blocked_by: analisis-sdk-mcp (hypothetical overlap, spec §11), executed on the orchestrator's explicit order.
+refactors_deferred: none
+follow_ups: msal and msal-extensions ship no types and the mypy config is protected, so they load dynamically in `adopm_auth/msal_api.py` typed as Any; a `[[tool.mypy.overrides]] ignore_missing_imports` would remove that (needs ADR/human); `cryptography` is imported directly but not declared in adopm_auth.
+
+## T-STO-402 — 2026-12-16 — result: done
+
+commit: see git log (feat(store): escritura atomica)
+gates: G0 ✓ (stacked branch, BASE_REF=HEAD~1) G1 ✓ (collection ImportError before code) G2 ✓ G3 ~ (no TS change) G4 ✓ G5 ✓ G6 ✓ G7 ✓ G8 ✓
+assumptions: temp file in the target directory, then os.replace (REQ-STO-002); a cut is simulated by failing os.replace (spec AC REQ-STO-002); temp removed on failure so no temporary file is read as configuration.
+refactors_deferred: none
+follow_ups: none
+glossary_added: none
+
+## T-STO-404 — 2026-12-16 — result: done
+
+commit: see git log (feat(store): resolucion de proyecto por alias exacto)
+gates: G0 ✓ (stacked branch, BASE_REF=HEAD~1) G1 ✓ (collection ImportError before code) G2 ✓ G3 ~ (no TS change) G4 ✓ G5 ✓ G6 ✓ G7 ✓ G8 ✓
+assumptions: match is exact and case-sensitive (REQ-STO-004 "only an exact alias"; AC `cs level`/`cs-levl` fail); the error lists every known alias (AC "naming the exact aliases"); input is the already loaded project dicts (REQ-STO-001 load path), no I/O here.
+refactors_deferred: none
+follow_ups: none
+glossary_added: none
+
+## T-AUT-104 — 2026-12-16 — result: done
+
+commit: see git log (feat(auth): silent then interactive acquisition with timeout)
+gates: G0 ~ (stacked branch; run individually) G1 ✓ (collection ModuleNotFoundError before code) G2 ✓ G3 ✓ G4 ✓ G5 ✓ G6 ✓ G7 ✓ G8 ✓
+assumptions: silent first, then interactive with a timeout (REQ-AUT-004); success, cancelled and timed-out are distinct outcomes (spec §5 REQ-AUT-004); the MSAL error codes `user_cancelled` and `interaction_timeout` are the double's convention (real MSAL error codes are a supposition to confirm in H-05); any other failure raises CredentialUnavailableError rather than being mapped to an outcome (port contract, credentials.py); cancellation = user closing the sign-in, no separate cancel token is specified.
+refactors_deferred: none
+follow_ups: the unrecognised-failure test was added after the code; real MSAL error codes unverified.
+glossary_added: none
+
+## T-AUT-106 — 2026-12-16 — result: done
+
+commit: see git log (feat(auth): Jira credential in the keychain and PAT fallback)
+gates: G0 ~ (stacked branch; run individually) G1 ✓ (collection ModuleNotFoundError before code) G2 ✓ G3 ✓ G4 ✓ G5 ✓ G6 ✓ G7 ✓ G8 ✓
+assumptions: credential and expiry stored together as one keychain secret, not in a file (plan "Llavero"); present, absent and expired are three distinct results and an expired credential exposes no token (REQ-AUT-006, spec §5); the PAT lives in the same keychain under `pat:<organisation>` and the organisation mode (`demo`/`real`/`pat`) picks the provider (REQ-AUT-007, spec §5); an unavailable or expired PAT raises CredentialUnavailableError (port, credentials.py); clock injected so tests are deterministic.
+refactors_deferred: none
+follow_ups: no production code yet wires the real `keyring` module or reads the organisation modes from configuration (E3 later tasks); the Jira credential name is `jira`, chosen here.
+
+## T-STO-403 — 2026-12-16 — result: done
+
+commit: see git log (feat(store): historial de configuracion con git)
+gates: G0 ✓ (stacked branch, BASE_REF=HEAD~1) G1 ✓ (collection ImportError before code) G2 ✓ G3 ~ (no TS change) G4 ✓ G5 ✓ G6 ✓ G7 ✓ G8 ✓
+assumptions: one save = one commit with subject "<ISO date> <reason>" (REQ-STO-003); the date is passed in, not read from the clock, so the domain stays testable; fixed git identity via `-c` so it does not depend on user config; tests use a temporary repository, never the project's.
+refactors_deferred: none
+follow_ups: none
+glossary_added: none
+
+## T-STO-405 — 2026-12-16 — result: done
+
+commit: see git log (feat(ado): HTTP transport with timeout, request id and redaction)
+gates: G0 ✓ (stacked branch, BASE_REF=HEAD~1) G1 ✓ (collection ModuleNotFoundError before code) G2 ✓ G3 ~ (no TS change) G4 ✓ G5 ✓ G6 ✓ G7 ✓ G8 ✓
+assumptions: httpx per ADR-0010 (already in the lockfile via adopm_api; only the adopm_ado manifest changes); timeout and `X-Request-Id` (unique per request; header name is a supposition to confirm in H-xx) on every request (REQ-STO-005); the token (and its Basic form) is replaced by *** in own log lines and error messages; a token must never be placed in a URL, so httpx's own URL log line is not filtered; no real network, tests use httpx.MockTransport.
+refactors_deferred: none
+follow_ups: the existing AdoProjectReader still uses urllib; migrating it to AdoTransport is not in scope.
+glossary_added: none
+
+## T-STO-409 — 2026-12-16 — result: done
+
+commit: see git log (feat(jira): read-only transport with method and route allow-list)
+gates: G0 ✓ (stacked branch, BASE_REF=HEAD~1) G1 ✓ (collection ModuleNotFoundError before code) G2 ✓ G3 ~ (no TS change) G4 ✓ G5 ✓ G6 ✓ G7 ✓ G8 ✓
+assumptions: only GET is allowed and any other method, in any case, fails before sending (REQ-STO-009, Art. VII); routes are an allow-list of Jira Cloud REST v3 / Agile 1.0 paths for search, issue, status, priority, type, field and sprints (a supposition to confirm against real recordings in H-xx); a path with a host, query or `..` never matches; refusals raise PermissionError and call failures ConnectionError because a custom Exception subclass inherits `add_note` and would trip the existing REQ-PY-006 write-verb test, which was not weakened; httpx per ADR-0010; no real network, tests use httpx.MockTransport and count what is sent.
+refactors_deferred: none
+follow_ups: no credential or request id yet on the Jira transport (not asked by REQ-STO-009); T-STO-410 adds the token with redaction.
+glossary_added: none
+
+## T-STO-406 — 2026-12-16 — result: done
+
+commit: see git log (feat(ado): read work items in batches of 200)
+gates: G0 ✓ (stacked branch, BASE_REF=HEAD~1) G1 ✓ (collection ModuleNotFoundError before code) G2 ✓ G3 ~ (no TS change) G4 ✓ G5 ✓ G6 ✓ G7 ✓ G8 ✓
+assumptions: batches of at most 200 ids, the simulator's limit (spec REQ-STO-006, items.py of the simulator); order of ids preserved across batches; the reader depends on a one-method `post_json` protocol because T-STO-406 `files:` does not include transport.py (T-STO-407 adds `post_json` to AdoTransport); tests use a fake source, no network.
+refactors_deferred: none
+follow_ups: AdoTransport has no `post_json` until T-STO-407; the 450-item test uses a fake answering like the simulator rather than the simulator itself (its state cannot be seeded with generated items from outside).
+glossary_added: none
+
+## T-STO-407 — 2026-12-16 — result: done
+
+commit: see git log (feat(ado): wait Retry-After on 429 and read rate limit headers)
+gates: G0 ✓ (stacked branch, BASE_REF=HEAD~1) G1 ✓ (TypeError unexpected keyword `sleep` before code) G2 ✓ G3 ~ (no TS change) G4 ✓ G5 ✓ G6 ✓ G7 ✓ G8 ✓
+assumptions: on 429 the transport waits `Retry-After` seconds (header per simulator and Azure DevOps rate-limit docs; missing header defaults to 1 s, a supposition) then retries; at most 5 waits then AdoTransportError (bound not in the spec, chosen to avoid an endless loop); `X-RateLimit-Limit`/`-Remaining` of the last answer are exposed as `rate_limit` and `rate_limit_remaining`; `sleep` is injectable so tests do not wait (task notes); `post_json` added to AdoTransport (same path as get_json, so POST also waits) to satisfy the JsonPoster protocol of T-STO-406; tests use httpx.MockTransport.
+refactors_deferred: none
+follow_ups: none
+glossary_added: none
+
+## T-STO-408 — 2026-12-16 — result: done
+
+commit: see git log (feat(ado): build WIQL text for the supported subset)
+gates: G0 ✓ (stacked branch, BASE_REF=HEAD~1) G1 ✓ (collection ImportError before code) G2 ✓ G3 ~ (no TS change) G4 ✓ G5 ✓ G6 ✓ G7 ✓ G8 ✓
+assumptions: the subset is the simulator's (REQ-SIM-003: equality conditions joined by AND on iteration path, state, type, assigned-to); spec says "states, types" in plural but the subset has equality only, so one value per filter, no IN lists; unknown filter or empty filter set is rejected before sending; a value with a quote is rejected rather than escaped (the simulator's grammar cannot express an escaped quote, and it prevents condition injection); fixed condition order so the text is deterministic; a test checks the simulator's own parser accepts the text.
+refactors_deferred: none
+follow_ups: if multi-state filters are wanted, REQ-STO-008 and SIM-003 need an IN clause first (open question for Alfred).
+
+## T-STO-410 — 2026-12-16 — result: done
+
+commit: see git log (feat(jira): paginated search and issue read)
+gates: G0 ✓ (stacked branch, BASE_REF=HEAD~1) G1 ✓ (collection ModuleNotFoundError before code) G2 ✓ G3 ~ (no TS change) G4 ✓ G5 ✓ G6 ✓ G7 ✓ G8 ✓
+assumptions: search follows `nextPageToken` and stops when the token is absent or `isLast` is true (simulator header, REQ-STO-010); `search_issues` is a generator so a caller can stop early; `fields` goes as a comma list; tests drive the simulator's `dispatch` in-process through httpx.MockTransport, so no socket is opened; functions are named `search_*`/`read_*` to stay clear of the write-verb check (REQ-PY-006); the seed has seven issues, read as pages of 3, 3 and 1; T-STO-410 notes blocked_by: analisis-sdk-mcp (hypothetical overlap), executed on the orchestrator's explicit order.
+refactors_deferred: none
+follow_ups: issues are returned as raw dicts; conversion to domain models is T-STO-413. Token and request id on the Jira transport are not asked by any REQ in this task and remain open.
+glossary_added: none
+
+## T-STO-411 — 2026-12-16 — result: done
+
+commit: see git log (feat(jira): metadata reads)
+gates: G0 ✓ (stacked branch, BASE_REF=HEAD~1) G1 ✓ (collection ModuleNotFoundError before code) G2 ✓ G3 ~ (no TS change) G4 ✓ G5 ✓ G6 ✓ G7 ✓ G8 ✓
+assumptions: statuses, priorities, issue types and fields are plain arrays and sprints are paged with `startAt`/`isLast` (simulator header, "supuesto documentado", REQ-STO-010); the board read stops on `isLast` or an empty page so it cannot loop; functions are named `read_*` to stay clear of the write-verb check (REQ-PY-006); tests use the simulator's `dispatch` in-process through httpx.MockTransport, no sockets; T-STO-411 notes blocked_by: analisis-sdk-mcp (hypothetical overlap), executed on the orchestrator's explicit order.
+refactors_deferred: none
+follow_ups: results are raw dicts until T-STO-413 converts them to domain models.
+
+## T-AUT-107 — 2026-12-16 — result: done
+
+commit: see git log (feat(auth): cierre de sesion sin token recuperable)
+gates: G0 ~ (stacked branch; run individually) G1 ✓ (collection ModuleNotFoundError before code; API test TypeError on the missing hook) G2 ✓ G3 ✓ G4 ✓ G5 ✓ G6 ✓ G7 ✓ G8 ✓
+assumptions: sign-out clears the in-memory MSAL cache (`deserialize(None)`) and erases the persistence (cache file or memory), so nothing recoverable remains (REQ-AUT-010, spec §5); the API sign-out calls an injected hook after closing the session, so adopm_api does not build the cache itself; Jira keychain credentials are saved by the user on purpose and are not touched (spec scopes REQ-AUT-010 to cache and in-memory tokens); T-AUT-107 has no blocked_by note, T-AUT-108 does (see its entry).
+refactors_deferred: none
+follow_ups: create_app (app.py) is outside files: so it does not yet pass `on_sign_out` to session_router; wiring the real cache belongs to a task that owns app.py (T-AUT-110).
+glossary_added: none
+
+## T-AUT-108 — 2026-12-16 — result: done
+
+commit: see git log (feat(auth): comprobacion de conexiones y exigencia previa)
+gates: G0 ~ (stacked branch; run individually) G1 ✓ (collection ModuleNotFoundError before code) G2 ✓ G3 ✓ G4 ✓ G5 ✓ G6 ✓ G7 ✓ G8 ✓
+assumptions: statuses `expired` (401), `denied` (403), `offline` (connection refused, URL error or timeout), `unverified` (any other answer) plus `ok` (REQ-AUT-008, spec AC); each failure carries a fixed reason that never includes the credential and a latency in ms from an injected clock; failures are forced with the ADO simulator (unknown token gives 401) and tiny SimServer routes answering 403/500, since the simulator emits 403 only on changes; a decorator calls the check before each call and raises ConnectionNotUsableError, so the operation never starts (REQ-AUT-009); stdlib urllib so no manifest changes; T-AUT-108 notes say blocked_by: analisis-sdk-mcp (hypothetical overlap, spec §11), executed on the orchestrator's explicit order; the test file is tests/py/auth/test_connection_check.py, not the may_create name test_check.py, because pytest (rootdir mode, protected config) refuses two modules with the basename test_check (tests/py/test_check.py exists).
+refactors_deferred: none
+follow_ups: the check takes the Authorization header value, so each source's scheme (ADO Basic PAT, Jira) is chosen by the caller; no caller wires it yet (T-AUT-110 `access.check`).
+glossary_added: none
+
+## T-STO-412 — 2026-12-16 — result: done
+
+commit: see git log (feat(ado): conversion a modelos de dominio)
+gates: G0 ~ (stacked branch; run individually, BASE_REF=HEAD~1) G1 ✓ (collection ModuleNotFoundError before code; project conversion ImportError) G2 ✓ G3 ~ (no TS change) G4 ✓ G5 ✓ G6 ✓ G7 ✓ G8 ✓
+assumptions: models carry only the fields the readers need (id, rev, type, state, title, iteration path, assignee; iteration id, name, dates), per spec §9.2 "modelos mínimos"; the assignee is the display name whether Azure DevOps sends an identity object or the simulator a string (simulator shape is "supuesto documentado"); a missing required field raises ValueError naming it and an unknown field is dropped (REQ-STO-011 AC "ignored or reported"); `AdoProjectReader` now goes through `AdoTransport` (timeout, request id, redaction) with the same constructor plus an optional `transport=`, and still raises ProjectsUnavailableError (REQ-API-009 tests unchanged and green); T-STO-412 notes blocked_by: analisis-sdk-mcp (hypothetical overlap), executed on the orchestrator's explicit order.
+refactors_deferred: none
+follow_ups: no port yet returns WorkItem/Iteration (readers in items.py still return raw dicts; wiring belongs to the consumers, T-STO-414/418). The reader still takes the token by parameter (spec §9.5).
+glossary_added: none
+
+## T-STO-413 — 2026-12-16 — result: done
+
+commit: see git log (feat(jira): conversion a modelos de dominio)
+gates: G0 ~ (stacked branch; run individually, BASE_REF=HEAD~1) G1 ✓ (collection ModuleNotFoundError before code) G2 ✓ G3 ~ (no TS change) G4 ✓ G5 ✓ G6 ✓ G7 ✓ G8 ✓
+assumptions: Jira shapes are the simulator's "supuesto documentado" (REQ-STO-010): issue fields summary/status/priority/issuetype/assignee and the sprint under customfield_10020; an unknown field is dropped and a missing required one raises ValueError naming it (REQ-STO-011 AC); a status keeps its category key for later classification (JIR-002 is not applied here); T-STO-413 notes blocked_by: analisis-sdk-mcp (hypothetical overlap), executed on the orchestrator's explicit order.
+deviation: the task's files: lists only adopm_jira/convert.py, so the Jira models (JiraIssue, JiraStatus, JiraField, JiraSprint) live in adopm_jira/convert.py, not in adopm_core/models.py; moving them to core later is a surface-only refactor.
+refactors_deferred: moving the Jira models to adopm_core if another context needs them.
+follow_ups: metadata.py and search.py still return raw dicts; callers apply the converters (T-STO-415 does).
+glossary_added: none
+
+## T-STO-415 — 2026-12-16 — result: done
+
+commit: see git log (feat(jira): descubrimiento de Jira)
+gates: G0 ~ (stacked branch; run individually, BASE_REF=HEAD~1) G1 ✓ (collection ModuleNotFoundError before code) G2 ✓ G3 ~ (no TS change) G4 ✓ G5 ✓ G6 ✓ G7 ✓ G8 ✓
+assumptions: the report lists statuses (name and category), priorities, issue types and fields as read, in the order Jira returns them, and equals the simulator seed (REQ-STO-013 AC); it reads with the four GET listings only (verified by a test on the methods sent) so Art. VII holds; it is a value and writes nothing; sprints are not in REQ-STO-013 and are not reported; T-STO-415 notes blocked_by: analisis-sdk-mcp (hypothetical overlap), executed on the orchestrator's explicit order.
+refactors_deferred: none
+follow_ups: the report is not yet turned into a configuration proposal; that is the acceptance route (T-STO-416). A site's sprint custom-field id could be read from `fields` there.
+
+## T-AUT-110 — 2026-12-16 — result: done
+
+commit: see git log (feat(api): rutas access.list y access.check y configuracion de conexiones)
+gates: G0 ~ (stacked branch; run individually) G1 ✓ (ModuleNotFoundError adopm_api.connections / connections_config; contract KeyError 'content' before the schema was added) G2 ✓ G3 ✓ G4 ✓ G5 ✓ G6 ✗ (gate_scope: out of scope docs/status/estado.html, a generated page that `pnpm check` requires to be regenerated after the OpenAPI change; not in the task files, left for a human decision) G7 ✓ G8 ✓
+assumptions: `access.list` answers the last known status per connection (initially `unverified`) without network; `access.check` probes the source's URL with the session's source token (Basic, empty user, as the ADO reader) through adopm_auth.check and remembers the answer; check OK maps to `connected`; unknown id gives 404 (REQ-AUT-012, spec AC); no credential gives `unverified` with a fixed reason; Connection schema = the console's `Connection` type (apps/web/src/access/domain/connection.ts); default catalogue = the two seeded simulator organisations (Jira is not in the default catalogue yet: it needs the keychain credential, T-AUT-111). REQ-AUT-013 (building blocks): `save_jira_token` writes to the keychain only with a 365-day expiry (supuesto: the port gives none) and returns only `savedAt`; `save_entra_ids` validates GUIDs and writes `organizations.<org>.{tenantId,clientId}` to a JSON file validated against schemas/connections-config.schema.json (new, with valid/invalid examples).
+deviations: (1) the routes `access.saveJiraToken` and `access.saveEntraIds` are T-AUT-111, so REQ-AUT-013 is covered here at function level (tests/py/api/test_connections_config.py) and not through HTTP; they remain reserved (501). (2) tests/py/test_schemas.py (outside `files:`) got one line, because its kinds-equals-WRONG_FIELD assertion fails for any new schema. (3) the path of the config file is a parameter; no default location is wired yet. (4) generated client regenerated with `pnpm api:client` (types.generated.ts +2 lines). (5) Jira connection in the live app not listed until T-AUT-111.
+refactors_deferred: none
+follow_ups: adopm_auth is not in [tool.coverage.run] source; the frontend `httpAccess.ts` already matches the paths, no change needed.
+glossary_added: none
+
+## T-AUT-109 — 2026-12-16 — result: done
+
+commit: see git log (feat(auth): ordenes adopm auth status login logout)
+gates: G0 ~ (stacked branch; run individually) G1 ✓ (collection ModuleNotFoundError adopm_auth.cli before code) G2 ✓ G3 ✓ G4 ✓ G5 ✓ G6 ✓ G7 ✓ G8 ✓
+assumptions: `status` prints «sesión iniciada»/«sin sesión» (cache holds an access token; exit 0/1) plus `jira: present|absent|expired` from the keychain; `login` acquires through the injected provider and prints only success or «no se pudo iniciar sesión» (exit 1); `logout` calls sign_out (REQ-AUT-010); tests inject doubles via AuthServices and assert no token marker in stdout/stderr (REQ-AUT-011). Entry point `adopm = "adopm_auth.cli:run"` added to packages/adopm_auth/pyproject.toml (the `pyproject.toml` of the task files; root pyproject.toml untouched, no new dependency, uv.lock unchanged).
+deviations: `run()` wires the DEMO provider (simulator issuer 127.0.0.1:8103, scope "ado") with an encrypted cache file in ~/.consola-pm and its Fernet key in the OS keychain; real Entra login needs tenant/client configuration that arrives with T-AUT-110 (connections config) and H-05, so it is not wired here. `run()` is not unit-tested (needs an OS keychain; fails with NoKeyringError in this container).
+refactors_deferred: none
+follow_ups: adopm_auth is not in [tool.coverage.run] source (protected-style config, not touched).
+glossary_added: none

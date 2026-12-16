@@ -10,6 +10,7 @@ dependencies = [
   "adopm-jira",
   "adopm-rail",
   "adopm-api",
+  "adopm-auth",
 ]
 
 [tool.uv]
@@ -25,6 +26,7 @@ adopm-ado = { workspace = true }
 adopm-jira = { workspace = true }
 adopm-rail = { workspace = true }
 adopm-api = { workspace = true }
+adopm-auth = { workspace = true }
 
 [dependency-groups]
 dev = ["pytest>=9", "pytest-cov>=7", "ruff>=0.14", "mypy>=1.18", "import-linter>=2.5", "jsonschema>=4.25", "pyyaml>=6", "types-pyyaml>=6", "types-jsonschema>=4"]
@@ -49,7 +51,7 @@ max-complexity = 10
 strict = true
 python_version = "3.13"
 files = ["packages", "tests/py", "tools"]
-mypy_path = ["packages/adopm_core/src", "packages/adopm_store/src", "packages/adopm_ado/src", "packages/adopm_jira/src", "packages/adopm_rail/src", "packages/adopm_api/src"]
+mypy_path = ["packages/adopm_core/src", "packages/adopm_store/src", "packages/adopm_ado/src", "packages/adopm_jira/src", "packages/adopm_rail/src", "packages/adopm_api/src", "packages/adopm_auth/src"]
 explicit_package_bases = true
 
 [tool.pytest.ini_options]

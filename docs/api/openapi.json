@@ -56,7 +56,17 @@
         "operationId": "access.list",
         "responses": {
           "200": {
-            "description": "OK"
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Connection"
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -66,7 +76,17 @@
         "operationId": "access.check",
         "responses": {
           "200": {
-            "description": "OK"
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Connection"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Conexión desconocida"
           }
         }
       }
@@ -410,6 +430,67 @@
                 }
               }
             ]
+          }
+        }
+      },
+      "Connection": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "system",
+          "scope",
+          "projects",
+          "accessMethod",
+          "accessDetail",
+          "permission",
+          "permissionDetail",
+          "status",
+          "renewable"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "system": {
+            "enum": ["Azure DevOps", "Jira"]
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          },
+          "projects": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "accessMethod": {
+            "type": "string",
+            "minLength": 1
+          },
+          "accessDetail": {
+            "type": "string",
+            "minLength": 1
+          },
+          "permission": {
+            "type": "string",
+            "minLength": 1
+          },
+          "permissionDetail": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": ["connected", "unverified", "expired", "denied", "offline"]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "renewable": {
+            "type": "boolean"
           }
         }
       }

@@ -1,0 +1,16 @@
+[project]
+name = "adopm-auth"
+version = "0.1.0"
+description = "Proveedores de credenciales: demo y Entra real"
+requires-python = ">=3.13"
+dependencies = ["adopm-core", "msal", "msal-extensions", "keyring"]
+
+[project.scripts]
+adopm = "adopm_auth.cli:run"
+
+[tool.uv.sources]
+adopm-core = { workspace = true }
+
+[build-system]
+requires = ["uv_build>=0.11,<0.12"]
+build-backend = "uv_build"

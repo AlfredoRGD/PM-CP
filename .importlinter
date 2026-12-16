@@ -7,6 +7,7 @@ root_packages =
     adopm_jira
     adopm_rail
     adopm_api
+    adopm_auth
     tools
 
 [importlinter:contract:core-is-pure]
@@ -19,6 +20,7 @@ forbidden_modules =
     adopm_jira
     adopm_rail
     adopm_api
+    adopm_auth
 
 [importlinter:contract:store-only-core]
 name = adopm_store imports only adopm_core
@@ -29,6 +31,7 @@ forbidden_modules =
     adopm_jira
     adopm_rail
     adopm_api
+    adopm_auth
 
 [importlinter:contract:ado-only-core]
 name = adopm_ado imports only adopm_core
@@ -39,6 +42,7 @@ forbidden_modules =
     adopm_jira
     adopm_rail
     adopm_api
+    adopm_auth
 
 [importlinter:contract:jira-only-core]
 name = adopm_jira imports only adopm_core
@@ -49,6 +53,7 @@ forbidden_modules =
     adopm_ado
     adopm_rail
     adopm_api
+    adopm_auth
 
 [importlinter:contract:rail-only-core]
 name = adopm_rail imports only adopm_core; only adopm_api may use it
@@ -59,6 +64,7 @@ forbidden_modules =
     adopm_ado
     adopm_jira
     adopm_api
+    adopm_auth
 
 [importlinter:contract:no-package-uses-tools]
 name = Shipped packages never import the simulator tools (SPEC-SIM-1)
@@ -70,5 +76,17 @@ source_modules =
     adopm_jira
     adopm_rail
     adopm_api
+    adopm_auth
 forbidden_modules =
     tools
+
+[importlinter:contract:auth-only-core]
+name = adopm_auth imports only adopm_core; only adopm_api may use it (ADR-0009)
+type = forbidden
+source_modules = adopm_auth
+forbidden_modules =
+    adopm_store
+    adopm_ado
+    adopm_jira
+    adopm_rail
+    adopm_api
