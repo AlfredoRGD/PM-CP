@@ -96,7 +96,7 @@ notes: espera simulada por reloj inyectable para no alargar las pruebas.
 
 ### T-STO-408 — Generador de consultas (E4-08)
 
-status: todo
+status: done
 type: feature
 refs: REQ-STO-008
 depends_on: T-STO-405

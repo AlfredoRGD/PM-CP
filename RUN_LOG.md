@@ -503,3 +503,12 @@ assumptions: on 429 the transport waits `Retry-After` seconds (header per simula
 refactors_deferred: none
 follow_ups: none
 glossary_added: none
+
+## T-STO-408 — 2026-12-16 — result: done
+
+commit: see git log (feat(ado): build WIQL text for the supported subset)
+gates: G0 ✓ (stacked branch, BASE_REF=HEAD~1) G1 ✓ (collection ImportError before code) G2 ✓ G3 ~ (no TS change) G4 ✓ G5 ✓ G6 ✓ G7 ✓ G8 ✓
+assumptions: the subset is the simulator's (REQ-SIM-003: equality conditions joined by AND on iteration path, state, type, assigned-to); spec says "states, types" in plural but the subset has equality only, so one value per filter, no IN lists; unknown filter or empty filter set is rejected before sending; a value with a quote is rejected rather than escaped (the simulator's grammar cannot express an escaped quote, and it prevents condition injection); fixed condition order so the text is deterministic; a test checks the simulator's own parser accepts the text.
+refactors_deferred: none
+follow_ups: if multi-state filters are wanted, REQ-STO-008 and SIM-003 need an IN clause first (open question for Alfred).
+glossary_added: none
