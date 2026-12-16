@@ -602,3 +602,12 @@ assumptions: the proposal's values follow SPEC-STORE-1 §8 (Alfred's card 2026-1
 refactors_deferred: none
 follow_ups: the proposal is not saved yet; acceptance through the store is T-STO-416.
 glossary_added: Descubrimiento (DiscoveredProject), Propuesta de proyecto (ProjectProposal, FieldChange)
+
+## T-AUT-111 — 2026-12-16 — result: done
+
+commit: see git log (feat(api): rutas para guardar el token de Jira y los ids de Entra)
+gates: G0 ~ (stacked branch; run individually) G1 ✓ (ImportError ConnectionsConfig before code) G2 ✓ G3 ✓ G4 ✓ G5 ✓ G6 ~ (docs/status/estado.html regenerated: generated page that `pnpm check` requires; outside `files:`, allowed for every API task by Alfred's card of 2026-12-16) G7 ✓ G8 ✓
+assumptions: the routes take the body of the frontend port (`{token}`, `{tenantId, clientId}`; apps/web/src/access/infrastructure/httpAccess.ts) and answer the `SecretReceipt` `{savedAt}` (apps/web/src/access/domain/setup.ts); saving is T-AUT-110's `save_jira_token`/`save_entra_ids` (REQ-AUT-013). A bad body answers 422 `{"error":"invalid_body"}` parsed by the route, because FastAPI's default 422 echoes the body and returned the token (reviewer finding, now tested); extra keys and an empty token are refused as the contract says. Non-GUID ids answer 400 `invalid_entra_ids`. Default wiring: the OS keychain (`keyring`) and `~/.consola-pm/connections.json`, the console folder `adopm auth` already uses (T-AUT-109); tests inject doubles. Supuesto: no spec line names the file location; to confirm in the epic report (T-AUT-115).
+refactors_deferred: the `~/.consola-pm` folder is named in adopm_auth/cli.py and adopm_api/app.py; one shared constant later.
+follow_ups: the frontend trims the token when validating (jiraTokenProblem) but sends it as typed; T-AUT-113 should send the trimmed value.
+glossary_added: none

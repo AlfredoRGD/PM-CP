@@ -96,7 +96,35 @@
         "operationId": "access.saveJiraToken",
         "responses": {
           "200": {
-            "description": "OK"
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SecretReceipt"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Cuerpo no válido; la respuesta no repite lo enviado"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["token"],
+                "properties": {
+                  "token": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -106,7 +134,40 @@
         "operationId": "access.saveEntraIds",
         "responses": {
           "200": {
-            "description": "OK"
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SecretReceipt"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Los identificadores no son GUID"
+          },
+          "422": {
+            "description": "Cuerpo no válido; la respuesta no repite lo enviado"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["tenantId", "clientId"],
+                "properties": {
+                  "tenantId": {
+                    "type": "string"
+                  },
+                  "clientId": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -491,6 +552,17 @@
           },
           "renewable": {
             "type": "boolean"
+          }
+        }
+      },
+      "SecretReceipt": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["savedAt"],
+        "properties": {
+          "savedAt": {
+            "type": "string",
+            "format": "date-time"
           }
         }
       }

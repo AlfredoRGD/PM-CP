@@ -130,7 +130,7 @@ notes: ficheros compartidos con otras épicas; guardar token por llavero sin pas
 
 ### T-AUT-111 — Rutas `access.saveJiraToken` y `access.saveEntraIds`
 
-status: todo
+status: done
 type: feature
 refs: REQ-AUT-013
 depends_on: T-AUT-110
