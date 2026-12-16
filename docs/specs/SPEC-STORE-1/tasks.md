@@ -34,7 +34,7 @@ verify: pnpm test:py -k REQ_STO_002
 
 ### T-STO-403 — Historial con git (E4-03)
 
-status: todo
+status: done
 type: feature
 refs: REQ-STO-003
 depends_on: T-STO-402
