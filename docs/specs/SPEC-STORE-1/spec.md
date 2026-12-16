@@ -141,8 +141,9 @@ Real credentials, sign-in and the credential provider (E3). Write rail, plans an
 
 ## 8. Clarifications
 
-| Date | Question | Answer | By  |
-| ---- | -------- | ------ | --- |
+| Date       | Question                                                                         | Answer                                                                                                                                                                                                                                                           | By                          |
+| ---------- | -------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
+| 2026-12-16 | ¿Qué valores pone el descubrimiento en `projects/<proyecto>.yaml`? (REQ-STO-012) | Fichero nuevo: `id` = nombre en minúsculas con guiones, `aliases` = [nombre], sin `capabilities`, `write_enabled: false`; el `tenant` lo da el paso 1 del alta, nunca se deriva. Fichero existente: solo se refrescan los `states` leídos; el resto se conserva. | Alfred (tarjeta, «procede») |
 
 ## 9. Open questions
 
