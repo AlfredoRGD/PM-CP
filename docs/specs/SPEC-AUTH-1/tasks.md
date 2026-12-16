@@ -23,7 +23,7 @@ notes: ADR propuesto; Alfred lo acepta antes de continuar. blocked_by: analisis-
 
 ### T-AUT-102 — Proveedor demo y selección por configuración
 
-status: todo
+status: done
 type: feature
 refs: REQ-AUT-001
 depends_on: T-AUT-101

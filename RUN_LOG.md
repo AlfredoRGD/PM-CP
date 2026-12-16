@@ -406,3 +406,12 @@ assumptions: none new
 refactors_deferred: none
 follow_ups: T-STO-401 untested branches (empty YAML, missing schema/file, `(root)` label, custom schemas arg); SCHEMAS_DIR uses parents[4]; gate_scope.sh/gates.sh assume origin/main and task/<ID> branches
 glossary_added: none
+
+## T-AUT-102 — 2026-12-16 — result: done
+
+commit: see git log (feat(auth): proveedor demo y selección por configuración)
+gates: G0 ~ (stacked branch; run individually) G1 ✓ (tests import adopm_auth.demo/selection, absent before code) G2 ✓ (`pnpm check:py`, coverage 100 %) G3 ✓ (lint-imports 7 kept) G4 ✓ G5 ✓ (secrets; no manifest or lockfile change) G6 ✓ G7 ✓ G8 ✓
+assumptions: one port, `demo`/`real` selected by configuration and both work in the API (REQ-AUT-001, spec §5); the demo provider reuses the simulator issuer over HTTP without importing `tools/` (plan); stdlib urllib used so adopm_auth gains no dependency (httpx would change the manifest); `real` is injected, since its implementation is T-AUT-103/104; demo token lifetime 1 h is a judgement (issuer sends no expiry).
+refactors_deferred: none
+follow_ups: create_app (app.py) is outside files: so it does not yet pass `credentials` to session_router, it defaults to demo; adopm_api imports adopm_auth without declaring it in its pyproject (same as adopm_ado today); the manifest change needs Alfred.
+glossary_added: none
