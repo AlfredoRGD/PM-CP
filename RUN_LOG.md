@@ -467,3 +467,12 @@ assumptions: one save = one commit with subject "<ISO date> <reason>" (REQ-STO-0
 refactors_deferred: none
 follow_ups: none
 glossary_added: none
+
+## T-STO-405 — 2026-12-16 — result: done
+
+commit: see git log (feat(ado): HTTP transport with timeout, request id and redaction)
+gates: G0 ✓ (stacked branch, BASE_REF=HEAD~1) G1 ✓ (collection ModuleNotFoundError before code) G2 ✓ G3 ~ (no TS change) G4 ✓ G5 ✓ G6 ✓ G7 ✓ G8 ✓
+assumptions: httpx per ADR-0010 (already in the lockfile via adopm_api; only the adopm_ado manifest changes); timeout and `X-Request-Id` (unique per request; header name is a supposition to confirm in H-xx) on every request (REQ-STO-005); the token (and its Basic form) is replaced by *** in own log lines and error messages; a token must never be placed in a URL, so httpx's own URL log line is not filtered; no real network, tests use httpx.MockTransport.
+refactors_deferred: none
+follow_ups: the existing AdoProjectReader still uses urllib; migrating it to AdoTransport is not in scope.
+glossary_added: none

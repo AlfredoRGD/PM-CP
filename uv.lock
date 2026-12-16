@@ -23,6 +23,12 @@ members = [
 name = "adopm-ado"
 version = "0.1.0"
 source = { editable = "packages/adopm_ado" }
+dependencies = [
+    { name = "httpx" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "httpx", specifier = ">=0.28" }]
 
 [[package]]
 name = "adopm-api"

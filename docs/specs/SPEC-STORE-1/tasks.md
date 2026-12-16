@@ -57,7 +57,7 @@ verify: pnpm test:py -k REQ_STO_004
 
 ### T-STO-405 — Transporte de Azure DevOps (E4-05)
 
-status: todo
+status: done
 type: architecture
 adr: ADR-0010
 refs: REQ-STO-005
