@@ -620,3 +620,12 @@ assumptions: the screen is driven through the HTTP services chosen by `chooseSer
 refactors_deferred: none
 follow_ups: none
 glossary_added: none
+
+## T-AUT-114 — 2026-12-24 — result: done
+
+commit: see git log (feat(access): inicio de sesion real y caducidad en linea contra la API)
+gates: G0 ~ (stacked branch; run individually) G1 ✓ (web: 4 of 5 new tests fail without the change; py: TypeError, no `interactive` keyword) G2 ✓ G3 ✓ G4 ✓ G5 ✓ G6 ✓ G7 ✓ G8 ✓
+assumptions: REQ-AUT-014 asks only for distinct messages (spec §5, line 116); the wire codes are a supuesto recorded as open question 8 in SPEC-AUTH-1 §9: `POST /session` answers 409 `sign_in_cancelled` and 504 `sign_in_timeout` from adopm_auth.acquire's Outcome (REQ-AUT-004), and httpAccess turns them into «Has cancelado el inicio de sesión en el navegador.» / «El navegador no respondió a tiempo.»; LoginPage and the expiry dialog show the message. REQ-AUT-015: after a sign-in in the same tab, a 401 on GET /session keeps the opened session (as the demo adapter does on expiry) so the dialog resolves it over the same route instead of RequireSession redirecting to /login; before sign-in and after sign-out it is null as before (port contract holds). Doubles only; the real sign-in is H-05/H-06.
+refactors_deferred: none
+follow_ups: (1) `interactive` is not wired into create_app (app.py outside files:); wire it with the real Entra provider and document 409/504 in docs/api/openapi.json then. (2) the interactive path does not map CredentialUnavailableError (other failures) and returns the fictitious DEMO_SESSION identity; real identity needs its own REQ. (3) REQ-AUT-015 tests check the dialog closes and the route stays; they do not check the screen refetches its data.
+glossary_added: none

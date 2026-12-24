@@ -68,7 +68,7 @@ export function LoginPage() {
         </div>
         {signIn.isError && (
           <div className="notice" data-tone="danger" role="alert">
-            No se ha completado el inicio de sesión. Vuelve a intentarlo.
+            No se ha completado el inicio de sesión. {signIn.error.message} Vuelve a intentarlo.
           </div>
         )}
         <ol className="stack" style={{ margin: 0, paddingLeft: 20, gap: 8 }}>

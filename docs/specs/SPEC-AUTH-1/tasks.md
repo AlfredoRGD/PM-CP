@@ -165,7 +165,7 @@ notes: sustituye E3-14 y E3-15; REQ-ACC-001 sigue vigente.
 
 ### T-AUT-114 — Inicio de sesión real en la interfaz y caducidad en línea
 
-status: todo
+status: done
 type: feature
 refs: REQ-AUT-014, REQ-AUT-015
 depends_on: T-AUT-104, T-AUT-112
