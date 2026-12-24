@@ -8,6 +8,8 @@ export type Project = { readonly id: string; readonly name: string; readonly des
 // prettier-ignore
 export type Connection = { readonly id: string; readonly system: unknown; readonly scope: string; readonly projects: readonly (string)[]; readonly accessMethod: string; readonly accessDetail: string; readonly permission: string; readonly permissionDetail: string; readonly status: unknown; readonly reason?: string; readonly renewable: boolean };
 // prettier-ignore
+export type SecretReceipt = { readonly savedAt: string };
+// prettier-ignore
 export const OPERATIONS = {
   'access.current': ['GET', '/session'],
   'access.signIn': ['POST', '/session'],

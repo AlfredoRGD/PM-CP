@@ -130,7 +130,7 @@ notes: ficheros compartidos con otras épicas; guardar token por llavero sin pas
 
 ### T-AUT-111 — Rutas `access.saveJiraToken` y `access.saveEntraIds`
 
-status: todo
+status: done
 type: feature
 refs: REQ-AUT-013
 depends_on: T-AUT-110
@@ -141,7 +141,7 @@ verify: pnpm test:py -k REQ_AUT_013 && pnpm check
 
 ### T-AUT-112 — Pantalla de conexiones contra la API
 
-status: todo
+status: done
 type: feature
 refs: REQ-AUT-012
 depends_on: T-AUT-110
@@ -165,7 +165,7 @@ notes: sustituye E3-14 y E3-15; REQ-ACC-001 sigue vigente.
 
 ### T-AUT-114 — Inicio de sesión real en la interfaz y caducidad en línea
 
-status: todo
+status: done
 type: feature
 refs: REQ-AUT-014, REQ-AUT-015
 depends_on: T-AUT-104, T-AUT-112

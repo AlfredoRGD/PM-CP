@@ -593,3 +593,39 @@ deviations: `run()` wires the DEMO provider (simulator issuer 127.0.0.1:8103, sc
 refactors_deferred: none
 follow_ups: adopm_auth is not in [tool.coverage.run] source (protected-style config, not touched).
 glossary_added: none
+
+## T-STO-414 — 2026-12-16 — result: done
+
+commit: see git log (feat(ado): descubrimiento de un proyecto de Azure DevOps)
+gates: G0 ~ (stacked branch; run individually, BASE_REF=HEAD~1) G1 ✓ (collection ModuleNotFoundError adopm_ado.discover / adopm_core.discovery before code) G2 ✓ G3 ✓ G4 ✓ G5 ✓ G6 ✓ G7 ✓ G8 ✓
+assumptions: the proposal's values follow SPEC-STORE-1 §8 (Alfred's card 2026-12-16): a new file gets id = slug of the project name, aliases = [name], no capabilities, write_enabled false, and the tenant id given by the caller (onboarding step 1); an existing file keeps every key and only `states` is refreshed; the difference is a tuple of FieldChange(key, before, after) and the content is a copy that shares no list with the caller's mapping (reviewer finding). States are read from the keys of each work item type's `transitions` minus the initial "" (shape documented in tools/sim/ado/metadata.py, ADO REST 7.1 work-item-types/list), deduplicated in first-seen order; the project's name comes from `_apis/projects` by id or name. Only GETs are sent and an existing file is left byte-identical (REQ-STO-012 AC). T-STO-414 notes blocked_by: analisis-sdk-mcp (hypothetical overlap); run on the coordinator's relay of Alfred's "continua" with the standing decision to go ahead without waiting for that analysis.
+refactors_deferred: none
+follow_ups: the proposal is not saved yet; acceptance through the store is T-STO-416.
+glossary_added: Descubrimiento (DiscoveredProject), Propuesta de proyecto (ProjectProposal, FieldChange)
+
+## T-AUT-111 — 2026-12-16 — result: done
+
+commit: see git log (feat(api): rutas para guardar el token de Jira y los ids de Entra)
+gates: G0 ~ (stacked branch; run individually) G1 ✓ (ImportError ConnectionsConfig before code) G2 ✓ G3 ✓ G4 ✓ G5 ✓ G6 ~ (docs/status/estado.html regenerated: generated page that `pnpm check` requires; outside `files:`, allowed for every API task by Alfred's card of 2026-12-16) G7 ✓ G8 ✓
+assumptions: the routes take the body of the frontend port (`{token}`, `{tenantId, clientId}`; apps/web/src/access/infrastructure/httpAccess.ts) and answer the `SecretReceipt` `{savedAt}` (apps/web/src/access/domain/setup.ts); saving is T-AUT-110's `save_jira_token`/`save_entra_ids` (REQ-AUT-013). A bad body answers 422 `{"error":"invalid_body"}` parsed by the route, because FastAPI's default 422 echoes the body and returned the token (reviewer finding, now tested); extra keys and an empty token are refused as the contract says. Non-GUID ids answer 400 `invalid_entra_ids`. Default wiring: the OS keychain (`keyring`) and `~/.consola-pm/connections.json`, the console folder `adopm auth` already uses (T-AUT-109); tests inject doubles. Supuesto: no spec line names the file location; to confirm in the epic report (T-AUT-115).
+refactors_deferred: the `~/.consola-pm` folder is named in adopm_auth/cli.py and adopm_api/app.py; one shared constant later.
+follow_ups: the frontend trims the token when validating (jiraTokenProblem) but sends it as typed; T-AUT-113 should send the trimmed value.
+glossary_added: none
+
+## T-AUT-112 — 2026-12-16 — result: done
+
+commit: see git log (test(access): pantalla de conexiones contra la API)
+gates: G0 ~ (stacked branch; run individually) G1 ✗ (the behaviour already existed: HTTP adapter from T-API-004, routes from T-AUT-110, so the new tests passed on first run; Alfred's card of 2026-12-16 closes the task with acceptance tests only) negative control ✓ (pointing `check` at another path fails 2 of the 3 tests) G2 ✓ G3 ✓ G4 ✓ G5 ✓ G6 ✓ G7 ✓ G8 ✓
+assumptions: the screen is driven through the HTTP services chosen by `chooseServices` with a fake fetch answering in the shape the local API gives (adopm_api.connections, REQ-AUT-012); «Probar» posts `access.check` with no body and the row shows the status and reason it answers; no demo notice in API mode. No production code changed.
+refactors_deferred: none
+follow_ups: none
+glossary_added: none
+
+## T-AUT-114 — 2026-12-24 — result: done
+
+commit: see git log (feat(access): inicio de sesion real y caducidad en linea contra la API)
+gates: G0 ~ (stacked branch; run individually) G1 ✓ (web: 4 of 5 new tests fail without the change; py: TypeError, no `interactive` keyword) G2 ✓ G3 ✓ G4 ✓ G5 ✓ G6 ✓ G7 ✓ G8 ✓
+assumptions: REQ-AUT-014 asks only for distinct messages (spec §5, line 116); the wire codes are a supuesto recorded as open question 8 in SPEC-AUTH-1 §9: `POST /session` answers 409 `sign_in_cancelled` and 504 `sign_in_timeout` from adopm_auth.acquire's Outcome (REQ-AUT-004), and httpAccess turns them into «Has cancelado el inicio de sesión en el navegador.» / «El navegador no respondió a tiempo.»; LoginPage and the expiry dialog show the message. REQ-AUT-015: after a sign-in in the same tab, a 401 on GET /session keeps the opened session (as the demo adapter does on expiry) so the dialog resolves it over the same route instead of RequireSession redirecting to /login; before sign-in and after sign-out it is null as before (port contract holds). Doubles only; the real sign-in is H-05/H-06.
+refactors_deferred: none
+follow_ups: (1) `interactive` is not wired into create_app (app.py outside files:); wire it with the real Entra provider and document 409/504 in docs/api/openapi.json then. (2) the interactive path does not map CredentialUnavailableError (other failures) and returns the fictitious DEMO_SESSION identity; real identity needs its own REQ. (3) REQ-AUT-015 tests check the dialog closes and the route stays; they do not check the screen refetches its data.
+glossary_added: none

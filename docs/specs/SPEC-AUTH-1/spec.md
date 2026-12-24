@@ -148,6 +148,7 @@ Lectores de Azure DevOps y Jira más allá de la comprobación (E4). Aplicar pla
 5. **Inicio de sesión interactivo**: flujo de navegador local con puerto de retorno frente a código de dispositivo. Propuesta: navegador (H-05).
 6. **Fuga de token del simulador**: la aclaración de SPEC-API-2 (§9) mantiene el token de lectura en memoria por sesión; E3 debe reutilizarlo vía el proveedor `demo`, no duplicarlo.
 7. **Orden con otras épicas**: E5-14 (token de escritura) y E10-02 dependen de E3-05 y E3-17.
+8. **Códigos del inicio de sesión real (REQ-AUT-014)**: T-AUT-114 responde 409 `sign_in_cancelled` si cancelas en el navegador y 504 `sign_in_timeout` si no responde a tiempo; aún no constan en `docs/api/openapi.json` porque el inicio real no está conectado (H-05). Propuesta: documentarlos al conectar el inicio real y confirmar los códigos.
 
 ## 10. Backlog ya cubierto o fusionado
 

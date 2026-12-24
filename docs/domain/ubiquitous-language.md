@@ -43,6 +43,8 @@ Shared vocabulary for conversation (Spanish, as the user speaks), specs, tests a
 | Fallo provocado          | Error (cut, 500, delay, 429) the simulator gives on demand by a test header                     | core        | `x-sim-fail`                       | no          |
 | Grabación anonimizada    | Recorded response with names and identifiers replaced                                           | core        | `tools/record.py`                  | no          |
 | Acción manual Jira       | A Jira change the user makes by hand; Jira is read-only                                         | jira-link   | `manualJira`                       | no          |
+| Descubrimiento           | Reading a system that yields a configuration proposal, never a change                           | portfolio   | `DiscoveredProject`                | no          |
+| Propuesta de proyecto    | Proposed `projects/<project>.yaml` content with its difference; only acceptance saves it        | portfolio   | `ProjectProposal`, `FieldChange`   | no          |
 
 Forbidden synonyms:
 

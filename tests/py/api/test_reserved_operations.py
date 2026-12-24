@@ -15,6 +15,7 @@ CONTRACT = json.loads(Path("docs/api/openapi.json").read_text(encoding="utf-8"))
 IMPLEMENTED = {("GET", "/session"), ("POST", "/session"), ("DELETE", "/session")}
 IMPLEMENTED |= {("GET", "/portfolio/projects")}
 IMPLEMENTED |= {("GET", "/connections"), ("POST", "/connections/{connectionId}/check")}
+IMPLEMENTED |= {("PUT", "/connections/jira/token"), ("PUT", "/connections/{organization}/entra")}
 CONTRACT_OPERATIONS = {
     (method.upper(), path): item["operationId"]
     for path, methods in CONTRACT["paths"].items()

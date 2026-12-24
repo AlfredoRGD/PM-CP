@@ -28,6 +28,11 @@ export function SessionExpiredDialog() {
           <DialogContent>
             Vuelve a entrar con tu cuenta de Airplane Solutions. Esta pantalla y lo que estabas
             escribiendo se conservan.
+            {signIn.isError && (
+              <p className="notice" data-tone="danger" role="alert">
+                {signIn.error.message}
+              </p>
+            )}
           </DialogContent>
           <DialogActions>
             <Button
